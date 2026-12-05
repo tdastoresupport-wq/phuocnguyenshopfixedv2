@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Đăng Nhập Quản Trị — Phước Nguyễn Store Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-loader.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-logo.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+    <script type="module" src="/assets/js/components/global-loader.js"></script>
+  <script type="module" src="/assets/js/components/devtools-deterrence.js"></script>
+  <script src="/assets/js/components/turnstile-widget.js" defer></script>
+<script type="module" src="/admin/assets/js/login.js"></script>
+</head>
+<body>
+
+  <!-- Centralized Branded Global Loading System -->
+  <div id="zevx-global-loader" class="zevx-global-loader is-initial is-active" role="status" aria-live="polite" aria-label="Đang tải Phước Nguyễn Store" aria-busy="true">
+    <div class="zevx-loader-backdrop"></div>
+    <div class="zevx-loader-stage">
+      <div class="zevx-loader-glow"></div>
+      <img src="/assets/images/brand/phuoc-nguyen-store-loader.svg" alt="Đang tải Phước Nguyễn Store" class="zevx-loader-gif" width="300" height="200">
+    </div>
+  </div>
+  <main id="admin-main-content" class="admin-login-shell">
+    <section class="admin-login-card" aria-labelledby="admin-login-heading">
+      <div class="admin-login-banner">
+        <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store">
+        <span class="admin-brand-badge">CONTROL CENTER</span>
+      </div>
+
+      <div class="admin-login-body">
+        <div class="admin-login-head">
+          <img src="/assets/images/mascot/phuoc-nguyen-companion.svg" class="admin-login-mascot" alt="Phước Nguyễn Store Bảo Mật">
+          <div>
+            <h1 id="admin-login-heading">Xác Thực Quản Trị Viên</h1>
+            <p>Chỉ dành cho nhân sự vận hành được phân quyền Admin hoặc Super Admin.</p>
+          </div>
+        </div>
+
+        <div id="login-alert" class="login-alert" role="alert" aria-live="assertive"></div>
+
+        <form id="admin-login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-identifier">Tài khoản hoặc Email quản trị <span class="required-mark">*</span></label>
+            <input
+              type="text"
+              id="login-identifier"
+              name="identifier"
+              class="form-input"
+              required
+              autocomplete="username"
+              autofocus
+              placeholder="Nhập username hoặc email quản trị"
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Mật khẩu xác thực <span class="required-mark">*</span></label>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              class="form-input"
+              required
+              autocomplete="current-password"
+              placeholder="Nhập mật khẩu bảo mật"
+            >
+          </div>
+
+          <div id="zevx-turnstile-container" class="form-group" hidden></div>
+
+          <button type="submit" id="btn-submit" class="btn btn-primary btn-block">
+            Đăng nhập Quản trị
+          </button>
+        </form>
+
+        <div class="admin-login-footer">
+          <span>Phiên xác thực SameSite=Strict</span>
+          <a href="/">Quay về Storefront</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

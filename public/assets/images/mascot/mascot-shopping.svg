@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" width="200" height="200">
+  <defs>
+    <linearGradient id="bgGrad6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2a2254" /><stop offset="100%" stop-color="#0e1124" /></linearGradient>
+    <linearGradient id="cyan6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8" /><stop offset="100%" stop-color="#06b6d4" /></linearGradient>
+    <linearGradient id="purple6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c084fc" /><stop offset="100%" stop-color="#7c3aed" /></linearGradient>
+    <filter id="glow6"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+  </defs>
+
+  <!-- Tail -->
+  <path d="M52 145 C25 150 15 120 30 95 C40 80 55 90 48 115 C45 128 50 138 58 142" stroke="url(#purple6)" stroke-width="8" stroke-linecap="round" fill="none" filter="url(#glow6)" />
+
+  <!-- Ears -->
+  <path d="M62 60 L40 20 L78 45 Z" fill="url(#bgGrad6)" stroke="url(#purple6)" stroke-width="2" />
+  <path d="M60 52 L48 28 L72 44 Z" fill="url(#cyan6)" opacity="0.85" filter="url(#glow6)" />
+  <path d="M138 60 L160 20 L122 45 Z" fill="url(#bgGrad6)" stroke="url(#purple6)" stroke-width="2" />
+  <path d="M140 52 L152 28 L128 44 Z" fill="url(#cyan6)" opacity="0.85" filter="url(#glow6)" />
+
+  <!-- Body -->
+  <path d="M68 130 C68 120 78 112 100 112 C122 112 132 120 132 130 L136 165 C136 172 130 178 122 178 H78 C70 178 64 172 64 165 Z" fill="url(#bgGrad6)" stroke="#3b3765" stroke-width="2" />
+  <rect x="91" y="132" width="18" height="18" rx="5" fill="#13182e" stroke="url(#cyan6)" stroke-width="1.8" />
+  <path d="M96 137 L104 137 L96 145 L104 145" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" />
+
+  <!-- Head -->
+  <ellipse cx="100" cy="85" rx="46" ry="40" fill="url(#bgGrad6)" stroke="url(#purple6)" stroke-width="2.5" />
+  <ellipse cx="100" cy="85" rx="44" ry="38" fill="#111528" />
+
+  <!-- Visor Screen -->
+  <rect x="65" y="66" width="70" height="36" rx="14" fill="#090b14" stroke="#252b48" stroke-width="1.5" />
+  <rect x="67" y="68" width="66" height="32" rx="12" fill="#0d1122" />
+
+  <!-- Holographic Visor Eyes (Shopping: Excited wide eyes & smile) -->
+  <g filter="url(#glow6)">
+    <circle cx="82" cy="82" r="4.5" fill="#38bdf8" />
+    <circle cx="80.5" cy="80.5" r="1.5" fill="#ffffff" />
+    <circle cx="118" cy="82" r="4.5" fill="#38bdf8" />
+    <circle cx="116.5" cy="80.5" r="1.5" fill="#ffffff" />
+    <path d="M96 90 Q100 95 104 90" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" fill="none" />
+  </g>
+
+  <!-- Left Arm (Holding shopping bag) -->
+  <path d="M72 135 Q58 142 54 150" stroke="url(#bgGrad6)" stroke-width="12" stroke-linecap="round" />
+  <ellipse cx="52" cy="150" rx="6" ry="6" fill="#201b45" stroke="url(#cyan6)" stroke-width="1.5" />
+
+  <!-- Futuristic Glowing ZevX Shopping Bag -->
+  <g transform="translate(34, 148)" filter="url(#glow6)">
+    <!-- Bag Handle -->
+    <path d="M12 2 C12 -6 24 -6 24 2" stroke="#38bdf8" stroke-width="2" fill="none" />
+    <!-- Bag Body -->
+    <path d="M6 2 H30 L34 32 H2 L6 2 Z" fill="#1b1738" stroke="url(#purple6)" stroke-width="1.8" />
+    <!-- Bag Monogram Z -->
+    <path d="M14 12 H22 L16 22 H24" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" fill="none" />
+  </g>
+
+  <!-- Right Arm (Resting) -->
+  <ellipse cx="128" cy="148" rx="8" ry="10" fill="#201b45" stroke="url(#cyan6)" stroke-width="1.5" />
+</svg>

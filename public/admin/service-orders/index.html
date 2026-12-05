@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quản Lý Đơn Cày Thuê — Phước Nguyễn Store Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-loader.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-logo.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+  <script type="module" src="/assets/js/components/global-loader.js"></script>
+  <script type="module" src="/admin/assets/js/service-orders.js"></script>
+</head>
+<body>
+  <a href="#admin-main-content" class="skip-link">Bỏ qua điều hướng</a>
+  <div id="zevx-global-loader" class="zevx-global-loader is-initial is-active" role="status" aria-live="polite" aria-label="Đang tải Phước Nguyễn Store" aria-busy="true">
+    <div class="zevx-loader-backdrop"></div>
+    <div class="zevx-loader-stage">
+      <div class="zevx-loader-glow"></div>
+      <img src="/assets/images/brand/phuoc-nguyen-store-loader.svg" alt="Đang tải Phước Nguyễn Store" class="zevx-loader-gif" width="300" height="200">
+    </div>
+  </div>
+  <div class="admin-layout">
+    <aside class="admin-sidebar" aria-label="Điều hướng quản trị">
+      <div class="admin-brand">
+        <a href="/admin/index.html" class="admin-brand-link">
+          <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store">
+        </a>
+        <span class="admin-brand-badge">ADMIN</span>
+      </div>
+      <nav class="admin-nav" aria-label="Menu chức năng quản trị">
+        <div class="admin-nav-heading">Tổng quan</div>
+        <a href="/admin/index.html" class="admin-nav-item"><span>Bảng điều khiển</span></a>
+        <div class="admin-nav-heading">Quản lý Bán hàng</div>
+        <a href="/admin/products/index.html" class="admin-nav-item"><span>Sản phẩm &amp; Kho</span></a>
+        <a href="/admin/ff-blindbox/index.html" class="admin-nav-item"><span>Túi Mù Acc Free Fire</span></a>
+        <a href="/admin/categories/index.html" class="admin-nav-item"><span>Danh mục</span></a>
+        <a href="/admin/sellers/index.html" class="admin-nav-item"><span>Quản lý Seller (Sỉ)</span></a>
+        <a href="/admin/services/index.html" class="admin-nav-item"><span>Dịch vụ cày thuê</span></a>
+        <a href="/admin/service-orders/index.html" class="admin-nav-item active" aria-current="page"><span>Đơn cày thuê</span></a>
+        <a href="/admin/orders/index.html" class="admin-nav-item"><span>Đơn hàng</span></a>
+        <a href="/admin/payments/index.html" class="admin-nav-item"><span>Thanh toán &amp; Đối soát</span></a>
+        <a href="/admin/reviews/index.html" class="admin-nav-item"><span>Kiểm duyệt đánh giá</span></a>
+        <div class="admin-nav-heading">Nội dung &amp; Media</div>
+        <a href="/admin/banners/index.html" class="admin-nav-item"><span>Banner trang chủ</span></a>
+        <a href="/admin/announcements/index.html" class="admin-nav-item"><span>Quản lý thông báo</span></a>
+        <a href="/admin/media/index.html" class="admin-nav-item"><span>Thư viện ảnh tĩnh</span></a>
+        <div class="admin-nav-heading">Hệ thống &amp; Báo cáo</div>
+        <a href="/admin/users/index.html" class="admin-nav-item"><span>Người dùng &amp; Quyền</span></a>
+        <a href="/admin/reports/index.html" class="admin-nav-item"><span>Báo cáo &amp; Xuất CSV</span></a>
+        <a href="/admin/security/index.html" class="admin-nav-item"><span>Trung tâm An ninh</span></a>
+        <a href="/admin/activity/index.html" class="admin-nav-item"><span>Nhật ký kiểm toán</span></a>
+        <a href="/admin/settings/index.html" class="admin-nav-item"><span>Cấu hình cửa hàng</span></a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-info">
+          <div class="admin-user-avatar">
+            <img src="/assets/images/mascot/phuoc-nguyen-companion.svg" alt="Tài khoản quản trị">
+          </div>
+          <div class="admin-user-meta">
+            <span class="admin-user-name">Đang xác thực...</span>
+            <span class="admin-user-role">Quản trị viên</span>
+          </div>
+        </div>
+        <button type="button" class="admin-btn-logout" title="Đăng xuất phiên quản trị">Đăng xuất</button>
+      </div>
+    </aside>
+    <div class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button type="button" class="admin-menu-toggle" aria-label="Mở menu quản trị" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <nav class="admin-breadcrumb" aria-label="Đường dẫn quản trị">
+            <span>Quản trị</span>
+            <span class="admin-breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="admin-breadcrumb-current" aria-current="page">Đơn cày thuê</span>
+          </nav>
+        </div>
+        <div class="admin-header-right">
+          <span class="admin-env-pill">Service Fulfillment Engine</span>
+          <a href="/order-lookup.html" target="_blank" rel="noopener" class="admin-btn-store">Tra cứu đơn khách</a>
+        </div>
+      </header>
+      <main id="admin-main-content" class="admin-content">
+        <div class="admin-page-header">
+          <div>
+            <h1 class="admin-page-title">Quản Lý Tiến Độ Đơn Cày Thuê</h1>
+            <p class="admin-page-desc">Theo dõi hàng đợi cày game, phân công nhân sự, cập nhật tiến độ, bằng chứng hoàn thành và hỗ trợ khách hàng.</p>
+          </div>
+        </div>
+        <div class="kpi-grid admin-service-kpi-grid">
+          <div class="admin-card admin-kpi-card-pad">
+            <div class="admin-kpi-label">Chờ thanh toán</div>
+            <div id="stat-awaiting-payment" class="admin-kpi-val admin-kpi-warning">—</div>
+          </div>
+          <div class="admin-card admin-kpi-card-pad">
+            <div class="admin-kpi-label">Hàng đợi chờ làm</div>
+            <div id="stat-queued" class="admin-kpi-val admin-kpi-primary">—</div>
+          </div>
+          <div class="admin-card admin-kpi-card-pad">
+            <div class="admin-kpi-label">Đang thực hiện</div>
+            <div id="stat-in-progress" class="admin-kpi-val admin-kpi-info">—</div>
+          </div>
+          <div class="admin-card admin-kpi-card-pad">
+            <div class="admin-kpi-label">Chờ khách phản hồi</div>
+            <div id="stat-waiting-customer" class="admin-kpi-val admin-kpi-warning">—</div>
+          </div>
+          <div class="admin-card admin-kpi-card-pad">
+            <div class="admin-kpi-label">Đã hoàn tất</div>
+            <div id="stat-completed" class="admin-kpi-val admin-kpi-success">—</div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-select">
+                <label class="sr-only" for="filter-fulfillment">Tiến độ cày thuê</label>
+                <select id="filter-fulfillment" class="form-select">
+                  <option value="">-- Tất cả tiến độ --</option>
+                  <option value="awaiting_payment">Chờ thanh toán (awaiting_payment)</option>
+                  <option value="queued">Hàng đợi chờ làm (queued)</option>
+                  <option value="assigned">Đã phân công (assigned)</option>
+                  <option value="in_progress">Đang thực hiện (in_progress)</option>
+                  <option value="waiting_customer">Chờ khách phản hồi (waiting_customer)</option>
+                  <option value="on_hold">Tạm giữ / Xem xét (on_hold)</option>
+                  <option value="completed">Đã hoàn thành (completed)</option>
+                  <option value="cancelled">Đã hủy (cancelled)</option>
+                </select>
+              </div>
+              <div class="admin-toolbar-select">
+                <label class="sr-only" for="filter-payment">Thanh toán</label>
+                <select id="filter-payment" class="form-select">
+                  <option value="">-- Tất cả thanh toán --</option>
+                  <option value="unpaid">Chưa thanh toán</option>
+                  <option value="paid">Đã thanh toán</option>
+                  <option value="refunded">Đã hoàn tiền</option>
+                </select>
+              </div>
+              <div class="admin-toolbar-search">
+                <label class="sr-only" for="search-input">Tìm kiếm đơn</label>
+                <input type="search" id="search-input" class="form-input" placeholder="Mã đơn, tên khách, email, dịch vụ...">
+              </div>
+            </div>
+            <div id="pagination-info" class="pagination-info">Đang tải...</div>
+          </div>
+          <div class="table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Mã đơn &amp; Thời gian</th>
+                  <th>Khách hàng</th>
+                  <th>Dịch vụ &amp; Gói</th>
+                  <th>Tổng tiền</th>
+                  <th>Thanh toán</th>
+                  <th>Tiến độ cày thuê</th>
+                  <th>Phụ trách</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody">
+                <tr><td colspan="8" class="table-empty-cell">Đang tải danh sách đơn dịch vụ...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="admin-pagination-bar" id="service-orders-pagination">
+            <button type="button" id="btn-prev-service-orders" class="btn btn-secondary btn-sm" disabled>&larr; Trang trước</button>
+            <span id="service-orders-page-indicator" class="pagination-info">Trang 1 / 1</span>
+            <button type="button" id="btn-next-service-orders" class="btn btn-secondary btn-sm" disabled>Trang tiếp &rarr;</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div id="modal-job-detail" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box modal-box-lg" role="dialog" aria-modal="true" aria-labelledby="modal-job-title">
+      <div class="modal-header">
+        <h3 id="modal-job-title" class="modal-title">Chi tiết đơn cày thuê</h3>
+        <button type="button" class="modal-close" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="unpaid-execution-warning" class="admin-warning-note is-hidden">
+          <strong>Lưu ý nghiệp vụ:</strong> Đơn hàng này chưa thanh toán thành công. Không thể bắt đầu thực hiện hoặc đánh dấu hoàn tất cho đơn chưa thanh toán.
+        </div>
+        <div class="admin-grid-2col-gap">
+          <div class="modal-note-box">
+            <div class="admin-note-eyebrow">THÔNG TIN ĐƠN HÀNG</div>
+            <div class="admin-mt6">Mã đơn: <strong id="detail-order-code">...</strong></div>
+            <div>Khách hàng: <strong id="detail-customer-name">...</strong></div>
+            <div>Email: <span id="detail-customer-email">...</span></div>
+            <div>Số ĐT: <span id="detail-customer-phone">—</span></div>
+            <div>Thanh toán: <span id="detail-payment-badge">...</span></div>
+          </div>
+          <div class="modal-note-box">
+            <div class="admin-note-eyebrow">DỊCH VỤ ĐĂNG KÝ</div>
+            <div class="admin-mt6">Dịch vụ: <strong id="detail-service-name">...</strong></div>
+            <div>Gói chọn: <strong id="detail-package-name">...</strong></div>
+            <div>Tùy chọn thêm: <span id="detail-addons-list">Không có</span></div>
+            <div>Tổng thanh toán: <strong id="detail-total-price">...</strong></div>
+            <div>Tiến độ hiện tại: <span id="detail-fulfillment-badge">...</span></div>
+          </div>
+        </div>
+        <h4>Thông tin khách hàng đã cung cấp (Form Data)</h4>
+        <div id="detail-form-data-container" class="admin-form-data-box">
+          <em>Không có thông tin biểu mẫu nào.</em>
+        </div>
+        <hr class="admin-section-divider">
+        <h4>Chuyển trạng thái tiến độ</h4>
+        <form id="form-update-status" class="admin-mb20">
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="job-new-status">Trạng thái mới <span class="required-mark">*</span></label>
+              <select id="job-new-status" class="form-select" required>
+                <option value="awaiting_payment">Chờ thanh toán (awaiting_payment)</option>
+                <option value="queued">Hàng đợi chờ làm (queued)</option>
+                <option value="assigned" id="opt-status-assigned">Đã phân công nhân sự (assigned)</option>
+                <option value="in_progress" id="opt-status-in-progress">Đang thực hiện (in_progress)</option>
+                <option value="waiting_customer">Chờ khách phản hồi (waiting_customer)</option>
+                <option value="on_hold">Tạm dừng / Xem xét (on_hold)</option>
+                <option value="completed" id="opt-status-completed">Đã hoàn thành (completed)</option>
+                <option value="cancelled">Đã hủy bỏ (cancelled)</option>
+              </select>
+            </div>
+            <div class="form-group admin-checkbox-group">
+              <label class="admin-checkbox-label" for="job-status-public">
+                <input type="checkbox" id="job-status-public" checked> Hiển thị cho khách xem khi tra cứu
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="job-status-note">Ghi chú chuyển trạng thái</label>
+            <input type="text" id="job-status-note" class="form-input" placeholder="Ví dụ: Đã nhận account, bắt đầu cày...">
+          </div>
+          <button type="submit" id="btn-submit-status" class="btn btn-primary">Cập nhật trạng thái</button>
+        </form>
+        <hr class="admin-section-divider">
+        <div class="admin-grid-2col-gap">
+          <div>
+            <h4>Phân công nhân sự</h4>
+            <form id="form-assign-staff">
+              <div class="form-group">
+                <label class="form-label" for="assign-staff-select">Nhân sự phụ trách <span class="required-mark">*</span></label>
+                <select id="assign-staff-select" class="form-select" required>
+                  <option value="">Đang tải danh sách nhân sự...</option>
+                </select>
+              </div>
+              <button type="submit" id="btn-submit-assign" class="btn btn-secondary">Lưu phân công</button>
+            </form>
+          </div>
+          <div>
+            <h4>Bằng chứng &amp; Ghi chú cho khách</h4>
+            <form id="form-update-notes">
+              <div class="form-group">
+                <label class="form-label" for="job-proof-url">Link bằng chứng hoàn thành (Ảnh/Cloud URL)</label>
+                <input type="url" id="job-proof-url" class="form-input" placeholder="https://drive.google.com/... hoặc link ảnh">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="job-public-note">Ghi chú công khai cho khách</label>
+                <input type="text" id="job-public-note" class="form-input" placeholder="Thông báo cho khách khi xem đơn...">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="job-internal-note">Ghi chú nội bộ (chỉ Admin thấy)</label>
+                <input type="text" id="job-internal-note" class="form-input" placeholder="Ghi chú đối soát/vận hành nội bộ...">
+              </div>
+              <button type="submit" class="btn btn-secondary">Lưu ghi chú &amp; Bằng chứng</button>
+            </form>
+          </div>
+        </div>
+        <hr class="admin-section-divider">
+        <h4>Lịch sử cập nhật tiến độ (Audit Timeline)</h4>
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Thời gian</th>
+                <th>Người thực hiện</th>
+                <th>Chuyển trạng thái</th>
+                <th>Ghi chú</th>
+                <th>Công khai</th>
+              </tr>
+            </thead>
+            <tbody id="detail-history-tbody">
+              <tr><td colspan="5" class="table-empty-cell">Chưa có lịch sử cập nhật nào.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary modal-close">Đóng</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

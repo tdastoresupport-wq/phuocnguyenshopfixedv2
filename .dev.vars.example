@@ -1,0 +1,38 @@
+# Phước Nguyễn Store — local development environment template
+# Copy to .dev.vars for local Wrangler development only.
+# Never commit .dev.vars or put real credentials in this example file.
+#
+# Cloudflare Pages encrypted secrets are configured with:
+# npx wrangler pages secret put KEY_NAME --project-name phuoc-nguyen-store
+#
+# Keep all payment credentials blank until the merchant's own account is provisioned.
+
+APP_NAME="Phước Nguyễn Store"
+APP_ENV="development"
+PAYMENT_PROVIDER="sepay"
+
+# Required when using SePay. Set real values only in local .dev.vars or Pages Secrets.
+SEPAY_API_TOKEN=""
+SEPAY_BANK_CODE=""
+SEPAY_BANK_ACCOUNT=""
+SEPAY_BANK_ACCOUNT_NAME=""
+
+# Required for encrypted key / blind-box inventory features.
+KEY_ENCRYPTION_KEY=""
+
+# Optional payment providers. Do not populate unless the owner has onboarded them.
+PAYOS_CLIENT_ID=""
+PAYOS_API_KEY=""
+PAYOS_CHECKSUM_KEY=""
+MOMO_PARTNER_CODE=""
+MOMO_ACCESS_KEY=""
+MOMO_SECRET_KEY=""
+
+# Optional abuse protection.
+TURNSTILE_SITE_KEY=""
+TURNSTILE_SECRET_KEY=""
+TURNSTILE_HOSTNAMES="localhost"
+TURNSTILE_ENFORCE="false"
+
+# Optional security reporting.
+SECURITY_CSP_REPORT_ONLY="true"

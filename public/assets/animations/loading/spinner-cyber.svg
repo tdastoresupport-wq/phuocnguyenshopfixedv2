@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" width="100" height="100">
+  <defs>
+    <linearGradient id="spinCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <linearGradient id="spinPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <filter id="spinGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <style>
+      @keyframes spinCW {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      @keyframes spinCCW {
+        0% { transform: rotate(360deg); }
+        100% { transform: rotate(0deg); }
+      }
+      @keyframes pulseCore {
+        0%, 100% { transform: scale(0.9); opacity: 0.7; }
+        50% { transform: scale(1.15); opacity: 1; }
+      }
+      .spin-outer {
+        transform-origin: 50px 50px;
+        animation: spinCW 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      .spin-inner {
+        transform-origin: 50px 50px;
+        animation: spinCCW 2.2s linear infinite;
+      }
+      .spin-core {
+        transform-origin: 50px 50px;
+        animation: pulseCore 1.6s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spin-outer, .spin-inner, .spin-core {
+          animation: none !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Ambient Outer Subtle Ring -->
+  <circle cx="50" cy="50" r="42" stroke="#1e2342" stroke-width="2" opacity="0.6" />
+
+  <!-- Outer Fast Segmented Arc -->
+  <g class="spin-outer" filter="url(#spinGlow)">
+    <path d="M50 8 A42 42 0 0 1 92 50" stroke="url(#spinCyan)" stroke-width="4.5" stroke-linecap="round" />
+    <circle cx="92" cy="50" r="3" fill="#38bdf8" />
+  </g>
+
+  <!-- Inner Slow Counter-Rotating Ring -->
+  <g class="spin-inner">
+    <circle cx="50" cy="50" r="28" stroke="url(#spinPurple)" stroke-width="2.5" stroke-dasharray="14 10 24 12" stroke-linecap="round" opacity="0.85" />
+    <!-- Ticks -->
+    <line x1="50" y1="20" x2="50" y2="24" stroke="#c084fc" stroke-width="2" />
+    <line x1="50" y1="76" x2="50" y2="80" stroke="#c084fc" stroke-width="2" />
+    <line x1="20" y1="50" x2="24" y2="50" stroke="#38bdf8" stroke-width="2" />
+    <line x1="76" y1="50" x2="80" y2="50" stroke="#38bdf8" stroke-width="2" />
+  </g>
+
+  <!-- Pulsing Central Cyber Hex/Core -->
+  <g class="spin-core" filter="url(#spinGlow)">
+    <polygon points="50,38 60,44 60,56 50,62 40,56 40,44" fill="#0c1024" stroke="#38bdf8" stroke-width="2" />
+    <circle cx="50" cy="50" r="4" fill="#38bdf8" />
+  </g>
+</svg>

@@ -1,0 +1,192 @@
+name: Phước Nguyễn Store CI/CD Security & Quality Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - "fix/**"
+      - "feat/**"
+      - "uiux/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  supply-chain-and-build:
+    name: "Supply Chain, Build Reproducibility & Static Assets"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: "Gate 01: Checkout Codebase (Read-Only, No Persisted Credentials)"
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: "Gate 02: Setup Node.js Runtime"
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".node-version"
+          cache: "npm"
+          cache-dependency-path: "package-lock.json"
+
+      - name: "Gate 03: Install Lockfile-Pinned Dependencies"
+        run: npm ci
+
+      - name: "Gate 04: Exhaustive JavaScript Syntax Check"
+        run: npm run check
+
+      - name: "Gate 05: Verify Static Raster Assets & WebP Manifest"
+        run: node scripts/generate-asset-manifest.js && node scripts/verify-raster-assets.js
+
+      - name: "Gate 06: Verify Storefront HTML Pages Advanced Mode"
+        run: node scripts/verify-pages-advanced-mode.js
+
+      - name: "Gate 07: Dynamic Sitemap Generation & Validation"
+        run: node scripts/generate-sitemap.js
+
+      - name: "Gate 08: Deterministic Production Build & Reproducibility Check"
+        run: npm run build && node scripts/verify-build-reproducibility.mjs
+
+      - name: "Gate 08b: Supply Chain, Lockfile, License & npm Audit Policy"
+        run: node scripts/audit-supply-chain.mjs --npm-audit
+
+  commerce-and-core-tests:
+    name: "Core DB, Commerce, Seller, Blindbox & Concurrency Tests"
+    runs-on: ubuntu-latest
+    needs:
+      - supply-chain-and-build
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - name: "Checkout Codebase"
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js Runtime"
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".node-version"
+          cache: "npm"
+          cache-dependency-path: "package-lock.json"
+
+      - name: "Install Dependencies"
+        run: npm ci
+
+      - name: "Build Production Artifact (dist/) for Pages Deployment Verification"
+        run: npm run build
+
+      - name: "Gate 09: Architectural & Core Database Tests (Phases 01-10)"
+        run: node --test tests/phase01.test.js tests/phase02.test.js tests/phase04.test.js tests/phase05.test.js tests/phase06.test.js tests/phase07.test.js tests/phase08.test.js tests/phase09.test.js tests/phase10-services.test.js tests/white-label-branding.test.js
+
+      - name: "Gate 10: UI/UX & Component Library Consistency Tests"
+        run: node --test tests/reart-uiux.test.js tests/global-loader-and-logo.test.js
+
+      - name: "Gate 13: Admin Route Matrix, Products & Orders Regression Tests"
+        run: node --test tests/admin-route-matrix.test.js tests/p1-admin-product-and-dynamic-checkout.test.js tests/p1-admin-inventory-csp-wallet-ui.test.js tests/admin-forensic-audit-v2.test.js tests/admin-forensic-audit-v3-remediation.test.js
+
+      - name: "Gate 14: Payment, Webhook, Ledger, SEO & Reconciliation Tests"
+        run: node --test tests/p1-wallet-inventory-payment-hardening.test.js tests/sepay-integration-audit.test.js tests/security-hardening-v2.test.js tests/full-audit-repair-regression.test.js tests/announcements.test.js tests/technical-seo.test.js tests/v3-forensic-audit-and-hardening.test.js
+
+      - name: "Gate 15 & 16: V5 Financial Hardening, Commerce Overhaul, Seller & Concurrency"
+        run: node --test tests/v5-financial-and-security-hardening.test.js tests/v5-true-concurrency.test.js tests/critical-commerce-engine-overhaul.test.js tests/seller-system.test.js tests/pages-deployment-verification.test.js
+
+      - name: "Gate 19 & 20: Key Pool, Blindbox, Free Fire Mystery Vault & Worker Threads Concurrency"
+        run: node --test tests/admin-api-wiring.test.js tests/features-key-pool-net-reset-blindbox.test.js tests/true-inventory-concurrency.test.js tests/admin-dashboard-remediation.test.js tests/inventory-crypto-matrix.test.js tests/ff-blindbox-accounts.test.js tests/ff-blindbox-concurrency.test.js
+
+  security-and-crypto-regression:
+    name: "Security Hardening Phases 01-07, Auth, WAF & Crypto Tests"
+    runs-on: ubuntu-latest
+    needs:
+      - supply-chain-and-build
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - name: "Checkout Codebase"
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js Runtime"
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".node-version"
+          cache: "npm"
+          cache-dependency-path: "package-lock.json"
+
+      - name: "Install Dependencies"
+        run: npm ci
+
+      - name: "Gate 11: Authentication, Sessions & RBAC Authorization Tests"
+        run: node --test tests/p0-auth-profile-flow.test.js tests/p0-admin-pages-redirect.test.js tests/p0-profile-persistence.test.js tests/p0-admin-auth-error-states.test.js tests/admin-users-rbac-real.test.js
+
+      - name: "Gate 12: Sensitive Data, Secret Redaction & Source Protection Tests"
+        run: node --test tests/logger-redaction.test.js tests/frontend-source-protection.test.js
+
+      - name: "Gate 21: Overnight Hardening, Security Defense Kit & Security Center Baseline"
+        run: node --test tests/overnight-hardening-regression.test.js tests/security-defense-kit.test.js tests/security-center-and-hardening.test.js
+
+      - name: "Gate 22: Security Hardening Phases 01-08 Matrix (Fulfillment, Auth, Fail-Closed, WAF, Abuse, Crypto, CI, Final Verification)"
+        run: node --test tests/phase01-durable-fulfillment.test.js tests/phase02-auth-hardening.test.js tests/phase03-edge-fail-closed.test.js tests/phase04-cloudflare-waf.test.js tests/phase05-abuse-control.test.js tests/phase06-cryptography.test.js tests/phase07-ci-supply-chain-regression.test.js tests/phase08-final-verification.test.js tests/argon-master-repair-regression.test.js tests/principal-security-remediation.test.js
+
+  browser-e2e-and-smoke:
+    name: "Browser E2E (DevTools, Admin 18-Page, Storefront & Wallet)"
+    runs-on: ubuntu-latest
+    needs:
+      - supply-chain-and-build
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - name: "Checkout Codebase"
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js Runtime"
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".node-version"
+          cache: "npm"
+          cache-dependency-path: "package-lock.json"
+
+      - name: "Install Dependencies"
+        run: npm ci
+
+      - name: "Preflight Chromium Runtime Discovery"
+        run: |
+          if CHROME_FOUND=$(node -e "import('./scripts/browser-launcher.js').then(m => console.log(m.findBrowser())).catch(() => process.exit(1))" 2>/dev/null); then
+            echo "CHROME_PATH=$CHROME_FOUND" >> "$GITHUB_ENV"
+            echo "Detected pre-installed browser: $CHROME_FOUND"
+          else
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends chromium-browser
+            CHROME_FOUND=$(node -e "import('./scripts/browser-launcher.js').then(m => console.log(m.findBrowser()))")
+            echo "CHROME_PATH=$CHROME_FOUND" >> "$GITHUB_ENV"
+            echo "Installed fallback browser: $CHROME_FOUND"
+          fi
+
+      - name: "Gate 17: Live Browser DevTools Resilience Audit (F12, Source Maps, CSP)"
+        run: node scripts/verify-devtools-resilience.js
+
+      - name: "Gate 18: Live Browser Admin 18-Page E2E & Storefront Smoke Audit"
+        run: node scripts/verify-admin-e2e.js && node scripts/verify-storefront-smoke.js
+
+      - name: "Gate 23: Live Browser Wallet Top-Up Experience E2E Suite"
+        run: node --test tests/wallet-topup-experience-overhaul.test.js

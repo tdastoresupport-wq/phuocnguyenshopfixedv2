@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <defs>
+    <linearGradient id="bsBg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="bsGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+      <stop offset="65%" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bsWing" x1="90" y1="100" x2="310" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="bsBolt" x1="185" y1="75" x2="215" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bsBg)"/>
+  <circle cx="200" cy="150" r="132" fill="url(#bsGlow)"/>
+  <path d="M138 176 L80 128 L118 126 L92 94 L148 118 Z" fill="url(#bsWing)" opacity="0.9"/>
+  <path d="M262 176 L320 128 L282 126 L308 94 L252 118 Z" fill="url(#bsWing)" opacity="0.9"/>
+  <polygon points="200,56 258,104 240,204 200,238 160,204 142,104" fill="#1e293b" stroke="#7dd3fc" stroke-width="3"/>
+  <path d="M168 142 L200 112 L232 142" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M168 172 L200 142 L232 172" stroke="#818cf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M208 82 L180 144 H204 L192 208 L224 138 H200 Z" fill="url(#bsBolt)"/>
+  <g fill="#bae6fd">
+    <circle cx="118" cy="212" r="3"/>
+    <circle cx="282" cy="212" r="3"/>
+    <circle cx="200" cy="40" r="3.5"/>
+  </g>
+</svg>

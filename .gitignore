@@ -1,0 +1,56 @@
+# Node dependencies
+node_modules/
+
+# Cloudflare Wrangler local environment
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+backups/
+
+# Build output & caches
+dist/
+.cache/
+
+# Operating System & IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.bak
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archives & Backups
+*.zip
+*.tar.gz
+ZevX-Store-Phase-01/
+ZevX-Store-Skills/
+ZevX-Store-UIUX-Skills-Pack/
+ZevX-Store-Full-Repository-Repair-Super-Prompts/
+ZevX-Store-Security-Defense-Kit/
+ZevX-Advanced-Security-Skills/
+
+
+*.mp4
+!public/assets/video/*.mp4
+temp_frames/
+temp_logo_frames/
+test-artifacts/
+
+backup*.sql
+*.exe

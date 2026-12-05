@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" width="200" height="200">
+  <defs>
+    <filter id="partGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <style>
+      @keyframes floatUp1 {
+        0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+        25% { opacity: 0.9; }
+        75% { opacity: 0.7; }
+        100% { transform: translateY(-70px) translateX(15px); opacity: 0; }
+      }
+      @keyframes floatUp2 {
+        0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+        30% { opacity: 0.8; }
+        70% { opacity: 0.6; }
+        100% { transform: translateY(-80px) translateX(-18px); opacity: 0; }
+      }
+      @keyframes pulseDust {
+        0%, 100% { transform: scale(0.8); opacity: 0.3; }
+        50% { transform: scale(1.3); opacity: 1; }
+      }
+      .p1 { animation: floatUp1 4s ease-in-out infinite; }
+      .p2 { animation: floatUp2 5.5s ease-in-out infinite 1.2s; }
+      .p3 { animation: floatUp1 4.8s ease-in-out infinite 2.5s; }
+      .p4 { animation: floatUp2 6s ease-in-out infinite 0.7s; }
+      .p-pulse { animation: pulseDust 3s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .p1, .p2, .p3, .p4, .p-pulse {
+          animation: none !important;
+          opacity: 0.5;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Group 1: Cyan Drifting Particles -->
+  <g class="p1" filter="url(#partGlow)">
+    <circle cx="50" cy="160" r="3" fill="#38bdf8" />
+    <circle cx="140" cy="170" r="2.5" fill="#38bdf8" />
+    <rect x="75" y="145" width="4" height="4" rx="1" fill="#38bdf8" transform="rotate(45 77 147)" />
+  </g>
+
+  <!-- Group 2: Purple Drifting Particles -->
+  <g class="p2" filter="url(#partGlow)">
+    <circle cx="95" cy="180" r="3.5" fill="#c084fc" />
+    <circle cx="30" cy="150" r="2" fill="#c084fc" />
+    <rect x="165" y="160" width="3.5" height="3.5" rx="1" fill="#c084fc" transform="rotate(45 167 162)" />
+  </g>
+
+  <!-- Group 3: Midfield Fine Sparks -->
+  <g class="p3" filter="url(#partGlow)">
+    <circle cx="120" cy="130" r="2" fill="#818cf8" />
+    <circle cx="65" cy="110" r="2.5" fill="#34d399" />
+    <circle cx="170" cy="120" r="2" fill="#38bdf8" />
+  </g>
+
+  <!-- Group 4: Ambient Floating Crosses -->
+  <g class="p4" filter="url(#partGlow)">
+    <path d="M40 90 L40 98 M36 94 L44 94" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M150 80 L150 88 M146 84 L154 84" stroke="#c084fc" stroke-width="1.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Steady Ambient Pulsing Cores -->
+  <g class="p-pulse" filter="url(#partGlow)">
+    <circle cx="100" cy="90" r="2" fill="#38bdf8" />
+    <circle cx="80" cy="50" r="1.5" fill="#c084fc" />
+    <circle cx="130" cy="60" r="2" fill="#ffffff" />
+  </g>
+</svg>

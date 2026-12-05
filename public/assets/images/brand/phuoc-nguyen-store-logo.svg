@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 160" role="img" aria-labelledby="title desc">
+  <title id="title">Phước Nguyễn Store</title>
+  <desc id="desc">Biểu tượng PN màu xanh biển và chữ Phước Nguyễn Store</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#56d5ff"/>
+      <stop offset=".48" stop-color="#1689e8"/>
+      <stop offset="1" stop-color="#0755b4"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#153f70"/>
+      <stop offset="1" stop-color="#0a1c35"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 8)">
+    <rect width="144" height="144" rx="38" fill="url(#glass)" stroke="#2b9be8" stroke-opacity=".7" stroke-width="3"/>
+    <path d="M35 105V39h38c21 0 34 11 34 30S94 99 73 99H56v6H35Zm21-25h16c9 0 14-4 14-11s-5-11-14-11H56v22Z" fill="url(#blue)"/>
+    <path d="M80 105V39h19l28 38V39h20v66h-18l-29-39v39H80Z" fill="#e9f7ff"/>
+    <path d="M24 121h96" stroke="#56d5ff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g fill="#f4faff" font-family="Inter,Segoe UI,Arial,sans-serif">
+    <text x="178" y="76" font-size="48" font-weight="800" letter-spacing="-1.8">Phước Nguyễn</text>
+    <text x="181" y="119" font-size="25" font-weight="700" letter-spacing="8" fill="#55c9ff">STORE</text>
+  </g>
+</svg>

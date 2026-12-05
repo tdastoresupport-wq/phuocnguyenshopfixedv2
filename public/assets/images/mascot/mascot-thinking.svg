@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" width="200" height="200">
+  <defs>
+    <linearGradient id="bgGrad4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2a2254" /><stop offset="100%" stop-color="#0e1124" /></linearGradient>
+    <linearGradient id="cyan4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8" /><stop offset="100%" stop-color="#06b6d4" /></linearGradient>
+    <linearGradient id="purple4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c084fc" /><stop offset="100%" stop-color="#7c3aed" /></linearGradient>
+    <filter id="glow4"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+  </defs>
+
+  <!-- Tail -->
+  <path d="M52 145 C25 150 15 120 30 95 C40 80 55 90 48 115 C45 128 50 138 58 142" stroke="url(#purple4)" stroke-width="8" stroke-linecap="round" fill="none" filter="url(#glow4)" />
+
+  <!-- Ears (Left tilted in contemplation) -->
+  <path d="M60 62 L32 26 L76 47 Z" fill="url(#bgGrad4)" stroke="url(#purple4)" stroke-width="2" />
+  <path d="M58 54 L40 33 L70 46 Z" fill="url(#cyan4)" opacity="0.85" filter="url(#glow4)" />
+  <path d="M138 60 L160 20 L122 45 Z" fill="url(#bgGrad4)" stroke="url(#purple4)" stroke-width="2" />
+  <path d="M140 52 L152 28 L128 44 Z" fill="url(#cyan4)" opacity="0.85" filter="url(#glow4)" />
+
+  <!-- Body -->
+  <path d="M68 130 C68 120 78 112 100 112 C122 112 132 120 132 130 L136 165 C136 172 130 178 122 178 H78 C70 178 64 172 64 165 Z" fill="url(#bgGrad4)" stroke="#3b3765" stroke-width="2" />
+  <rect x="91" y="132" width="18" height="18" rx="5" fill="#13182e" stroke="url(#cyan4)" stroke-width="1.8" />
+  <path d="M96 137 L104 137 L96 145 L104 145" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" />
+
+  <!-- Head -->
+  <ellipse cx="98" cy="85" rx="46" ry="40" fill="url(#bgGrad4)" stroke="url(#purple4)" stroke-width="2.5" />
+  <ellipse cx="98" cy="85" rx="44" ry="38" fill="#111528" />
+
+  <!-- Visor Screen -->
+  <rect x="63" y="66" width="70" height="36" rx="14" fill="#090b14" stroke="#252b48" stroke-width="1.5" />
+  <rect x="65" y="68" width="66" height="32" rx="12" fill="#0d1122" />
+
+  <!-- Holographic Visor Eyes (Thinking: Pondering look with dot mouth) -->
+  <g filter="url(#glow4)">
+    <!-- Tilted curious eyebrows -->
+    <path d="M76 77 L86 74" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" />
+    <path d="M110 74 L120 77" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" />
+    <circle cx="81" cy="82" r="3.5" fill="#38bdf8" />
+    <circle cx="115" cy="82" r="3.5" fill="#38bdf8" />
+    <!-- Puzzled small 'o' mouth -->
+    <circle cx="98" cy="91" r="2.5" stroke="#38bdf8" stroke-width="1.8" fill="none" />
+  </g>
+
+  <!-- Left Arm (Pondering, paw on chin) -->
+  <path d="M72 135 Q78 115 88 102" stroke="url(#bgGrad4)" stroke-width="12" stroke-linecap="round" />
+  <ellipse cx="90" cy="100" rx="7" ry="7" fill="#201b45" stroke="url(#cyan4)" stroke-width="1.5" />
+
+  <!-- Right Arm (Resting) -->
+  <ellipse cx="128" cy="148" rx="8" ry="10" fill="#201b45" stroke="url(#cyan4)" stroke-width="1.5" />
+
+  <!-- Holographic Thinking Bubble / Dots -->
+  <circle cx="140" cy="52" r="3" fill="#a78bfa" filter="url(#glow4)" />
+  <circle cx="152" cy="42" r="4.5" fill="#c084fc" filter="url(#glow4)" />
+  <circle cx="168" cy="30" r="7" fill="#38bdf8" filter="url(#glow4)" />
+  <text x="168" y="34" font-family="Inter, sans-serif" font-size="10" font-weight="900" fill="#090b14" text-anchor="middle">?</text>
+</svg>

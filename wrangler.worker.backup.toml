@@ -1,0 +1,128 @@
+# ==============================================================================
+# CẤU HÌNH CLOUDFLARE WORKERS — PHUOC NGUYEN STORE
+# Kiến trúc: Cloudflare Workers + D1 Database + Workers Static Assets
+# Quản lý tài nguyên tĩnh qua Cloudflare Workers Static Assets (Zero External Storage)
+# ==============================================================================
+
+name = "phuoc-nguyen-store-worker"
+main = "src/worker.js"
+compatibility_date = "2026-10-30"
+upload_source_maps = true
+workers_dev = true
+
+# ------------------------------------------------------------------------------
+# Cron Triggers:
+# - */5 * * * *: quét dọn đơn hàng pending quá hạn (giải phóng tồn kho & keys)
+# - 17 3 * * *: dọn log security_events quá hạn retention (7 ngày)
+# ------------------------------------------------------------------------------
+[triggers]
+crons = ["*/5 * * * *", "17 3 * * *"]
+
+# ------------------------------------------------------------------------------
+# Cloudflare Workers Static Assets (Development: ./public; Staging/Prod: ./dist)
+# Worker được cấu hình run_worker_first = true để Worker nhận toàn bộ request trước.
+# Worker kiểm tra tình trạng kết nối D1 trước khi trả về bất kỳ tài liệu HTML nào.
+# ------------------------------------------------------------------------------
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# ------------------------------------------------------------------------------
+# Cloudflare D1 Database Binding (Local Development Isolated ID)
+# LƯU Ý: Local dev sử dụng database_id độc lập hoàn toàn với Production để tránh
+# nguy cơ nhầm lẫn môi trường khi thao tác CLI.
+# ------------------------------------------------------------------------------
+[[d1_databases]]
+binding = "DB"
+database_name = "phuoc-nguyen-store-db"
+database_id = "00000000-0000-4000-8000-000000000001"
+migrations_dir = "migrations"
+
+[[d1_databases]]
+binding = "SECURITY_DB"
+database_name = "phuoc-nguyen-store-db"
+database_id = "00000000-0000-4000-8000-000000000001"
+migrations_dir = "migrations"
+
+# Edge Auth Rate Limiter (tùy chọn — mở comment và điền namespace_id số nguyên duy nhất từ Cloudflare Dashboard)
+# [[ratelimits]]
+# name = "SECURITY_AUTH_LIMITER"
+# namespace_id = "1001"
+# simple = { limit = 10, period = 60 }
+
+# ------------------------------------------------------------------------------
+# Biến môi trường công khai (Không lưu secrets tại đây)
+# Lưu ý bảo mật: SEPAY_*, KEY_ENCRYPTION_KEY, PASSWORD_PEPPER, CLOUDFLARE_* PHẢI
+# lưu qua Worker Secrets (`npx wrangler secret put --config wrangler.worker.backup.toml`),
+# tuyệt đối không đặt vào [vars].
+# ------------------------------------------------------------------------------
+[vars]
+APP_NAME = "Phước Nguyễn Store"
+APP_ENV = "development"
+PAYMENT_PROVIDER = "sepay"
+
+# ------------------------------------------------------------------------------
+# Cloudflare Workers Observability (Logs & Traces)
+# ------------------------------------------------------------------------------
+[observability]
+enabled = true
+
+# ------------------------------------------------------------------------------
+# Môi trường Staging (Kiểm thử, Sandbox, Migration Test — sử dụng artifact ./dist)
+# ------------------------------------------------------------------------------
+[env.staging]
+name = "phuoc-nguyen-store-staging"
+
+[env.staging.assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+
+[env.staging.vars]
+APP_NAME = "Phước Nguyễn Store (Staging)"
+APP_ENV = "staging"
+PAYMENT_PROVIDER = "sepay"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "phuoc-nguyen-store-preview-db"
+database_id = "00000000-0000-4000-8000-000000000102"
+migrations_dir = "migrations"
+
+[[env.staging.d1_databases]]
+binding = "SECURITY_DB"
+database_name = "phuoc-nguyen-store-preview-db"
+database_id = "00000000-0000-4000-8000-000000000102"
+migrations_dir = "migrations"
+
+# ------------------------------------------------------------------------------
+# Môi trường Production (Sản phẩm thật, Đơn thật, Khách thật — sử dụng artifact ./dist)
+# ------------------------------------------------------------------------------
+[env.production]
+name = "phuoc-nguyen-store-worker"
+
+[env.production.triggers]
+crons = ["*/5 * * * *", "17 3 * * *"]
+
+[env.production.assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+
+[env.production.vars]
+APP_NAME = "Phước Nguyễn Store"
+APP_ENV = "production"
+PAYMENT_PROVIDER = "sepay"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "phuoc-nguyen-store-db"
+database_id = "00000000-0000-4000-8000-000000000101"
+migrations_dir = "migrations"
+
+[[env.production.d1_databases]]
+binding = "SECURITY_DB"
+database_name = "phuoc-nguyen-store-db"
+database_id = "00000000-0000-4000-8000-000000000101"
+migrations_dir = "migrations"

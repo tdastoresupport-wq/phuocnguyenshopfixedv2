@@ -1,0 +1,273 @@
+/**
+ * ZevX Store — Admin Free Fire Mystery Vault Stylesheet
+ * Strict CSP Compliant: 0 inline styles.
+ */
+
+.ff-badge-mythic {
+  background: rgba(239, 68, 68, 0.18);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.ff-badge-legendary {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.ff-badge-epic {
+  background: rgba(168, 85, 247, 0.18);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.ff-badge-rare {
+  background: rgba(59, 130, 246, 0.18);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.ff-badge-common {
+  background: rgba(148, 163, 184, 0.18);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.ff-compliance-approved {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ff-compliance-unverified {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ff-compliance-rejected {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tab-bar-nav {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-color, #27272a);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted, #a1a1aa);
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  color: var(--text-main, #f4f4f5);
+}
+
+.tab-btn.active {
+  color: #f97316;
+  border-bottom-color: #f97316;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.code-box {
+  background: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 6px;
+  padding: 12px;
+  font-family: monospace;
+  font-size: 12px;
+  color: #e4e4e7;
+  max-height: 250px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.ff-admin-env-pill {
+  background: rgba(249, 115, 22, 0.15);
+  color: #fb923c;
+  border: 1px solid rgba(249, 115, 22, 0.3);
+}
+
+.ff-admin-alert-banner {
+  margin-bottom: 20px;
+  border-left: 4px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.05);
+  padding: 14px 18px;
+}
+
+.ff-admin-flex-between {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ff-admin-alert-title {
+  color: #fbbf24;
+  font-size: 14px;
+}
+
+.ff-admin-alert-desc {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-muted, #a1a1aa);
+  line-height: 1.5;
+}
+
+.ff-admin-kpi-grid {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-bottom: 24px;
+}
+
+.ff-kpi-blue { color: #3b82f6; }
+.ff-kpi-amber { color: #f59e0b; }
+.ff-kpi-emerald { color: #10b981; }
+.ff-kpi-rose { color: #ef4444; }
+
+.ff-admin-section-mb {
+  margin-bottom: 24px;
+}
+
+.ff-admin-section-sm {
+  margin-bottom: 16px;
+}
+
+.ff-admin-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.ff-admin-heading-reset {
+  margin: 0;
+  font-size: 16px;
+}
+
+.ff-admin-muted-text {
+  font-size: 13px;
+  color: var(--text-muted, #a1a1aa);
+  margin-bottom: 8px;
+}
+
+.ff-admin-filter-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ff-admin-filter-col-200 { min-width: 200px; }
+.ff-admin-filter-col-150 { min-width: 150px; }
+.ff-admin-filter-col-flex { flex: 1; min-width: 200px; }
+.ff-admin-filter-btn { min-width: 120px; }
+
+.ff-admin-preview-stage {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--bg-surface-elevated, #18181b);
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #27272a);
+}
+
+.ff-admin-prev-error-list {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #f87171;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.ff-admin-table-subheading {
+  margin-top: 0;
+  font-size: 15px;
+}
+
+.ff-admin-select-max-350 {
+  max-width: 350px;
+}
+
+.ff-modal-card-500 { max-width: 500px; }
+.ff-modal-card-520 { max-width: 520px; }
+.ff-form-group-mb { margin-bottom: 12px; }
+.ff-modal-footer-end {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.ff-textarea-h80 { height: 80px; }
+
+.ff-flex-actions { display: inline-flex; gap: 6px; }
+.ff-flex-actions-sm { display: inline-flex; gap: 4px; }
+.ff-text-meta { font-size: 12px; }
+.ff-stat-success { color: #34d399; }
+.ff-stat-warning { color: #fbbf24; }
+.ff-stat-danger { color: #f87171; }
+.ff-odds-highlight { color: #f97316; font-size: 15px; }
+

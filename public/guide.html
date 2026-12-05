@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="vi" data-ds="phuoc" data-store-brand="phuoc-nguyen">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0d14">
+  <meta name="description" content="Hướng dẫn chọn file, đặt mua, thanh toán và tra cứu đơn hàng tại Phước Nguyễn Store.">
+  <meta name="robots" content="index, follow">
+<title>Hướng Dẫn Mua Hàng &amp; Thanh Toán — Phước Nguyễn Store</title>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-loader.svg" as="image" type="image/gif">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-logo.svg" as="image" type="image/gif">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/design-system.css">
+  <link rel="stylesheet" href="/assets/css/storefront.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/css/phuoc-system.css">
+
+    <script src="/assets/js/components/global-loader.js" defer></script>
+  <script src="/assets/js/components/devtools-deterrence.js" defer></script>
+<script src="/assets/js/api.js" defer></script>
+  <script src="/assets/js/auth.js" defer></script>
+  <script src="/assets/js/components/notification.js" defer></script>
+  <script src="/assets/js/components/header.js" defer></script>
+  <script src="/assets/js/components/footer.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua điều hướng</a>
+
+  <!-- Centralized Branded Global Loading System -->
+  <div id="zevx-global-loader" class="zevx-global-loader is-initial is-active" role="status" aria-live="polite" aria-label="Đang tải Phước Nguyễn Store" aria-busy="true">
+    <div class="zevx-loader-backdrop"></div>
+    <div class="zevx-loader-stage">
+      <div class="zevx-loader-glow"></div>
+      <img src="/assets/images/brand/phuoc-nguyen-store-loader.svg" alt="Đang tải Phước Nguyễn Store" class="zevx-loader-gif" width="300" height="200">
+    </div>
+  </div>
+
+  <aside class="announcement-bar" role="complementary" aria-label="Thông báo cửa hàng">
+    <span class="highlight">Phước Nguyễn Store</span> — Niêm yết giá minh bạch, kiểm tra tồn kho thực tế và đối soát thanh toán VietQR tự động theo mã đơn hàng.
+    <a href="/products.html">Khám phá sản phẩm ngay</a>
+  </aside>
+
+  <header class="site-header">
+    <div class="header-container">
+      <a class="header-brand" href="/" aria-label="Phước Nguyễn Store — Trang chủ">
+        <img class="brand-logo-img" src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store — Trang chủ">
+      </a>
+
+      <nav class="header-nav" aria-label="Điều hướng chính">
+        <a class="site-nav-link" href="/">Trang chủ</a>
+        <a class="site-nav-link" href="/products.html">Sản phẩm</a>
+        <a class="site-nav-link" href="/order-lookup.html">Tra cứu đơn</a>
+        <a class="site-nav-link" href="/guide.html">Hướng dẫn</a>
+      </nav>
+
+      <div class="header-search-wrap">
+        <form class="search-form" id="global-search-form" role="search">
+          <label for="global-search-input" class="sr-only">Tìm kiếm sản phẩm</label>
+          <input
+            type="search"
+            class="search-input"
+            id="global-search-input"
+            placeholder="Tìm sản phẩm..."
+            autocomplete="off"
+          >
+          <button type="submit" class="search-submit-btn">Tìm</button>
+        </form>
+      </div>
+
+      <div class="header-actions-wrap">
+        <a href="/login.html" class="btn btn-sm btn-outline" id="header-login-link">Đăng nhập</a>
+        <a href="/cart.html" class="header-cart-btn" aria-label="Giỏ hàng Phước Nguyễn Store">
+          <svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge is-empty" id="header-cart-count">0</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-toggle-btn"
+          id="mobile-menu-toggle"
+          aria-label="Mở danh mục điều hướng"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu điều hướng di động">
+      <div class="drawer-header">
+        <a href="/" class="header-brand">
+          <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store" class="brand-logo-img">
+        </a>
+        <button type="button" class="drawer-close-btn" id="mobile-nav-close" aria-label="Đóng menu">&times;</button>
+      </div>
+      <div class="drawer-search-box">
+        <form class="search-form" id="mobile-search-form" role="search">
+          <label for="mobile-search-input" class="sr-only">Tìm kiếm sản phẩm</label>
+          <input
+            type="search"
+            class="search-input"
+            id="mobile-search-input"
+            placeholder="Tìm sản phẩm..."
+            autocomplete="off"
+          >
+          <button type="submit" class="search-submit-btn">Tìm</button>
+        </form>
+      </div>
+      <nav class="drawer-nav" aria-label="Liên kết di động">
+        <a class="drawer-link" href="/">Trang chủ</a>
+        <a class="drawer-link" href="/products.html">Sản phẩm</a>
+        <a class="drawer-link" href="/order-lookup.html">Tra cứu đơn</a>
+        <a class="drawer-link" href="/guide.html">Hướng dẫn</a>
+        <a class="drawer-link" href="/cart.html">Giỏ hàng</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main-content" class="container policy-page-shell">
+    <nav class="breadcrumbs" aria-label="Đường dẫn trang">
+      <a href="/">Trang chủ</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="current" aria-current="page">Hướng dẫn mua hàng</span>
+    </nav>
+
+    <div class="policy-layout">
+      <aside class="policy-nav-card" aria-label="Danh mục chính sách và hướng dẫn">
+        <div class="policy-nav-title">Tài Liệu Cửa Hàng</div>
+        <a class="policy-nav-link active" href="/guide.html" aria-current="page">Hướng dẫn mua hàng</a>
+        <a class="policy-nav-link" href="/warranty.html">Bảo hành &amp; Hoàn tiền</a>
+        <a class="policy-nav-link" href="/terms.html">Điều khoản dịch vụ</a>
+        <a class="policy-nav-link" href="/privacy.html">Chính sách bảo mật</a>
+      </aside>
+
+      <article class="policy-article-card">
+        <div class="policy-prose">
+          <h1>Hướng Dẫn Mua Hàng &amp; Thanh Toán</h1>
+          <span class="policy-updated-meta">Quy trình 4 bước minh bạch · Dành cho thành viên &amp; khách vãng lai</span>
+
+          <p>
+            Tại <strong>Phước Nguyễn Store</strong>, quý khách có thể đăng nhập tài khoản để lưu trọn vẹn lịch sử đơn hàng hoặc đặt mua nhanh không cần đăng ký. Toàn bộ quy trình diễn ra qua 4 bước rõ ràng dưới đây:
+          </p>
+
+          <div class="guide-steps-grid">
+            <div class="guide-step-card">
+              <span class="guide-step-num">1</span>
+              <h3>Chọn Sản Phẩm Còn Kho</h3>
+              <p>Kiểm tra giá VND niêm yết, số lượng tồn kho thực tế và mô tả bàn giao tại <a href="/products.html">Danh mục sản phẩm</a> rồi thêm vào giỏ hàng.</p>
+            </div>
+            <div class="guide-step-card">
+              <span class="guide-step-num">2</span>
+              <h3>Điền Thông Tin Nhận Hàng</h3>
+              <p>Điền chính xác các thông tin được yêu cầu trong quá trình đặt mua. Kiểm tra lại nội dung trước khi xác nhận đơn hàng.</p>
+            </div>
+            <div class="guide-step-card">
+              <span class="guide-step-num">3</span>
+              <h3>Quét VietQR Hoặc Chuyển Khoản</h3>
+              <p>Sử dụng ứng dụng ngân hàng quét mã VietQR hoặc sao chép số tài khoản kèm nội dung chuyển khoản khớp chính xác mã đơn <code>ZX-YYMM-XXXXXX</code>.</p>
+            </div>
+            <div class="guide-step-card">
+              <span class="guide-step-num">4</span>
+              <h3>Xác Nhận &amp; Nhận File</h3>
+              <p>Sau khi thanh toán được xác nhận, theo dõi trạng thái đơn và thông tin nhận file tại trang tra cứu đơn hàng.</p>
+            </div>
+          </div>
+
+          <h2>Lưu Ý Quan Trọng Khi Chuyển Khoản VietQR</h2>
+          <ul>
+            <li><strong>Giữ nguyên nội dung chuyển khoản:</strong> Luôn đảm bảo phần nội dung chuyển khoản có chứa mã đơn hàng định dạng <code>ZX-YYMM-XXXXXX</code> (nút <em>Sao chép nội dung</em> trên màn hình thanh toán giúp quý khách tránh gõ nhầm).</li>
+            <li><strong>Đúng số tiền thanh toán:</strong> Chuyển khoản khớp 100% tổng giá trị đơn hàng VND hiển thị trên phiếu thanh toán để đối soát tự động không bị treo chờ duyệt tay.</li>
+            <li><strong>Chuyển khoản liên ngân hàng 24/7:</strong> Ưu tiên chọn chuyển nhanh Napas 247 để giao dịch được ghi nhận trong vài chục giây kể cả ngoài giờ hành chính.</li>
+          </ul>
+
+          <h2>Cách Tra Cứu Tiến Độ Đơn Hàng Đã Đặt</h2>
+          <ul>
+            <li><strong>Nếu đã đăng nhập tài khoản:</strong> Truy cập mục <a href="/orders.html">Lịch sử đơn hàng</a> để xem toàn bộ danh sách đơn, trạng thái thanh toán và thông tin bàn giao đầy đủ.</li>
+            <li><strong>Nếu mua nhanh không đăng nhập:</strong> Lưu lại mã đơn <code>ZX-YYMM-XXXXXX</code> và nhập vào trang <a href="/order-lookup.html">Tra cứu đơn hàng</a> bất kỳ lúc nào để kiểm tra tiến độ xử lý.</li>
+          </ul>
+
+
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer" >
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand-head">
+            <a href="/" aria-label="Phước Nguyễn Store Trang Chủ">
+              <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store" class="footer-logo-img">
+            </a>
+            <img src="/assets/images/mascot/phuoc-nguyen-companion.svg" alt="Phước Nguyễn Store" class="footer-mascot-badge" loading="lazy">
+          </div>
+          <p class="footer-brand-desc">Cửa hàng file kỹ thuật số. Thông tin sản phẩm, giá bán và tình trạng hiện có được hiển thị theo dữ liệu cửa hàng.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Cửa Hàng</h4>
+          <ul class="footer-links">
+            <li><a href="/products.html">Tất cả sản phẩm</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tiện Ích Mua Hàng</h4>
+          <ul class="footer-links">
+            <li><a href="/cart.html">Giỏ hàng của tôi</a></li>
+            <li><a href="/order-lookup.html">Tra cứu tiến độ đơn hàng</a></li>
+            <li><a href="/guide.html">Hướng dẫn mua &amp; thanh toán</a></li>
+            <li><a href="/login.html">Đăng nhập / Đăng ký</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Chính Sách &amp; Bảo Vệ</h4>
+          <ul class="footer-links">
+            <li><a href="/warranty.html">Chính sách bảo hành &amp; hoàn tiền</a></li>
+            <li><a href="/terms.html">Điều khoản dịch vụ</a></li>
+            <li><a href="/privacy.html">Chính sách bảo mật dữ liệu</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <span>&copy; <span id="footer-year">2026</span> Phước Nguyễn Store. Bảo lưu mọi quyền.</span>
+        <span>Thanh toán chuyển khoản VietQR Napas 247 minh bạch &amp; đối soát theo mã đơn.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" width="200" height="200">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2254" />
+      <stop offset="50%" stop-color="#181a33" />
+      <stop offset="100%" stop-color="#0e1124" />
+    </linearGradient>
+    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="neonPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <style>
+      @keyframes floatHead {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-3px) rotate(1.5deg); }
+      }
+      @keyframes wavePaw {
+        0%, 100% { transform: rotate(-25deg); }
+        50% { transform: rotate(15deg); }
+      }
+      @keyframes tailWag {
+        0%, 100% { transform: rotate(0deg); }
+        50% { transform: rotate(-6deg); }
+      }
+      @keyframes blinkVisor {
+        0%, 92%, 100% { opacity: 1; transform: scaleY(1); }
+        96% { opacity: 0.1; transform: scaleY(0.1); }
+      }
+      @keyframes starPulse {
+        0%, 100% { opacity: 0.4; transform: scale(0.8); }
+        50% { opacity: 1; transform: scale(1.15); }
+      }
+      .anim-head {
+        transform-origin: 100px 100px;
+        animation: floatHead 3.2s ease-in-out infinite;
+      }
+      .anim-paw {
+        transform-origin: 136px 135px;
+        animation: wavePaw 1.4s ease-in-out infinite;
+      }
+      .anim-tail {
+        transform-origin: 58px 142px;
+        animation: tailWag 2.6s ease-in-out infinite;
+      }
+      .anim-eyes {
+        transform-origin: 100px 84px;
+        animation: blinkVisor 4.5s ease-in-out infinite;
+      }
+      .anim-sparkle {
+        transform-origin: 168px 55px;
+        animation: starPulse 2.2s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-head, .anim-paw, .anim-tail, .anim-eyes, .anim-sparkle {
+          animation: none !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Energy Tail (Animated Wag) -->
+  <g class="anim-tail">
+    <path d="M52 145 C25 150 15 120 30 95 C40 80 55 90 48 115 C45 128 50 138 58 142" stroke="url(#neonPurple)" stroke-width="8" stroke-linecap="round" fill="none" filter="url(#glowEffect)" />
+    <circle cx="30" cy="95" r="4" fill="#38bdf8" filter="url(#glowEffect)" />
+  </g>
+
+  <!-- Cyber Fox Ears -->
+  <path d="M62 60 L40 20 L78 45 Z" fill="url(#bodyGrad)" stroke="url(#neonPurple)" stroke-width="2" />
+  <path d="M60 52 L48 28 L72 44 Z" fill="url(#neonCyan)" opacity="0.85" filter="url(#glowEffect)" />
+  <path d="M138 60 L160 20 L122 45 Z" fill="url(#bodyGrad)" stroke="url(#neonPurple)" stroke-width="2" />
+  <path d="M140 52 L152 28 L128 44 Z" fill="url(#neonCyan)" opacity="0.85" filter="url(#glowEffect)" />
+
+  <!-- Cyber Suit Body -->
+  <path d="M68 130 C68 120 78 112 100 112 C122 112 132 120 132 130 L136 165 C136 172 130 178 122 178 H78 C70 178 64 172 64 165 Z" fill="url(#bodyGrad)" stroke="#3b3765" stroke-width="2" />
+  
+  <!-- Glowing Chest Emblem Core -->
+  <rect x="91" y="132" width="18" height="18" rx="5" fill="#13182e" stroke="url(#neonCyan)" stroke-width="1.8" />
+  <path d="M96 137 L104 137 L96 145 L104 145" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowEffect)" />
+
+  <!-- Animated Head Group -->
+  <g class="anim-head">
+    <!-- Head / Helmet -->
+    <ellipse cx="100" cy="85" rx="46" ry="40" fill="url(#bodyGrad)" stroke="url(#neonPurple)" stroke-width="2.5" />
+    <ellipse cx="100" cy="85" rx="44" ry="38" fill="#111528" />
+
+    <!-- Visor Screen -->
+    <rect x="65" y="66" width="70" height="36" rx="14" fill="#090b14" stroke="#252b48" stroke-width="1.5" />
+    <rect x="67" y="68" width="66" height="32" rx="12" fill="#0d1122" />
+
+    <!-- Eyes (Blinking Animation) -->
+    <g class="anim-eyes" filter="url(#glowEffect)">
+      <path d="M78 84 C78 78 86 78 88 84" stroke="url(#neonCyan)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+      <circle cx="83" cy="81" r="1.5" fill="#ffffff" />
+      <path d="M112 84 C112 78 120 78 122 84" stroke="url(#neonCyan)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+      <circle cx="117" cy="81" r="1.5" fill="#ffffff" />
+      <ellipse cx="73" cy="92" rx="3.5" ry="1.5" fill="#c084fc" opacity="0.7" />
+      <ellipse cx="127" cy="92" rx="3.5" ry="1.5" fill="#c084fc" opacity="0.7" />
+      <path d="M96 93 Q100 96 104 93" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" fill="none" />
+    </g>
+  </g>
+
+  <!-- Static Left Paw Resting on hip -->
+  <ellipse cx="68" cy="148" rx="8" ry="10" fill="#201b45" stroke="url(#neonCyan)" stroke-width="1.5" />
+
+  <!-- Animated Right Paw Waving Hello -->
+  <g class="anim-paw">
+    <ellipse cx="140" cy="116" rx="8" ry="10" fill="#201b45" stroke="url(#neonCyan)" stroke-width="1.8" />
+    <circle cx="140" cy="116" r="2.5" fill="#38bdf8" filter="url(#glowEffect)" />
+  </g>
+
+  <!-- Sparkle Accent with Animation -->
+  <g class="anim-sparkle">
+    <path d="M165 55 L168 47 L171 55 L179 58 L171 61 L168 69 L165 61 L157 58 Z" fill="#38bdf8" filter="url(#glowEffect)" />
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 36" fill="none" width="120" height="36">
+  <defs>
+    <linearGradient id="ltdBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c1d95" />
+      <stop offset="100%" stop-color="#1e1035" />
+    </linearGradient>
+    <linearGradient id="ltdBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <filter id="ltdGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <style>
+      @keyframes ltdGlowAnim {
+        0%, 100% { filter: drop-shadow(0 0 4px rgba(192, 132, 252, 0.4)); }
+        50% { filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.9)); }
+      }
+      @keyframes gemFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-1.5px); }
+      }
+      .badge-wrap { animation: ltdGlowAnim 2.5s ease-in-out infinite; }
+      .gem-anim { transform-origin: 18px 18px; animation: gemFloat 1.8s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .badge-wrap, .gem-anim { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <g class="badge-wrap">
+    <!-- Cyber Chamfered Badge Background -->
+    <path d="M10 2 L110 2 L118 10 L118 26 L110 34 L10 34 L2 26 L2 10 Z" fill="url(#ltdBg)" stroke="url(#ltdBorder)" stroke-width="1.5" />
+
+    <!-- Cyber Diamond Icon -->
+    <g class="gem-anim" filter="url(#ltdGlow)">
+      <polygon points="18,9 26,16 18,27 10,16" fill="#c084fc" />
+      <polygon points="18,12 23,16 18,24 13,16" fill="#ede9fe" />
+    </g>
+
+    <!-- Vectorized Text: "LIMITED" -->
+    <g fill="#ffffff" filter="url(#ltdGlow)">
+      <!-- L -->
+      <path d="M34 11 H38 V21 H45 V25 H34 Z" />
+      <!-- I -->
+      <path d="M47 11 H51 V25 H47 Z" />
+      <!-- M -->
+      <path d="M54 11 H58 L61 18 L64 11 H68 V25 H64 V16 L61.5 21 H60.5 L58 16 V25 H54 Z" />
+      <!-- I -->
+      <path d="M71 11 H75 V25 H71 Z" />
+      <!-- T -->
+      <path d="M77 11 H87 V15 H84 V25 H80 V15 H77 Z" />
+      <!-- E -->
+      <path d="M89 11 H98 V14.5 H93 V16.5 H97 V19.5 H93 V21.5 H98 V25 H89 Z" />
+      <!-- D -->
+      <path d="M100 11 H106 C109.5 11 112 13.5 112 18 C112 22.5 109.5 25 106 25 H100 Z M104 14.5 V21.5 H106 C107.5 21.5 108.5 20.5 108.5 18 C108.5 15.5 107.5 14.5 106 14.5 Z" />
+    </g>
+
+    <!-- Cyber Corner Accents -->
+    <rect x="5" y="5" width="2" height="2" fill="#c084fc" />
+    <rect x="113" y="29" width="2" height="2" fill="#c084fc" />
+  </g>
+</svg>

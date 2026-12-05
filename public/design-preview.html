@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0d14">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Phước Nguyễn Store Ocean Blue Digital Commerce Design System — Bảng màu, chữ viết, linh vật Phước Nguyễn Store, minh họa sản phẩm gốc và thành phần giao diện chuẩn.">
+  <title>Design System &amp; Brand Showcase — Phước Nguyễn Store</title>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-loader.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-logo.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/design-system.css">
+  <link rel="stylesheet" href="/assets/css/storefront.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+
+    <script src="/assets/js/components/global-loader.js" defer></script>
+  <script src="/assets/js/components/devtools-deterrence.js" defer></script>
+<script src="/assets/js/api.js" defer></script>
+  <script src="/assets/js/auth.js" defer></script>
+  <script src="/assets/js/components/notification.js" defer></script>
+  <script src="/assets/js/components/header.js" defer></script>
+  <script src="/assets/js/components/footer.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/design-preview.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua điều hướng</a>
+
+  <!-- Centralized Branded Global Loading System -->
+  <div id="zevx-global-loader" class="zevx-global-loader is-initial is-active" role="status" aria-live="polite" aria-label="Đang tải Phước Nguyễn Store" aria-busy="true">
+    <div class="zevx-loader-backdrop"></div>
+    <div class="zevx-loader-stage">
+      <div class="zevx-loader-glow"></div>
+      <img src="/assets/images/brand/phuoc-nguyen-store-loader.svg" alt="Đang tải Phước Nguyễn Store" class="zevx-loader-gif" width="300" height="200">
+    </div>
+  </div>
+
+  <aside class="announcement-bar" role="complementary" aria-label="Thông báo cửa hàng">
+    <span class="highlight">Phước Nguyễn Store — Design System</span> — Ngôn ngữ thị giác Ocean Blue Digital Commerce nội bộ phục vụ kiểm định đồng bộ UI/UX.
+    <a href="/">Quay về cửa hàng</a>
+  </aside>
+
+  <header class="site-header">
+    <div class="header-container">
+      <a class="header-brand" href="/" aria-label="Phước Nguyễn Store — Trang chủ">
+        <img class="brand-logo-img" src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store — Trang chủ">
+      </a>
+
+      <nav class="header-nav" aria-label="Điều hướng chính">
+        <a class="site-nav-link" href="/">Trang chủ</a>
+        <a class="site-nav-link" href="/products.html">Sản phẩm</a>
+        <a class="site-nav-link" href="/order-lookup.html">Tra cứu đơn</a>
+        <a class="site-nav-link" href="/guide.html">Hướng dẫn</a>
+      </nav>
+
+      <div class="header-search-wrap">
+        <form class="search-form" id="global-search-form" role="search">
+          <label for="global-search-input" class="sr-only">Tìm kiếm sản phẩm</label>
+          <input
+            type="search"
+            class="search-input"
+            id="global-search-input"
+            placeholder="Tìm sản phẩm..."
+            autocomplete="off"
+          >
+          <button type="submit" class="search-submit-btn">Tìm</button>
+        </form>
+      </div>
+
+      <div class="header-actions-wrap">
+        <a href="/login.html" class="btn btn-sm btn-outline" id="header-login-link">Đăng nhập</a>
+        <a href="/cart.html" class="header-cart-btn" aria-label="Giỏ hàng Phước Nguyễn Store">
+          <svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge is-empty" id="header-cart-count">0</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-toggle-btn"
+          id="mobile-menu-toggle"
+          aria-label="Mở danh mục điều hướng"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu điều hướng di động">
+      <div class="drawer-header">
+        <a href="/" class="header-brand">
+          <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store" class="brand-logo-img">
+        </a>
+        <button type="button" class="drawer-close-btn" id="mobile-nav-close" aria-label="Đóng menu">&times;</button>
+      </div>
+      <div class="drawer-search-box">
+        <form class="search-form" id="mobile-search-form" role="search">
+          <label for="mobile-search-input" class="sr-only">Tìm kiếm sản phẩm</label>
+          <input
+            type="search"
+            class="search-input"
+            id="mobile-search-input"
+            placeholder="Tìm sản phẩm..."
+            autocomplete="off"
+          >
+          <button type="submit" class="search-submit-btn">Tìm</button>
+        </form>
+      </div>
+      <nav class="drawer-nav" aria-label="Liên kết di động">
+        <a class="drawer-link" href="/">Trang chủ</a>
+        <a class="drawer-link" href="/products.html">Sản phẩm</a>
+        <a class="drawer-link" href="/order-lookup.html">Tra cứu đơn</a>
+        <a class="drawer-link" href="/guide.html">Hướng dẫn</a>
+        <a class="drawer-link" href="/cart.html">Giỏ hàng</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main-content" class="container">
+    <header class="catalog-header">
+      <nav class="breadcrumbs" aria-label="Đường dẫn trang">
+        <a href="/">Trang chủ</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="current" aria-current="page">Design System Preview</span>
+      </nav>
+      <div class="catalog-title-row">
+        <div>
+          <h1>Ocean Blue Digital Commerce — Design System</h1>
+          <p class="catalog-subtitle">
+            Bộ quy chuẩn màu sắc, typography, logo, trạng thái giao diện và thành phần dùng chung của Phước Nguyễn Store.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. COLOR TOKENS -->
+    <section class="preview-section" aria-labelledby="sec-colors">
+      <div class="preview-section-head">
+        <h2 id="sec-colors">1. Bảng Màu Ngữ Nghĩa (Semantic Color Tokens)</h2>
+        <p>Nền Deep Navy sáng thanh thoát kết hợp thẻ trắng tinh khiết, điểm nhấn Ocean Blue và khung Hero Ocean Blue có kiểm soát.</p>
+      </div>
+      <div class="preview-showcase-grid">
+        <div class="swatch-card">
+          <div class="swatch-color-block swatch-bg-canvas"></div>
+          <div class="swatch-meta"><strong>Canvas Background</strong><code>#081321 · --color-bg</code></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color-block swatch-bg-surface"></div>
+          <div class="swatch-meta"><strong>Elevated Surface</strong><code>#0d1b2b · --color-surface</code></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color-block swatch-bg-primary"></div>
+          <div class="swatch-meta"><strong>Ocean Blue Primary</strong><code>#1268b2 · --color-primary</code></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color-block swatch-bg-accent"></div>
+          <div class="swatch-meta"><strong>Cerulean Accent</strong><code>#58c9ff · --color-accent</code></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color-block swatch-bg-hero"></div>
+          <div class="swatch-meta"><strong>Hero Stage Frame</strong><code>#102b45 · --color-hero-bg</code></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color-block swatch-bg-success"></div>
+          <div class="swatch-meta"><strong>Success / In Stock</strong><code>#059669 · --color-success</code></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color-block swatch-bg-warning"></div>
+          <div class="swatch-meta"><strong>Warning / Pending</strong><code>#B45309 · --color-warning</code></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color-block swatch-bg-danger"></div>
+          <div class="swatch-meta"><strong>Danger / Error</strong><code>#DC2626 · --color-danger</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BRAND LOGOS -->
+    <section class="preview-section" aria-labelledby="sec-logos">
+      <div class="preview-section-head">
+        <h2 id="sec-logos">2. Hệ Thống Nhận Diện Thương Hiệu ZevX</h2>
+        <p>Tách biệt rõ phiên bản dùng trên nền sáng (Storefront Header/Footer) và phiên bản dùng trên nền tối (Admin Sidebar / Hero).</p>
+      </div>
+      <div class="preview-logo-grid">
+        <div class="preview-logo-card">
+          <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store Logo Light Surface">
+          <span class="preview-logo-name">Logo Nền Sáng</span>
+          <span class="preview-logo-file">logo-light.svg</span>
+        </div>
+        <div class="preview-logo-card is-dark">
+          <img src="/assets/images/brand/logo-dark.svg" alt="Phước Nguyễn Store Logo Dark Surface">
+          <span class="preview-logo-name">Logo Nền Tối</span>
+          <span class="preview-logo-file">logo-dark.svg</span>
+        </div>
+        <div class="preview-logo-card">
+          <img src="/assets/images/brand/logo-symbol.svg" alt="Phước Nguyễn Store — Biểu tượng">
+          <span class="preview-logo-name">Biểu Tượng Tinh Thể</span>
+          <span class="preview-logo-file">logo-symbol.svg</span>
+        </div>
+        <div class="preview-logo-card is-dark">
+          <img src="/assets/images/brand/logo-horizontal.svg" alt="Phước Nguyễn Store — Logo ngang">
+          <span class="preview-logo-name">Logo Ngang</span>
+          <span class="preview-logo-file">logo-horizontal.svg</span>
+        </div>
+        <div class="preview-logo-card">
+          <img src="/assets/images/brand/favicon.svg" alt="Phước Nguyễn Store — Favicon">
+          <span class="preview-logo-name">Favicon Trình Duyệt</span>
+          <span class="preview-logo-file">favicon.svg</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ORIGINAL PRODUCT ARTWORK -->
+    <section class="preview-section" aria-labelledby="sec-artwork">
+      <div class="preview-section-head">
+        <h2 id="sec-artwork">3. Bộ Minh Họa Sản Phẩm &amp; Banner Độc Quyền</h2>
+        <p>Minh họa sản phẩm, thương hiệu và trạng thái được tách biệt; hình ảnh sản phẩm thật vẫn lấy từ dữ liệu cửa hàng.</p>
+      </div>
+      <div class="preview-banner-grid">
+        <div class="preview-banner-frame">
+          <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Banner Hero chính Phước Nguyễn Store" loading="lazy">
+        </div>
+        <div class="preview-banner-frame">
+          <img src="/assets/images/mascot/phuoc-nguyen-companion.svg" alt="Banner ưu đãi mùa sự kiện Phước Nguyễn Store" loading="lazy">
+        </div>
+      </div>
+
+      <h3 class="preview-subhead">Minh Họa Từng Mặt Hàng Số</h3>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-media">
+            <div class="product-badges">
+              <span class="badge-tag badge-tag-hot">Nổi bật</span>
+              <span class="badge-tag badge-tag-sale">-18%</span>
+            </div>
+            <img src="/assets/images/products/prod-dark-blade.svg" alt="Gamepass Dark Blade" class="product-img" loading="lazy">
+          </div>
+          <div class="product-body">
+            <span class="product-category">Gamepass &amp; Robux</span>
+            <h4 class="product-title"><a href="/products.html" class="product-title-link">Gamepass Dark Blade (Yoru)</a></h4>
+            <span class="product-stock-pill">Còn 18 sản phẩm</span>
+            <div class="product-footer">
+              <div class="product-price-col">
+                <span class="product-price">229.000 ₫</span>
+                <span class="product-original-price">280.000 ₫</span>
+              </div>
+              <a href="/products.html" class="btn btn-sm btn-primary">Xem chi tiết</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-media">
+            <div class="product-badges">
+              <span class="badge-tag badge-tag-low">Còn 4</span>
+            </div>
+            <img src="/assets/images/products/prod-dragon-fruit.svg" alt="Vật phẩm Trái Rồng Vĩnh Viễn" class="product-img" loading="lazy">
+          </div>
+          <div class="product-body">
+            <span class="product-category">Vật phẩm trong game</span>
+            <h4 class="product-title"><a href="/products.html" class="product-title-link">Trái Ác Quỷ Dragon Vĩnh Viễn</a></h4>
+            <span class="product-stock-pill is-low">Sắp hết: còn 4 sản phẩm</span>
+            <div class="product-footer">
+              <div class="product-price-col">
+                <span class="product-price">590.000 ₫</span>
+              </div>
+              <a href="/products.html" class="btn btn-sm btn-primary">Xem chi tiết</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-media">
+            <img src="/assets/images/products/prod-robux-pack.svg" alt="Gói Robux Chính Hãng" class="product-img" loading="lazy">
+          </div>
+          <div class="product-body">
+            <span class="product-category">Gamepass &amp; Robux</span>
+            <h4 class="product-title"><a href="/products.html" class="product-title-link">Gói 1.000 Robux Qua Gamepass</a></h4>
+            <span class="product-stock-pill">Còn 45 sản phẩm</span>
+            <div class="product-footer">
+              <div class="product-price-col">
+                <span class="product-price">165.000 ₫</span>
+              </div>
+              <a href="/products.html" class="btn btn-sm btn-primary">Xem chi tiết</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-media">
+            <div class="product-badges">
+              <span class="badge-tag badge-tag-out">Hết hàng</span>
+            </div>
+            <img src="/assets/images/products/prod-blox-account.svg" alt="Tài khoản Blox Fruits Max Level" class="product-img" loading="lazy">
+          </div>
+          <div class="product-body">
+            <span class="product-category">Tài khoản sản phẩm số</span>
+            <h4 class="product-title"><a href="/products.html" class="product-title-link">Tài Khoản Max Level Đủ Võ Thức Tỉnh</a></h4>
+            <span class="product-stock-pill is-out">Tạm hết hàng</span>
+            <div class="product-footer">
+              <div class="product-price-col">
+                <span class="product-price">320.000 ₫</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline" disabled>Tạm hết</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. SHARED UI STATES -->
+    <section class="preview-section" aria-labelledby="sec-mascots">
+      <div class="preview-section-head">
+        <h2 id="sec-mascots">4. Trạng Thái Giao Diện Dùng Chung</h2>
+        <p>Trạng thái trống, thành công, chờ xử lý và lỗi được mô tả bằng văn bản, đồng thời dùng một visual token nhất quán.</p>
+      </div>
+      <div class="preview-mascot-grid">
+        <div class="preview-mascot-card">
+          <div class="store-state-visual" data-state="empty" aria-hidden="true"></div>
+          <span class="preview-mascot-title">Chưa có dữ liệu</span>
+          <span class="preview-mascot-role">Empty state</span>
+        </div>
+        <div class="preview-mascot-card">
+          <div class="store-state-visual" data-state="success" aria-hidden="true"></div>
+          <span class="preview-mascot-title">Đã xác nhận</span>
+          <span class="preview-mascot-role">Success state</span>
+        </div>
+        <div class="preview-mascot-card">
+          <div class="store-state-visual" data-state="pending" aria-hidden="true"></div>
+          <span class="preview-mascot-title">Đang chờ xử lý</span>
+          <span class="preview-mascot-role">Pending state</span>
+        </div>
+        <div class="preview-mascot-card">
+          <div class="store-state-visual" data-state="error" aria-hidden="true"></div>
+          <span class="preview-mascot-title">Cần thử lại</span>
+          <span class="preview-mascot-role">Error state</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. UI CONTROLS, FORMS, ALERTS & MODAL -->
+    <section class="preview-section" aria-labelledby="sec-controls">
+      <div class="preview-section-head">
+        <h2 id="sec-controls">5. Nút Bấm, Biểu Mẫu, Thông Báo &amp; Hộp Thoại</h2>
+        <p>Kích thước chạm tối thiểu 44px trên di động, vòng tiêu điểm bàn phím rõ nét và thông báo trạng thái dễ hiểu.</p>
+      </div>
+
+      <h3 class="preview-subhead">Biến Thể Nút Bấm (Buttons)</h3>
+      <div class="preview-row-wrap">
+        <button type="button" class="btn btn-primary">Nút Hành Động Chính</button>
+        <button type="button" class="btn btn-secondary">Nút Phụ</button>
+        <button type="button" class="btn btn-outline">Nút Viền Sáng</button>
+        <button type="button" class="btn btn-ghost">Nút Tối Giản</button>
+        <button type="button" class="btn btn-danger">Hủy Đơn Hàng</button>
+        <button type="button" class="btn btn-primary" disabled>Đang Vô Hiệu Hóa</button>
+        <button type="button" class="btn btn-outline" id="btn-open-demo-modal">Mở Hộp Thoại Mẫu</button>
+      </div>
+
+      <h3 class="preview-subhead">Trường Nhập Liệu (Form Controls)</h3>
+      <div class="form-row-grid">
+        <div class="form-group">
+          <label class="form-label" for="demo-username">Tên tài khoản / định danh <span class="required-mark">*</span></label>
+          <input type="text" id="demo-username" class="form-control" value="@store-demo" readonly>
+          <span class="form-hint">Nhập đúng Username gốc có dấu @ để nhận vật phẩm chính xác.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="demo-select">Phân loại danh mục</label>
+          <select id="demo-select" class="form-control">
+            <option value="all">Tất cả danh mục sản phẩm</option>
+            <option value="gamepasses">Tài khoản &amp; sản phẩm số</option>
+            <option value="items">Ứng dụng &amp; tiện ích</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 class="preview-subhead">Khối Thông Báo Ngữ Nghĩa (Semantic Alerts)</h3>
+      <div class="preview-stack-col">
+        <div class="alert alert-info" role="status">
+          <div><strong>Hướng dẫn chuyển khoản:</strong> Ghi chính xác mã đơn <code>PN-YYMM-XXXXXX</code> vào nội dung chuyển khoản VietQR.</div>
+        </div>
+        <div class="alert alert-success" role="status">
+          <div><strong>Đã xác nhận thanh toán:</strong> Hệ thống đã đối soát giao dịch thành công và đang chuẩn bị bàn giao vật phẩm.</div>
+        </div>
+        <div class="alert alert-warning" role="status">
+          <div><strong>Sắp hết tồn kho:</strong> Mặt hàng này hiện chỉ còn 2 sản phẩm sẵn sàng bàn giao trong kho.</div>
+        </div>
+        <div class="alert alert-danger" role="alert">
+          <div><strong>Không thể hoàn tất:</strong> Số lượng yêu cầu vượt quá tồn kho thực tế hiện tại.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Demo Modal -->
+  <div class="modal-backdrop" id="demoModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="demo-modal-title">Xác Nhận Kiểm Tra Hộp Thoại</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Hộp thoại chuẩn của Phước Nguyễn Store hỗ trợ đóng bằng phím <code>Escape</code>, nhấn nền mờ phía ngoài và tự động trả tiêu điểm bàn phím về nút kích hoạt ban đầu.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancelModalBtn">Đóng</button>
+        <button type="button" class="btn btn-primary" id="confirmModalBtn">Xác Nhận Hoạt Động</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" >
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand-head">
+            <a href="/" aria-label="Phước Nguyễn Store Trang Chủ">
+              <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store" class="footer-logo-img">
+            </a>
+            <img src="/assets/images/mascot/phuoc-nguyen-companion.svg" alt="Linh vật Phước Nguyễn Store" class="footer-mascot-badge" loading="lazy">
+          </div>
+          <p class="footer-brand-desc">
+            Cửa hàng vật phẩm số, Gamepass, gói Robux và dịch vụ hỗ trợ sản phẩm số minh bạch giá bán, kiểm tra tồn kho theo thời gian thực và tra cứu đơn hàng an toàn.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Danh Mục Cửa Hàng</h4>
+          <ul class="footer-links">
+            <li><a href="/products.html">Tất cả sản phẩm</a></li>
+            <li><a href="/products.html?category=accounts">Tài khoản &amp; Acc</a></li>
+            <li><a href="/products.html?category=ios-ipados">iOS &amp; iPadOS</a></li>
+            <li><a href="/products.html?category=android-apk">Android APK</a></li>
+            <li><a href="/products.html?category=pc-windows">PC &amp; Windows</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tiện Ích Mua Hàng</h4>
+          <ul class="footer-links">
+            <li><a href="/cart.html">Giỏ hàng của tôi</a></li>
+            <li><a href="/order-lookup.html">Tra cứu tiến độ đơn hàng</a></li>
+            <li><a href="/guide.html">Hướng dẫn mua &amp; thanh toán</a></li>
+            <li><a href="/login.html">Đăng nhập / Đăng ký</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Chính Sách &amp; Bảo Vệ</h4>
+          <ul class="footer-links">
+            <li><a href="/warranty.html">Chính sách bảo hành &amp; hoàn tiền</a></li>
+            <li><a href="/terms.html">Điều khoản dịch vụ</a></li>
+            <li><a href="/privacy.html">Chính sách bảo mật dữ liệu</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <span>&copy; <span id="footer-year">2026</span> Phước Nguyễn Store. Bảo lưu mọi quyền.</span>
+        <span>Thanh toán chuyển khoản VietQR Napas 247 minh bạch &amp; đối soát theo mã đơn.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

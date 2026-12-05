@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" width="280" height="220" fill="none">
+  <defs>
+    <linearGradient id="vqBg" x1="0" y1="0" x2="280" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="220" rx="20" fill="url(#vqBg)" stroke="#c7d2fe" stroke-width="2"/>
+  <rect x="68" y="28" width="144" height="144" rx="18" fill="#ffffff" stroke="#6d28d9" stroke-width="2.5"/>
+  <!-- Corner finder patterns -->
+  <rect x="84" y="44" width="32" height="32" rx="6" stroke="#1e1b4b" stroke-width="5"/>
+  <rect x="94" y="54" width="12" height="12" rx="2" fill="#6d28d9"/>
+  <rect x="164" y="44" width="32" height="32" rx="6" stroke="#1e1b4b" stroke-width="5"/>
+  <rect x="174" y="54" width="12" height="12" rx="2" fill="#6d28d9"/>
+  <rect x="84" y="124" width="32" height="32" rx="6" stroke="#1e1b4b" stroke-width="5"/>
+  <rect x="94" y="134" width="12" height="12" rx="2" fill="#6d28d9"/>
+  <!-- Stylized grid modules -->
+  <g fill="#334155">
+    <rect x="130" y="46" width="10" height="10" rx="2"/>
+    <rect x="144" y="60" width="10" height="10" rx="2"/>
+    <rect x="130" y="76" width="10" height="10" rx="2"/>
+    <rect x="86" y="92" width="10" height="10" rx="2"/>
+    <rect x="102" y="92" width="10" height="10" rx="2"/>
+    <rect x="162" y="92" width="10" height="10" rx="2"/>
+    <rect x="182" y="92" width="12" height="10" rx="2"/>
+    <rect x="130" y="126" width="12" height="12" rx="2"/>
+    <rect x="150" y="142" width="12" height="12" rx="2"/>
+    <rect x="172" y="124" width="22" height="12" rx="3"/>
+    <rect x="172" y="144" width="22" height="12" rx="3" fill="#0284c7"/>
+  </g>
+  <!-- Center ZevX shield -->
+  <rect x="122" y="82" width="36" height="36" rx="10" fill="#6d28d9"/>
+  <path d="M133 93 H147 L134 107 H148" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Verified bar -->
+  <rect x="56" y="184" width="168" height="22" rx="11" fill="#1e1b4b"/>
+  <circle cx="72" cy="195" r="5" fill="#10b981"/>
+  <rect x="84" y="192" width="124" height="6" rx="3" fill="#e2e8f0"/>
+</svg>

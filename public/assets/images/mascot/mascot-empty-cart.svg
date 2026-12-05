@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" width="200" height="200">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2254" />
+      <stop offset="50%" stop-color="#181a33" />
+      <stop offset="100%" stop-color="#0e1124" />
+    </linearGradient>
+    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="neonPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Energy Tail -->
+  <path d="M52 145 C25 150 15 120 30 95 C40 80 55 90 48 115 C45 128 50 138 58 142" stroke="url(#neonPurple)" stroke-width="8" stroke-linecap="round" fill="none" filter="url(#glowEffect)" />
+  <circle cx="30" cy="95" r="4" fill="#38bdf8" filter="url(#glowEffect)" />
+
+  <!-- Cyber Fox Ears (One slightly perked, one angled curiously) -->
+  <path d="M62 60 L40 20 L78 45 Z" fill="url(#bodyGrad)" stroke="url(#neonPurple)" stroke-width="2" />
+  <path d="M60 52 L48 28 L72 44 Z" fill="url(#neonCyan)" opacity="0.85" filter="url(#glowEffect)" />
+  <path d="M138 60 L163 24 L122 47 Z" fill="url(#bodyGrad)" stroke="url(#neonPurple)" stroke-width="2" />
+  <path d="M140 52 L154 31 L128 45 Z" fill="url(#neonCyan)" opacity="0.85" filter="url(#glowEffect)" />
+
+  <!-- Cyber Suit Body -->
+  <path d="M68 130 C68 120 78 112 100 112 C122 112 132 120 132 130 L136 165 C136 172 130 178 122 178 H78 C70 178 64 172 64 165 Z" fill="url(#bodyGrad)" stroke="#3b3765" stroke-width="2" />
+
+  <!-- Head (Curiously leaning forward / down toward basket) -->
+  <g transform="translate(0, 4)">
+    <ellipse cx="100" cy="85" rx="46" ry="40" fill="url(#bodyGrad)" stroke="url(#neonPurple)" stroke-width="2.5" />
+    <ellipse cx="100" cy="85" rx="44" ry="38" fill="#111528" />
+
+    <!-- Visor Screen -->
+    <rect x="65" y="66" width="70" height="36" rx="14" fill="#090b14" stroke="#252b48" stroke-width="1.5" />
+    <rect x="67" y="68" width="66" height="32" rx="12" fill="#0d1122" />
+
+    <!-- Visor Eyes: Wide curious circles looking down -->
+    <g filter="url(#glowEffect)">
+      <!-- Left Eye -->
+      <circle cx="83" cy="83" r="6" stroke="url(#neonCyan)" stroke-width="2.5" fill="none" />
+      <circle cx="83" cy="85" r="2.5" fill="#38bdf8" />
+      <!-- Right Eye -->
+      <circle cx="117" cy="83" r="6" stroke="url(#neonCyan)" stroke-width="2.5" fill="none" />
+      <circle cx="117" cy="85" r="2.5" fill="#38bdf8" />
+      <!-- Small open 'o' mouth -->
+      <ellipse cx="100" cy="93" rx="2.5" ry="3" stroke="#38bdf8" stroke-width="1.8" fill="none" />
+    </g>
+  </g>
+
+  <!-- Wireframe Glowing Cyber Shopping Basket in front -->
+  <g filter="url(#glowEffect)">
+    <!-- Basket Handle -->
+    <path d="M82 142 C82 130 118 130 118 142" stroke="url(#neonPurple)" stroke-width="2" fill="none" stroke-dasharray="3,2" />
+    <!-- Basket Rim -->
+    <ellipse cx="100" cy="150" rx="28" ry="8" fill="#11162d" stroke="url(#neonCyan)" stroke-width="2" />
+    <!-- Basket Tapered Base -->
+    <path d="M74 150 L80 174 C81 177 84 179 88 179 H112 C116 179 119 177 120 174 L126 150" fill="#0d1122" stroke="url(#neonCyan)" stroke-width="2" />
+    <!-- Grid Lines inside empty basket -->
+    <line x1="88" y1="156" x2="92" y2="178" stroke="#38bdf8" stroke-width="1" stroke-dasharray="2,2" opacity="0.6" />
+    <line x1="100" y1="158" x2="100" y2="179" stroke="#38bdf8" stroke-width="1" stroke-dasharray="2,2" opacity="0.6" />
+    <line x1="112" y1="156" x2="108" y2="178" stroke="#38bdf8" stroke-width="1" stroke-dasharray="2,2" opacity="0.6" />
+    <line x1="78" y1="165" x2="122" y2="165" stroke="#38bdf8" stroke-width="1" stroke-dasharray="2,2" opacity="0.6" />
+  </g>
+
+  <!-- Paws holding basket handles -->
+  <ellipse cx="73" cy="149" rx="6" ry="7" fill="#201b45" stroke="url(#neonCyan)" stroke-width="1.5" />
+  <ellipse cx="127" cy="149" rx="6" ry="7" fill="#201b45" stroke="url(#neonCyan)" stroke-width="1.5" />
+
+  <!-- Floating Holographic Question Mark -->
+  <g transform="translate(145, 42)" filter="url(#glowEffect)">
+    <path d="M6 14 C6 8 16 8 16 13 C16 17 11 18 11 22" stroke="url(#neonCyan)" stroke-width="3" stroke-linecap="round" fill="none" />
+    <circle cx="11" cy="27" r="1.8" fill="#38bdf8" />
+  </g>
+</svg>

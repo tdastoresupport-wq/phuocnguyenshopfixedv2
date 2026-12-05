@@ -1,0 +1,88 @@
+# ==============================================================================
+# CẤU HÌNH CLOUDFLARE PAGES — PHUOC NGUYEN STORE (PROJECT: phuoc-nguyen-store)
+# Kiến trúc: Cloudflare Pages Advanced Mode (_worker.js) + Cloudflare D1 + Static Assets
+# Quản lý tài nguyên qua Cloudflare Pages Artifact: ./dist
+# Website Production: https://phuoc-nguyen-store.pages.dev
+# Ghi chú: Cấu hình Worker dự phòng (cùng cron triggers & rate limits) nằm ở wrangler.worker.backup.toml
+# ==============================================================================
+
+name = "phuoc-nguyen-store"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-10-30"
+upload_source_maps = true
+
+# ------------------------------------------------------------------------------
+# Cloudflare D1 Database Binding — Production D1 (phuoc-nguyen-store-db)
+# Database ID: PLACEHOLDER — replace after creating D1
+# ------------------------------------------------------------------------------
+[[d1_databases]]
+binding = "DB"
+database_name = "phuoc-nguyen-store-db"
+database_id = "00000000-0000-4000-8000-000000000101"
+migrations_dir = "migrations"
+
+# Security log D1 binding (khuyến nghị tạo D1 riêng cho SECURITY_DB ở production tải cao để tránh tranh chấp ghi với bảng đơn hàng/ví; thay placeholder database_id trước khi deploy)
+[[d1_databases]]
+binding = "SECURITY_DB"
+database_name = "phuoc-nguyen-store-db"
+database_id = "00000000-0000-4000-8000-000000000101"
+migrations_dir = "migrations"
+
+# ------------------------------------------------------------------------------
+# Biến môi trường công khai (Không lưu secrets tại đây)
+# Lưu ý bảo mật: SEPAY_API_TOKEN, SEPAY_BANK_CODE, SEPAY_BANK_ACCOUNT,
+# SEPAY_BANK_ACCOUNT_NAME, KEY_ENCRYPTION_KEY, PASSWORD_PEPPER PHẢI lưu qua
+# Encrypted Secrets (`npx wrangler pages secret put`), tuyệt đối không đặt vào [vars].
+# ------------------------------------------------------------------------------
+[vars]
+APP_NAME = "Phước Nguyễn Store"
+APP_ENV = "production"
+PAYMENT_PROVIDER = "sepay"
+
+# ------------------------------------------------------------------------------
+# Môi trường Production Override (Cloudflare Pages Production Environment)
+# ------------------------------------------------------------------------------
+[env.production]
+name = "phuoc-nguyen-store"
+
+[env.production.vars]
+APP_NAME = "Phước Nguyễn Store"
+APP_ENV = "production"
+PAYMENT_PROVIDER = "sepay"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "phuoc-nguyen-store-db"
+database_id = "00000000-0000-4000-8000-000000000101"
+migrations_dir = "migrations"
+
+[[env.production.d1_databases]]
+binding = "SECURITY_DB"
+database_name = "phuoc-nguyen-store-db"
+database_id = "00000000-0000-4000-8000-000000000101"
+migrations_dir = "migrations"
+
+# ------------------------------------------------------------------------------
+# Môi trường Preview Override (Cloudflare Pages Preview Environment / PRs / Feature Branches)
+# Database: phuoc-nguyen-store-preview-db (replace placeholder ID after creation)
+# Tuyệt đối cách ly: Preview KHÔNG ghi dữ liệu vào Production D1!
+# ------------------------------------------------------------------------------
+[env.preview]
+name = "phuoc-nguyen-store"
+
+[env.preview.vars]
+APP_NAME = "Phước Nguyễn Store (Preview)"
+APP_ENV = "preview"
+PAYMENT_PROVIDER = "sepay"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "phuoc-nguyen-store-preview-db"
+database_id = "00000000-0000-4000-8000-000000000102"
+migrations_dir = "migrations"
+
+[[env.preview.d1_databases]]
+binding = "SECURITY_DB"
+database_name = "phuoc-nguyen-store-preview-db"
+database_id = "00000000-0000-4000-8000-000000000102"
+migrations_dir = "migrations"

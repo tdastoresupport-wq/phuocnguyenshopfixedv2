@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" width="200" height="200">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2254" />
+      <stop offset="50%" stop-color="#181a33" />
+      <stop offset="100%" stop-color="#0e1124" />
+    </linearGradient>
+    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="neonPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <linearGradient id="coralWarn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+    <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Tail slightly drooped / curled timidly -->
+  <path d="M52 145 C30 152 20 135 25 120 C30 108 42 115 38 128 C35 138 46 142 58 142" stroke="url(#neonPurple)" stroke-width="7" stroke-linecap="round" fill="none" filter="url(#glowEffect)" opacity="0.8" />
+  <circle cx="25" cy="120" r="3.5" fill="#fb7185" filter="url(#glowEffect)" />
+
+  <!-- Ears slightly angled outward (apologetic / embarrassed) -->
+  <path d="M64 62 L34 26 L76 48 Z" fill="url(#bodyGrad)" stroke="url(#neonPurple)" stroke-width="2" />
+  <path d="M61 54 L44 32 L70 47 Z" fill="url(#neonCyan)" opacity="0.6" filter="url(#glowEffect)" />
+  <path d="M136 62 L166 26 L124 48 Z" fill="url(#bodyGrad)" stroke="url(#neonPurple)" stroke-width="2" />
+  <path d="M139 54 L156 32 L130 47 Z" fill="url(#neonCyan)" opacity="0.6" filter="url(#glowEffect)" />
+
+  <!-- Cyber Suit Body -->
+  <path d="M68 130 C68 120 78 112 100 112 C122 112 132 120 132 130 L136 165 C136 172 130 178 122 178 H78 C70 178 64 172 64 165 Z" fill="url(#bodyGrad)" stroke="#3b3765" stroke-width="2" />
+  
+  <!-- Glowing Chest Emblem Core with Soft Alert Glow -->
+  <rect x="91" y="132" width="18" height="18" rx="5" fill="#13182e" stroke="url(#coralWarn)" stroke-width="1.8" />
+  <circle cx="100" cy="141" r="3" fill="#fb7185" filter="url(#glowEffect)" />
+
+  <!-- Head slightly tilted -->
+  <g transform="rotate(3 100 85)">
+    <ellipse cx="100" cy="85" rx="46" ry="40" fill="url(#bodyGrad)" stroke="url(#neonPurple)" stroke-width="2.5" />
+    <ellipse cx="100" cy="85" rx="44" ry="38" fill="#111528" />
+
+    <!-- Visor Screen -->
+    <rect x="65" y="66" width="70" height="36" rx="14" fill="#090b14" stroke="#252b48" stroke-width="1.5" />
+    <rect x="67" y="68" width="66" height="32" rx="12" fill="#0d1122" />
+
+    <!-- Visor Eyes: > < Apologetic / Oops expression -->
+    <g filter="url(#glowEffect)">
+      <!-- Left Eye > -->
+      <path d="M78 77 L85 83 L78 89" stroke="url(#neonCyan)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <!-- Right Eye < -->
+      <path d="M122 77 L115 83 L122 89" stroke="url(#neonCyan)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <!-- Wavy embarrassed mouth -->
+      <path d="M94 93 Q97 90 100 93 Q103 96 106 93" stroke="url(#coralWarn)" stroke-width="2.2" stroke-linecap="round" fill="none" />
+    </g>
+
+    <!-- Holographic Sweatdrop -->
+    <path d="M136 62 C136 60 141 53 141 53 C141 53 146 60 146 62 C146 65 143.8 68 141 68 C138.2 68 136 65 136 62 Z" fill="#38bdf8" opacity="0.9" filter="url(#glowEffect)" />
+  </g>
+
+  <!-- Paws in shrugging gesture -->
+  <!-- Left Paw out -->
+  <ellipse cx="56" cy="142" rx="9" ry="8" fill="#201b45" stroke="url(#neonCyan)" stroke-width="1.5" transform="rotate(-15 56 142)" />
+  <!-- Right Paw out -->
+  <ellipse cx="144" cy="142" rx="9" ry="8" fill="#201b45" stroke="url(#neonCyan)" stroke-width="1.5" transform="rotate(15 144 142)" />
+
+  <!-- Floating Holographic Gentle Warning Badge -->
+  <g transform="translate(142, 92) scale(0.75)" filter="url(#glowEffect)">
+    <polygon points="16,0 32,28 0,28" fill="#1e132b" stroke="url(#coralWarn)" stroke-width="2" stroke-linejoin="round" />
+    <text x="16" y="24" fill="#fb7185" font-family="monospace" font-weight="900" font-size="16" text-anchor="middle">!</text>
+  </g>
+</svg>

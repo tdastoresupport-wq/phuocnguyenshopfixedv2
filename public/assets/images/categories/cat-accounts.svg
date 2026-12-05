@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" width="120" height="120">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="50%" stop-color="#172554" />
+      <stop offset="100%" stop-color="#090d1e" />
+    </linearGradient>
+    <linearGradient id="cyanAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <filter id="catGlow3" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Container -->
+  <rect x="6" y="6" width="108" height="108" rx="24" fill="#0b0f24" stroke="#1e3a8a" stroke-width="2" />
+
+  <!-- Shield of Security / Accounts -->
+  <g filter="url(#catGlow3)">
+    <path d="M60 22 L88 34 V60 C88 78 60 94 60 94 C60 94 32 78 32 60 V34 Z" fill="url(#shieldGrad)" stroke="url(#cyanAccent)" stroke-width="2" />
+    
+    <!-- Inner Shield Rim -->
+    <path d="M60 28 L82 38 V58 C82 72 60 86 60 86 C60 86 38 72 38 58 V38 Z" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,2" opacity="0.6" />
+
+    <!-- Cyber User Avatar Inside Shield -->
+    <circle cx="60" cy="48" r="10" fill="#38bdf8" />
+    <path d="M46 72 C46 64 52 61 60 61 C68 61 74 64 74 72 Z" fill="#38bdf8" />
+  </g>
+
+  <!-- Verified Check / Gold Crown Badge -->
+  <g transform="translate(74, 68)" filter="url(#catGlow3)">
+    <circle cx="14" cy="14" r="12" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+    <path d="M8 14 L12 18 L20 10" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

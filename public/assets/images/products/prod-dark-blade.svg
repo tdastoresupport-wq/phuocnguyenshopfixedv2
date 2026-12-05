@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <defs>
+    <linearGradient id="dbBg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#13112b"/>
+      <stop offset="55%" stop-color="#19223c"/>
+      <stop offset="100%" stop-color="#0d2f2b"/>
+    </linearGradient>
+    <radialGradient id="dbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.42"/>
+      <stop offset="60%" stop-color="#06b6d4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#13112b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dbBlade" x1="110" y1="220" x2="305" y2="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="45%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="dbEdge" x1="120" y1="210" x2="310" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <linearGradient id="dbGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#dbBg)"/>
+  <circle cx="215" cy="145" r="130" fill="url(#dbGlow)"/>
+  <g opacity="0.18" stroke="#38bdf8" stroke-width="1">
+    <circle cx="200" cy="150" r="98" stroke-dasharray="6 8"/>
+    <circle cx="200" cy="150" r="122" stroke-opacity="0.5"/>
+  </g>
+  <path d="M78 198 C135 92, 238 48, 332 62 C252 76, 165 124, 112 222 Z" fill="#10b981" fill-opacity="0.24"/>
+  <path d="M96 226 C158 134, 244 82, 324 52" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  <g transform="translate(8,-4)">
+    <path d="M138 196 L286 42 C302 38, 314 44, 310 60 L166 216 Z" fill="url(#dbBlade)" stroke="url(#dbEdge)" stroke-width="2.5"/>
+    <path d="M150 202 L298 48" stroke="#a7f3d0" stroke-width="2" stroke-opacity="0.8"/>
+    <path d="M116 176 L184 236 L172 248 L104 188 Z" fill="url(#dbGold)" rx="4"/>
+    <rect x="135" y="198" width="24" height="24" rx="5" transform="rotate(42 147 210)" fill="#10b981" stroke="#fef3c7" stroke-width="2"/>
+    <path d="M130 214 L92 254 C86 260, 96 270, 102 264 L142 224 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="92" cy="262" r="9" fill="url(#dbGold)"/>
+  </g>
+  <g fill="#a7f3d0">
+    <path d="M292 92 L296 102 L306 106 L296 110 L292 120 L288 110 L278 106 L288 102 Z"/>
+    <path d="M122 104 L125 111 L132 114 L125 117 L122 124 L119 117 L112 114 L119 111 Z" opacity="0.8"/>
+    <circle cx="256" cy="64" r="3"/>
+    <circle cx="156" cy="86" r="2.5" opacity="0.7"/>
+    <circle cx="274" cy="158" r="3" opacity="0.75"/>
+  </g>
+</svg>

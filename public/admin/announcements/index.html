@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quản Lý Thông Báo &amp; Popup Chiến Dịch — Phước Nguyễn Store Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-loader.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-logo.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/announcement-popup.css">
+  <script type="module" src="/assets/js/components/global-loader.js"></script>
+  <script type="module" src="/assets/js/components/devtools-deterrence.js"></script>
+  <script type="module" src="/admin/assets/js/announcements.js"></script>
+</head>
+<body>
+  <a href="#admin-main-content" class="skip-link">Bỏ qua điều hướng</a>
+
+  <div id="zevx-global-loader" class="zevx-global-loader is-initial is-active" role="status" aria-live="polite" aria-label="Đang tải Phước Nguyễn Store" aria-busy="true">
+    <div class="zevx-loader-backdrop"></div>
+    <div class="zevx-loader-stage">
+      <div class="zevx-loader-glow"></div>
+      <img src="/assets/images/brand/phuoc-nguyen-store-loader.svg" alt="Đang tải Phước Nguyễn Store" class="zevx-loader-gif" width="300" height="200">
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar" aria-label="Điều hướng quản trị">
+      <div class="admin-brand">
+        <a href="/admin/index.html" class="admin-brand-link">
+          <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store">
+        </a>
+        <span class="admin-brand-badge">ADMIN</span>
+      </div>
+
+      <nav class="admin-nav" aria-label="Menu chức năng quản trị">
+        <div class="admin-nav-heading">Tổng quan</div>
+        <a href="/admin/index.html" class="admin-nav-item"><span>Bảng điều khiển</span></a>
+        <div class="admin-nav-heading">Quản lý Bán hàng</div>
+        <a href="/admin/products/index.html" class="admin-nav-item"><span>Sản phẩm &amp; Kho</span></a>
+        <a href="/admin/ff-blindbox/index.html" class="admin-nav-item"><span>Túi Mù Acc Free Fire</span></a>
+        <a href="/admin/categories/index.html" class="admin-nav-item"><span>Danh mục</span></a>
+        <a href="/admin/sellers/index.html" class="admin-nav-item"><span>Quản lý Seller (Sỉ)</span></a>
+        <a href="/admin/services/index.html" class="admin-nav-item"><span>Dịch vụ cày thuê</span></a>
+        <a href="/admin/service-orders/index.html" class="admin-nav-item"><span>Đơn cày thuê</span></a>
+        <a href="/admin/orders/index.html" class="admin-nav-item"><span>Đơn hàng</span></a>
+        <a href="/admin/payments/index.html" class="admin-nav-item"><span>Thanh toán &amp; Đối soát</span></a>
+        <a href="/admin/reviews/index.html" class="admin-nav-item"><span>Kiểm duyệt đánh giá</span></a>
+        <div class="admin-nav-heading">Nội dung &amp; Media</div>
+        <a href="/admin/banners/index.html" class="admin-nav-item"><span>Banner trang chủ</span></a>
+        <a href="/admin/announcements/index.html" class="admin-nav-item active" aria-current="page"><span>Quản lý thông báo</span></a>
+        <a href="/admin/media/index.html" class="admin-nav-item"><span>Thư viện ảnh tĩnh</span></a>
+        <div class="admin-nav-heading">Hệ thống &amp; Báo cáo</div>
+        <a href="/admin/users/index.html" class="admin-nav-item"><span>Người dùng &amp; Quyền</span></a>
+        <a href="/admin/reports/index.html" class="admin-nav-item"><span>Báo cáo &amp; Xuất CSV</span></a>
+        <a href="/admin/security/index.html" class="admin-nav-item"><span>Trung tâm An ninh</span></a>
+        <a href="/admin/activity/index.html" class="admin-nav-item"><span>Nhật ký kiểm toán</span></a>
+        <a href="/admin/settings/index.html" class="admin-nav-item"><span>Cấu hình cửa hàng</span></a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-info">
+          <div class="admin-user-avatar">
+            <img src="/assets/images/mascot/phuoc-nguyen-companion.svg" alt="Tài khoản quản trị">
+          </div>
+          <div class="admin-user-meta">
+            <span class="admin-user-name">Đang xác thực...</span>
+            <span class="admin-user-role">Quản trị viên</span>
+          </div>
+        </div>
+        <button type="button" class="admin-btn-logout" title="Đăng xuất phiên quản trị">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button type="button" class="admin-menu-toggle" aria-label="Mở menu quản trị" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <nav class="admin-breadcrumb" aria-label="Đường dẫn quản trị">
+            <span>Quản trị</span>
+            <span class="admin-breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="admin-breadcrumb-current" aria-current="page">Quản lý thông báo</span>
+          </nav>
+        </div>
+        <div class="admin-header-right">
+          <span class="admin-env-pill">Campaign Engine</span>
+          <a href="/" target="_blank" rel="noopener" class="admin-btn-store">Xem Storefront</a>
+        </div>
+      </header>
+
+      <main id="admin-main-content" class="admin-content">
+        <div class="admin-page-header">
+          <div>
+            <h1 class="admin-page-title">Hệ Thống Thông Báo &amp; Popup Quảng Bá</h1>
+            <p class="admin-page-desc">Tạo và quản lý các cửa sổ thông báo chiến dịch nổi bật tự động hiển thị cho khách hàng truy cập Phước Nguyễn Store.</p>
+          </div>
+          <div class="admin-page-actions">
+            <button type="button" id="btn-open-create-announcement" class="btn btn-primary">Tạo thông báo mới</button>
+          </div>
+        </div>
+
+        <section class="stats-grid" aria-label="Thống kê chiến dịch thông báo">
+          <div class="stat-card">
+            <div class="stat-label">Tổng Chiến Dịch</div>
+            <div class="stat-value" id="kpi-total-campaigns">—</div>
+            <div class="stat-sub">Bao gồm cả bản nháp</div>
+          </div>
+          <div class="stat-card stat-success">
+            <div class="stat-label">Đang Hoạt Động</div>
+            <div class="stat-value stat-value-primary" id="kpi-active-campaigns">—</div>
+            <div class="stat-sub">Đang xuất bản storefront</div>
+          </div>
+          <div class="stat-card stat-accent">
+            <div class="stat-label">Lượt Xem (Impressions)</div>
+            <div class="stat-value" id="kpi-total-impressions">—</div>
+            <div class="stat-sub">Số lần popup hiển thị</div>
+          </div>
+          <div class="stat-card stat-warning">
+            <div class="stat-label">Tương Tác &amp; CTR</div>
+            <div class="stat-value" id="kpi-total-clicks">—</div>
+            <div class="stat-sub">CTR trung bình: <strong id="kpi-overall-ctr">—</strong></div>
+          </div>
+        </section>
+
+        <section class="admin-card" aria-label="Danh sách chiến dịch thông báo">
+          <div class="admin-card-header">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-search">
+                <label for="ann-search" class="sr-only">Tìm kiếm chiến dịch</label>
+                <input type="search" id="ann-search" class="form-input" placeholder="Tìm theo tên nội bộ hoặc tiêu đề...">
+              </div>
+              <div class="admin-toolbar-select">
+                <label for="ann-status-filter" class="sr-only">Lọc theo trạng thái</label>
+                <select id="ann-status-filter" class="form-select">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="published">Đang xuất bản (Published)</option>
+                  <option value="draft">Bản nháp (Draft)</option>
+                  <option value="disabled">Tạm tắt (Disabled)</option>
+                </select>
+              </div>
+            </div>
+            <div id="ann-pagination-info" class="pagination-info">Đang tải...</div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Banner</th>
+                  <th>Tên &amp; Tiêu đề chiến dịch</th>
+                  <th>Trạng thái</th>
+                  <th>Ưu tiên</th>
+                  <th>Tần suất &amp; Đối tượng</th>
+                  <th>Lượt xem / Click / CTR</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="announcements-tbody">
+                <tr><td colspan="7" class="table-empty-cell">Đang tải danh sách thông báo...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="admin-pagination-bar" id="ann-pagination-bar">
+            <button type="button" id="btn-prev-ann" class="btn btn-secondary btn-sm" disabled>&larr; Trang trước</button>
+            <span id="ann-page-indicator" class="pagination-info">Trang 1 / 1</span>
+            <button type="button" id="btn-next-ann" class="btn btn-secondary btn-sm" disabled>Trang tiếp &rarr;</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Form Tạo / Chỉnh Sửa Thông Báo -->
+  <div id="modal-announcement-form" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box modal-lg" role="dialog" aria-modal="true" aria-labelledby="form-modal-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="form-modal-title">Tạo Chiến Dịch Thông Báo Mới</h3>
+        <button type="button" class="modal-close" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <form id="form-announcement">
+        <input type="hidden" id="ann-edit-id" value="">
+        <div class="modal-body">
+          <fieldset class="form-section">
+            <legend class="form-section-legend">1. Thông tin chiến dịch</legend>
+            <div class="form-grid-2col">
+              <div class="form-group">
+                <label class="form-label" for="ann-internal-name">Tên nội bộ (Admin quản lý) <span class="required-mark">*</span></label>
+                <input type="text" id="ann-internal-name" class="form-input" required placeholder="Ví dụ: Thông báo chương trình tháng 12">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ann-badge">Huy hiệu nhỏ (Badge) tùy chọn</label>
+                <input type="text" id="ann-badge" class="form-input" placeholder="Ví dụ: HOT 2026, CHÍNH HÃNG 100%">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ann-title">Tiêu đề thông báo khách hàng thấy <span class="required-mark">*</span></label>
+              <input type="text" id="ann-title" class="form-input" required placeholder="Ví dụ: Chào mừng khách hàng">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ann-desc">Nội dung chi tiết (tùy chọn)</label>
+              <textarea id="ann-desc" class="form-textarea" rows="3" placeholder="Nhập tóm tắt ưu đãi hoặc thông tin cần gửi đến khách hàng..."></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend class="form-section-legend">2. Banner hình ảnh (Tỷ lệ 16:9)</legend>
+            <div class="form-group">
+              <label class="form-label" for="ann-image-url">Đường dẫn ảnh tĩnh nội bộ <span class="required-mark">*</span></label>
+              <div class="input-with-button">
+                <input type="text" id="ann-image-url" class="form-input" required placeholder="/assets/images/banners/announcement-welcome.webp" data-has-asset-preview="ann-image-preview">
+                <button type="button" class="btn btn-secondary btn-sm btn-pick-asset" data-target="ann-image-url" data-preview="ann-image-preview" data-category="banners">Chọn ảnh tĩnh</button>
+                <button type="button" class="btn btn-secondary btn-sm btn-clear-asset" data-target="ann-image-url" data-preview="ann-image-preview">Xóa</button>
+              </div>
+              <div id="ann-image-preview" class="asset-preview-container" hidden>
+                <img src="" alt="Xem trước ảnh banner">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ann-image-alt">Mô tả ảnh (Alt text)</label>
+              <input type="text" id="ann-image-alt" class="form-input" placeholder="Ví dụ: Banner thông báo cửa hàng">
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend class="form-section-legend">3. Nút hành động kêu gọi (CTA Button)</legend>
+            <div class="form-group">
+              <label class="admin-checkbox-label" for="ann-cta-enabled">
+                <input type="checkbox" id="ann-cta-enabled" aria-label="Bật nút hành động CTA trong popup">
+                <span>Bật nút hành động CTA trong popup</span>
+              </label>
+            </div>
+            <div id="ann-cta-fields" class="form-grid-2col" hidden>
+              <div class="form-group">
+                <label class="form-label" for="ann-cta-label">Nhãn nút CTA</label>
+                <input type="text" id="ann-cta-label" class="form-input" placeholder="Ví dụ: Khám Phá Ngay, Săn Ưu Đãi">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ann-cta-url">Liên kết đích an toàn (URL nội bộ hoặc https://)</label>
+                <input type="text" id="ann-cta-url" class="form-input" placeholder="Ví dụ: /products.html hoặc /services.html">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend class="form-section-legend">4. Quy tắc hiển thị &amp; Lên lịch</legend>
+            <div class="form-grid-3col">
+              <div class="form-group">
+                <label class="form-label" for="ann-status">Trạng thái</label>
+                <select id="ann-status" class="form-select">
+                  <option value="published">Xuất bản ngay (Published)</option>
+                  <option value="draft">Bản nháp (Draft)</option>
+                  <option value="disabled">Tạm tắt (Disabled)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ann-priority">Mức ưu tiên (Priority)</label>
+                <input type="number" id="ann-priority" class="form-input" value="10" min="0" max="999">
+                <small class="form-hint">Số càng lớn, ưu tiên hiển thị càng cao</small>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ann-frequency">Tần suất hiển thị</label>
+                <select id="ann-frequency" class="form-select">
+                  <option value="every_visit">Mỗi lượt truy cập (Every Visit)</option>
+                  <option value="every_page_load">Mỗi lần tải trang (Every Page Load)</option>
+                  <option value="once_per_session">1 lần mỗi phiên (Once per Session)</option>
+                  <option value="once_per_day">Tối đa 1 lần / ngày (Once per Day)</option>
+                  <option value="once_per_announcement">Chỉ 1 lần duy nhất (Once)</option>
+                  <option value="always">Luôn luôn (Always)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-2col">
+              <div class="form-group">
+                <label class="form-label" for="ann-audience">Đối tượng hiển thị</label>
+                <select id="ann-audience" class="form-select">
+                  <option value="all">Tất cả khách truy cập</option>
+                  <option value="guests_only">Chỉ khách chưa đăng nhập</option>
+                  <option value="users_only">Chỉ thành viên đã đăng nhập</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ann-scope">Phạm vi trang hiển thị</label>
+                <select id="ann-scope" class="form-select">
+                  <option value="all_pages">Toàn bộ trang website (All Pages)</option>
+                  <option value="storefront_only">Chỉ trang chủ (Storefront Only)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-2col">
+              <div class="form-group">
+                <label class="form-label" for="ann-start">Thời điểm bắt đầu (tùy chọn)</label>
+                <input type="datetime-local" id="ann-start" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ann-end">Thời điểm kết thúc (tùy chọn)</label>
+                <input type="datetime-local" id="ann-end" class="form-input">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close">Hủy bỏ</button>
+          <button type="button" id="btn-preview-form-announcement" class="btn btn-outline">Xem trước Popup</button>
+          <button type="submit" id="btn-save-announcement" class="btn btn-primary">Lưu chiến dịch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Xem Trước Thực Tế -->
+  <div id="modal-announcement-preview" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box modal-preview-box" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+      <div class="modal-header">
+        <div class="preview-header-left">
+          <h3 class="modal-title" id="preview-modal-title">Xem Trước Giao Diện Popup Khách Hàng</h3>
+          <div class="preview-device-switch">
+            <button type="button" class="btn-device-toggle active" data-device="desktop">Desktop (1920px)</button>
+            <button type="button" class="btn-device-toggle" data-device="mobile">Mobile (390px)</button>
+          </div>
+        </div>
+        <button type="button" class="modal-close" aria-label="Đóng cửa sổ">&times;</button>
+      </div>
+      <div class="modal-body preview-stage-body">
+        <div id="preview-stage-container" class="preview-stage-desktop">
+          <div class="announcement-modal preview-modal-card">
+            <div class="announcement-header">
+              <div class="announcement-header-left">
+                <span class="announcement-badge" id="prev-badge">CHÍNH HÃNG</span>
+                <h2 class="announcement-title" id="prev-title">Tiêu đề thông báo</h2>
+              </div>
+              <button type="button" class="announcement-btn-close" aria-label="Đóng">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="announcement-body">
+              <div class="announcement-banner-wrap">
+                <img id="prev-banner-img" class="announcement-banner-img" src="/assets/images/banners/announcement-welcome.webp" alt="Xem trước banner">
+              </div>
+              <div class="announcement-desc-wrap" id="prev-desc-wrap">
+                <p class="announcement-desc" id="prev-desc">Nội dung chi tiết thông báo.</p>
+              </div>
+            </div>
+            <div class="announcement-footer">
+              <button type="button" class="announcement-btn-dismiss">Đã hiểu</button>
+              <a href="#" class="announcement-btn-cta" id="prev-cta-btn">
+                <span id="prev-cta-label">Khám Phá Ngay</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary modal-close">Đóng xem trước</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cấu Hình Cửa Hàng — Phước Nguyễn Store Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-loader.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-logo.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+  <script type="module" src="/assets/js/components/global-loader.js"></script>
+  <script type="module" src="/assets/js/components/devtools-deterrence.js"></script>
+  <script type="module" src="/admin/assets/js/settings.js"></script>
+</head>
+<body>
+  <a href="#admin-main-content" class="skip-link">Bỏ qua điều hướng</a>
+
+  <div id="zevx-global-loader" class="zevx-global-loader is-initial is-active" role="status" aria-live="polite" aria-label="Đang tải Phước Nguyễn Store" aria-busy="true">
+    <div class="zevx-loader-backdrop"></div>
+    <div class="zevx-loader-stage">
+      <div class="zevx-loader-glow"></div>
+      <img src="/assets/images/brand/phuoc-nguyen-store-loader.svg" alt="Đang tải Phước Nguyễn Store" class="zevx-loader-gif" width="300" height="200">
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar" aria-label="Điều hướng quản trị">
+      <div class="admin-brand">
+        <a href="/admin/index.html" class="admin-brand-link">
+          <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store">
+        </a>
+        <span class="admin-brand-badge">ADMIN</span>
+      </div>
+
+      <nav class="admin-nav" aria-label="Menu chức năng quản trị">
+        <div class="admin-nav-heading">Tổng quan</div>
+        <a href="/admin/index.html" class="admin-nav-item"><span>Bảng điều khiển</span></a>
+        <div class="admin-nav-heading">Quản lý Bán hàng</div>
+        <a href="/admin/products/index.html" class="admin-nav-item"><span>Sản phẩm &amp; Kho</span></a>
+        <a href="/admin/ff-blindbox/index.html" class="admin-nav-item"><span>Túi Mù Acc Free Fire</span></a>
+        <a href="/admin/categories/index.html" class="admin-nav-item"><span>Danh mục</span></a>
+        <a href="/admin/sellers/index.html" class="admin-nav-item"><span>Quản lý Seller (Sỉ)</span></a>
+        <a href="/admin/services/index.html" class="admin-nav-item"><span>Dịch vụ cày thuê</span></a>
+        <a href="/admin/service-orders/index.html" class="admin-nav-item"><span>Đơn cày thuê</span></a>
+        <a href="/admin/orders/index.html" class="admin-nav-item"><span>Đơn hàng</span></a>
+        <a href="/admin/payments/index.html" class="admin-nav-item"><span>Thanh toán &amp; Đối soát</span></a>
+        <a href="/admin/reviews/index.html" class="admin-nav-item"><span>Kiểm duyệt đánh giá</span></a>
+        <div class="admin-nav-heading">Nội dung &amp; Media</div>
+        <a href="/admin/banners/index.html" class="admin-nav-item"><span>Banner trang chủ</span></a>
+        <a href="/admin/announcements/index.html" class="admin-nav-item"><span>Quản lý thông báo</span></a>
+        <a href="/admin/media/index.html" class="admin-nav-item"><span>Thư viện ảnh tĩnh</span></a>
+        <div class="admin-nav-heading">Hệ thống &amp; Báo cáo</div>
+        <a href="/admin/users/index.html" class="admin-nav-item"><span>Người dùng &amp; Quyền</span></a>
+        <a href="/admin/reports/index.html" class="admin-nav-item"><span>Báo cáo &amp; Xuất CSV</span></a>
+        <a href="/admin/security/index.html" class="admin-nav-item"><span>Trung tâm An ninh</span></a>
+        <a href="/admin/activity/index.html" class="admin-nav-item"><span>Nhật ký kiểm toán</span></a>
+        <a href="/admin/settings/index.html" class="admin-nav-item active" aria-current="page"><span>Cấu hình cửa hàng</span></a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-info">
+          <div class="admin-user-avatar">
+            <img src="/assets/images/mascot/phuoc-nguyen-companion.svg" alt="Tài khoản quản trị">
+          </div>
+          <div class="admin-user-meta">
+            <span class="admin-user-name">Đang xác thực...</span>
+            <span class="admin-user-role">Quản trị viên</span>
+          </div>
+        </div>
+        <button type="button" class="admin-btn-logout" title="Đăng xuất phiên quản trị">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button type="button" class="admin-menu-toggle" aria-label="Mở menu quản trị" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <nav class="admin-breadcrumb" aria-label="Đường dẫn quản trị">
+            <span>Quản trị</span>
+            <span class="admin-breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="admin-breadcrumb-current" aria-current="page">Cấu hình cửa hàng</span>
+          </nav>
+        </div>
+        <div class="admin-header-right">
+          <span class="admin-env-pill">RBAC Allowlist</span>
+          <a href="/" target="_blank" rel="noopener" class="admin-btn-store">Xem Storefront</a>
+        </div>
+      </header>
+
+      <main id="admin-main-content" class="admin-content">
+        <div class="admin-page-header">
+          <div>
+            <h1 class="admin-page-title">Cấu Hình Vận Hành &amp; Thông Tin Cửa Hàng</h1>
+            <p class="admin-page-desc">Tất cả khóa cấu hình đều được kiểm soát theo danh sách cho phép tại máy chủ. Khóa bí mật cổng thanh toán phải được quản lý qua Cloudflare Worker Secrets.</p>
+          </div>
+        </div>
+
+        <div id="settings-error-banner" class="modal-danger-note admin-inline-actions is-hidden" role="alert">
+          <span id="settings-error-text">Không thể tải dữ liệu cấu hình từ cơ sở dữ liệu D1.</span>
+          <button type="button" id="btn-retry-settings" class="btn btn-secondary btn-sm">Thử lại</button>
+        </div>
+
+        <section class="admin-card admin-settings-card" aria-label="Biểu mẫu cấu hình công khai">
+          <div class="admin-card-header">
+            <div>
+              <h2 class="admin-card-title">1. Thông Tin Hiển Thị Công Khai &amp; SEO</h2>
+              <p class="admin-card-subtitle">Cho phép cập nhật bởi Quản trị viên (Admin) và Super Admin.</p>
+            </div>
+          </div>
+          <form id="form-settings">
+            <div class="form-grid-2col">
+              <div class="form-group">
+                <label class="form-label" for="setting-store-name">Tên thương hiệu hiển thị</label>
+                <input type="text" id="setting-store-name" class="form-input" placeholder="Đang tải từ D1...">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setting-store-slogan">Khẩu hiệu cửa hàng (Slogan)</label>
+                <input type="text" id="setting-store-slogan" class="form-input" placeholder="Vật phẩm số &amp; Dịch vụ Game uy tín">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="setting-store-desc">Mô tả giới thiệu cửa hàng</label>
+              <textarea id="setting-store-desc" class="form-textarea" placeholder="Mô tả tổng quan về cửa hàng..."></textarea>
+            </div>
+
+            <div class="form-grid-2col">
+              <div class="form-group">
+                <label class="form-label" for="setting-support-email">Email tiếp nhận hỗ trợ</label>
+                <input type="email" id="setting-support-email" class="form-input" placeholder="support@example.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setting-hotline">Kênh liên hệ / Tổng đài chính thức</label>
+                <input type="text" id="setting-hotline" class="form-input" placeholder="Nhập số hotline vận hành thực tế">
+              </div>
+            </div>
+
+            <div class="form-grid-2col">
+              <div class="form-group">
+                <label class="form-label" for="setting-support-discord">Liên kết kênh Discord hỗ trợ</label>
+                <input type="text" id="setting-support-discord" class="form-input" placeholder="https://discord.gg/...">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setting-support-telegram">Liên kết kênh Telegram hỗ trợ</label>
+                <input type="text" id="setting-support-telegram" class="form-input" placeholder="https://t.me/...">
+              </div>
+            </div>
+
+            <div class="form-grid-2col">
+              <div class="form-group">
+                <label class="form-label" for="setting-meta-title">Tiêu đề SEO mặc định (Meta Title)</label>
+                <input type="text" id="setting-meta-title" class="form-input" placeholder="Phước Nguyễn Store — Sản phẩm số">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setting-footer-text">Ghi chú bản quyền chân trang</label>
+                <input type="text" id="setting-footer-text" class="form-input" placeholder="© 2026 Phước Nguyễn Store. Bảo lưu mọi quyền.">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="setting-meta-desc">Mô tả SEO mặc định (Meta Description)</label>
+              <textarea id="setting-meta-desc" class="form-textarea" rows="2" placeholder="Mô tả hiển thị trên công cụ tìm kiếm..."></textarea>
+            </div>
+
+            <div class="admin-form-section">
+              <h3 class="admin-card-title">Nhận diện thương hiệu &amp; giao diện</h3>
+              <p class="admin-card-subtitle">Tùy chỉnh màu sắc chính, điểm nhấn và đường dẫn logo nội bộ của cửa hàng.</p>
+              <div class="form-grid-3col">
+                <div class="form-group">
+                  <label class="form-label" for="setting-brand-primary">Màu xanh chủ đạo</label>
+                  <input type="color" id="setting-brand-primary" class="form-input" value="#1268b2">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setting-brand-primary-hover">Màu khi rê chuột</label>
+                  <input type="color" id="setting-brand-primary-hover" class="form-input" value="#0f65b1">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setting-brand-accent">Màu nhấn sáng</label>
+                  <input type="color" id="setting-brand-accent" class="form-input" value="#58c9ff">
+                </div>
+              </div>
+              <div class="form-grid-2col">
+                <div class="form-group">
+                  <label class="form-label" for="setting-brand-logo-url">Đường dẫn logo (asset nội bộ)</label>
+                  <input type="text" id="setting-brand-logo-url" class="form-input" maxlength="240" placeholder="/assets/images/brand/phuoc-nguyen-store-logo.svg">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="setting-brand-favicon-url">Đường dẫn favicon (asset nội bộ)</label>
+                  <input type="text" id="setting-brand-favicon-url" class="form-input" maxlength="240" placeholder="/assets/images/brand/favicon.svg">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setting-store-url">Tên miền chính thức (HTTPS)</label>
+                <input type="url" id="setting-store-url" class="form-input" maxlength="240" placeholder="https://tenmiencuaban.vn">
+              </div>
+            </div>
+
+            <button type="submit" id="btn-save-general-settings" class="btn btn-primary" disabled>Lưu cấu hình cửa hàng</button>
+          </form>
+        </section>
+
+        <section id="super-admin-locked-card" class="admin-card admin-settings-card is-hidden" aria-label="Thông báo giới hạn quyền Super Admin">
+          <div class="admin-info-note">
+            <strong>Khu vực cấu hình hệ thống &amp; hạn mức tài chính được bảo vệ (RBAC):</strong> Các khóa <code>maintenance_mode</code>, <code>min_topup_amount</code>, <code>max_topup_amount</code>, <code>currency</code> và <code>timezone</code> chỉ được hiển thị và chỉnh sửa bởi tài khoản <strong>Super Admin</strong>.
+          </div>
+        </section>
+
+        <section id="super-admin-settings-card" class="admin-card admin-settings-card is-hidden" aria-label="Cấu hình đặc quyền Super Admin">
+          <div class="admin-card-header">
+            <div>
+              <h2 class="admin-card-title">2. Cấu Hình Hệ Thống &amp; Hạn Mức Ví (Super Admin Only)</h2>
+              <p class="admin-card-subtitle">Mọi thay đổi được ghi nhật ký kiểm toán nguyên tử kèm giá trị trước và sau cập nhật.</p>
+            </div>
+          </div>
+          <form id="form-super-settings">
+            <div class="form-grid-2col">
+              <div class="form-group">
+                <label class="form-label" for="setting-maintenance-mode">Chế độ bảo trì toàn cửa hàng</label>
+                <select id="setting-maintenance-mode" class="form-select">
+                  <option value="false">Hoạt động bình thường (false)</option>
+                  <option value="true">Bật chế độ bảo trì (true)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setting-timezone">Múi giờ báo cáo tài chính</label>
+                <input type="text" id="setting-timezone" class="form-input" placeholder="Asia/Ho_Chi_Minh">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="setting-maintenance-msg">Thông điệp hiển thị khi bảo trì</label>
+              <input type="text" id="setting-maintenance-msg" class="form-input" placeholder="Hệ thống đang nâng cấp định kỳ...">
+            </div>
+
+            <div class="form-grid-3col">
+              <div class="form-group">
+                <label class="form-label" for="setting-min-topup">Nạp ví tối thiểu (VND)</label>
+                <input type="number" id="setting-min-topup" class="form-input" min="1000" step="1000" placeholder="10000">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setting-max-topup">Nạp ví tối đa (VND)</label>
+                <input type="number" id="setting-max-topup" class="form-input" min="10000" step="1000" placeholder="50000000">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setting-currency">Đơn vị tiền tệ chuẩn</label>
+                <input type="text" id="setting-currency" class="form-input" placeholder="VND">
+              </div>
+            </div>
+
+            <button type="submit" id="btn-save-super-settings" class="btn btn-danger">Lưu cấu hình hệ thống (Super Admin)</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

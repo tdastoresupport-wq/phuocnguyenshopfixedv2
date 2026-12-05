@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" width="120" height="120">
+  <defs>
+    <linearGradient id="boxBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2254" />
+      <stop offset="100%" stop-color="#111630" />
+    </linearGradient>
+    <linearGradient id="boxCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="boxPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#9333ea" />
+    </linearGradient>
+    <filter id="boxGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <style>
+      @keyframes boxHover {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-8px) rotate(-1.5deg); }
+      }
+      @keyframes shadowPulse {
+        0%, 100% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(0.8); opacity: 0.2; }
+      }
+      @keyframes beamGlow {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 0.9; }
+      }
+      .anim-box {
+        transform-origin: 60px 60px;
+        animation: boxHover 2.8s ease-in-out infinite;
+      }
+      .anim-shadow {
+        transform-origin: 60px 108px;
+        animation: shadowPulse 2.8s ease-in-out infinite;
+      }
+      .anim-beam {
+        animation: beamGlow 2s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-box, .anim-shadow, .anim-beam {
+          animation: none !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="60" cy="108" rx="34" ry="7" fill="#0b0e1e" class="anim-shadow" />
+
+  <!-- Floating Gift Box Group -->
+  <g class="anim-box">
+    <!-- Glow back burst -->
+    <circle cx="60" cy="62" r="32" fill="#7c3aed" opacity="0.2" filter="url(#boxGlow)" class="anim-beam" />
+
+    <!-- Box Base -->
+    <rect x="30" y="54" width="60" height="46" rx="8" fill="url(#boxBodyGrad)" stroke="#3e3968" stroke-width="2" />
+    
+    <!-- Neon Seams & Vertical Ribbon -->
+    <rect x="54" y="54" width="12" height="46" fill="#151b38" stroke="url(#boxCyan)" stroke-width="1.8" />
+    <line x1="60" y1="54" x2="60" y2="100" stroke="#38bdf8" stroke-width="2" filter="url(#boxGlow)" />
+
+    <!-- Horizontal Seam -->
+    <line x1="30" y1="76" x2="90" y2="76" stroke="url(#boxCyan)" stroke-width="1.5" stroke-dasharray="4,2" />
+
+    <!-- Box Lid -->
+    <rect x="25" y="44" width="70" height="15" rx="6" fill="#241e48" stroke="url(#boxPurple)" stroke-width="2" />
+    <rect x="54" y="44" width="12" height="15" fill="#1a1438" stroke="url(#boxCyan)" stroke-width="1.8" />
+    <circle cx="60" cy="51.5" r="3" fill="#38bdf8" filter="url(#boxGlow)" />
+
+    <!-- Cyber Holographic Ribbon Bow -->
+    <path d="M60 44 C48 30 36 42 60 44 Z" fill="url(#boxPurple)" stroke="#c084fc" stroke-width="1.5" filter="url(#boxGlow)" />
+    <path d="M60 44 C72 30 84 42 60 44 Z" fill="url(#boxPurple)" stroke="#c084fc" stroke-width="1.5" filter="url(#boxGlow)" />
+    <circle cx="60" cy="44" r="4.5" fill="#38bdf8" filter="url(#boxGlow)" />
+
+    <!-- Corner Neon Accents -->
+    <circle cx="36" cy="60" r="2" fill="#38bdf8" />
+    <circle cx="84" cy="60" r="2" fill="#38bdf8" />
+    <circle cx="36" cy="94" r="2" fill="#c084fc" />
+    <circle cx="84" cy="94" r="2" fill="#c084fc" />
+  </g>
+
+  <!-- Floating Sparkles -->
+  <path d="M22 36 L24 30 L26 36 L32 38 L26 40 L24 46 L22 40 L16 38 Z" fill="#38bdf8" opacity="0.8" filter="url(#boxGlow)" class="anim-beam" />
+  <path d="M96 32 L98 26 L100 32 L106 34 L100 36 L98 42 L96 36 L90 34 Z" fill="#c084fc" opacity="0.8" filter="url(#boxGlow)" class="anim-beam" />
+</svg>

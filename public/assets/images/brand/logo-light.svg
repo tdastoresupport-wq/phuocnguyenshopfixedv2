@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" fill="none" width="240" height="60">
+  <!-- Light background version with high contrast dark purple text -->
+  <g transform="translate(6, 6) scale(0.48)">
+    <rect x="0" y="0" width="100" height="100" rx="26" fill="#6d28d9" />
+    <path d="M26 28 H74 L60 44 H34 L26 28Z" fill="#ffffff" />
+    <path d="M58 38 L30 72 H46 L72 38 H58Z" fill="#38bdf8" />
+    <path d="M26 72 H42 L52 58 H74 L66 72 H26Z" fill="#ffffff" />
+    <path d="M64 48 L76 60 L70 66 L58 54 L64 48Z" fill="#0284c7" />
+    <circle cx="50" cy="50" r="4" fill="#ffffff" />
+  </g>
+  <text x="68" y="37" font-family="Inter, -apple-system, sans-serif" font-size="26" font-weight="900" fill="#1e1b4b" letter-spacing="-0.8">
+    Zev<tspan fill="#7c3aed">X</tspan> <tspan font-weight="600" fill="#0284c7">Store</tspan>
+  </text>
+</svg>

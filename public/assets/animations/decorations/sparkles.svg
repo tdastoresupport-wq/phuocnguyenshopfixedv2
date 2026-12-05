@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" width="120" height="120">
+  <defs>
+    <filter id="starGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <style>
+      @keyframes twinkle1 {
+        0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0.2; }
+        50% { transform: scale(1.1) rotate(45deg); opacity: 1; }
+      }
+      @keyframes twinkle2 {
+        0%, 100% { transform: scale(1) rotate(30deg); opacity: 0.9; }
+        50% { transform: scale(0.3) rotate(0deg); opacity: 0.15; }
+      }
+      @keyframes twinkle3 {
+        0%, 100% { transform: scale(0.5); opacity: 0.3; }
+        50% { transform: scale(1.2); opacity: 1; }
+      }
+      .star-1 {
+        transform-origin: 60px 45px;
+        animation: twinkle1 2.4s ease-in-out infinite;
+      }
+      .star-2 {
+        transform-origin: 92px 78px;
+        animation: twinkle2 3s ease-in-out infinite 0.6s;
+      }
+      .star-3 {
+        transform-origin: 28px 82px;
+        animation: twinkle3 2.1s ease-in-out infinite 1.2s;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .star-1, .star-2, .star-3 {
+          animation: none !important;
+          opacity: 0.7;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Big Central Star (Cyan) -->
+  <g class="star-1" filter="url(#starGlow)">
+    <path d="M60 22 C60 38 46 45 35 45 C46 45 60 52 60 68 C60 52 74 45 85 45 C74 45 60 38 60 22 Z" fill="#38bdf8" />
+    <circle cx="60" cy="45" r="3" fill="#ffffff" />
+  </g>
+
+  <!-- Medium Star (Purple) -->
+  <g class="star-2" filter="url(#starGlow)">
+    <path d="M92 62 C92 73 82 78 74 78 C82 78 92 83 92 94 C92 83 102 78 110 78 C102 78 92 73 92 62 Z" fill="#c084fc" />
+    <circle cx="92" cy="78" r="2" fill="#ffffff" />
+  </g>
+
+  <!-- Small Accent Star (Emerald/Teal) -->
+  <g class="star-3" filter="url(#starGlow)">
+    <path d="M28 70 C28 78 20 82 14 82 C20 82 28 86 28 94 C28 86 36 82 42 82 C36 82 28 78 28 70 Z" fill="#34d399" />
+    <circle cx="28" cy="82" r="1.5" fill="#ffffff" />
+  </g>
+</svg>

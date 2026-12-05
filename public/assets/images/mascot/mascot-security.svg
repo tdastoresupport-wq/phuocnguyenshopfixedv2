@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" width="200" height="200">
+  <defs>
+    <linearGradient id="secBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2254" />
+      <stop offset="50%" stop-color="#181a33" />
+      <stop offset="100%" stop-color="#0e1124" />
+    </linearGradient>
+    <linearGradient id="secCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="secViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+    <linearGradient id="secShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+  </defs>
+
+  <!-- Tail -->
+  <path d="M50 146 C22 138 16 102 36 80 C46 70 58 84 50 106 C46 118 50 132 58 142" stroke="url(#secViolet)" stroke-width="7.5" stroke-linecap="round" fill="none" />
+
+  <!-- Cyber Fox Ears -->
+  <path d="M62 58 L38 18 L78 42 Z" fill="url(#secBody)" stroke="url(#secViolet)" stroke-width="2.2" />
+  <path d="M60 50 L46 26 L72 41 Z" fill="url(#secCyan)" opacity="0.9" />
+  <path d="M138 58 L162 18 L122 42 Z" fill="url(#secBody)" stroke="url(#secViolet)" stroke-width="2.2" />
+  <path d="M140 50 L154 26 L128 41 Z" fill="url(#secCyan)" opacity="0.9" />
+
+  <!-- Body -->
+  <path d="M68 128 C68 118 78 110 100 110 C122 110 132 118 132 128 L136 164 C136 171 130 176 122 176 H78 C70 176 64 171 64 164 Z" fill="url(#secBody)" stroke="#4c1d95" stroke-width="2" />
+
+  <!-- Head -->
+  <ellipse cx="100" cy="82" rx="45" ry="39" fill="url(#secBody)" stroke="url(#secViolet)" stroke-width="2.5" />
+  <ellipse cx="100" cy="82" rx="43" ry="37" fill="#111528" />
+
+  <!-- Visor -->
+  <rect x="65" y="64" width="70" height="35" rx="13" fill="#090b14" stroke="#312e81" stroke-width="1.5" />
+  <rect x="67" y="66" width="66" height="31" rx="11" fill="#0d1326" />
+
+  <!-- Confident Guardian Visor Eyes -->
+  <rect x="76" y="76" width="14" height="6" rx="3" fill="#38bdf8" />
+  <rect x="110" y="76" width="14" height="6" rx="3" fill="#38bdf8" />
+  <path d="M93 89 Q100 94 107 89" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" fill="none" />
+
+  <!-- Guardian Security Shield Emblem held in front -->
+  <path d="M100 116 L130 128 V150 C130 168 117 180 100 186 C83 180 70 168 70 150 V128 Z" fill="url(#secShield)" stroke="#a7f3d0" stroke-width="2.5" />
+  <path d="M90 150 L97 157 L112 142" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

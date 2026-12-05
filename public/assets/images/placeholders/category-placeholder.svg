@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="42" y1="28" x2="438" y2="276" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF4FF"/>
+      <stop offset=".62" stop-color="#F4F1FF"/>
+      <stop offset="1" stop-color="#E6F5FF"/>
+    </linearGradient>
+    <linearGradient id="folder" x1="151" y1="98" x2="329" y2="233" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2686D2"/>
+      <stop offset="1" stop-color="#6657C9"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" rx="24" fill="url(#bg)"/>
+  <circle cx="374" cy="63" r="42" fill="#fff" fill-opacity=".62"/>
+  <circle cx="98" cy="234" r="56" fill="#fff" fill-opacity=".48"/>
+  <rect x="145" y="95" width="190" height="138" rx="18" fill="#fff" fill-opacity=".88" stroke="#C9DDF1" stroke-width="3"/>
+  <path d="M165 127a12 12 0 0 1 12-12h43l16 17h67a12 12 0 0 1 12 12v67a12 12 0 0 1-12 12H177a12 12 0 0 1-12-12v-84Z" fill="url(#folder)"/>
+  <path d="M190 157h100M190 178h76M190 199h58" stroke="#fff" stroke-linecap="round" stroke-width="8" stroke-opacity=".86"/>
+  <circle cx="332" cy="102" r="7" fill="#7A67D7"/>
+  <circle cx="131" cy="73" r="5" fill="#68B5E9"/>
+  <path d="m352 201 10 10 20-24" stroke="#69A4D8" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+</svg>

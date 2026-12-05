@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quản Lý Dịch Vụ Cày Thuê — Phước Nguyễn Store Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-loader.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-logo.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+  <script type="module" src="/assets/js/components/global-loader.js"></script>
+  <script type="module" src="/assets/js/components/devtools-deterrence.js"></script>
+  <script type="module" src="/admin/assets/js/services.js"></script>
+</head>
+<body>
+  <a href="#admin-main-content" class="skip-link">Bỏ qua điều hướng</a>
+
+  <div id="zevx-global-loader" class="zevx-global-loader is-initial is-active" role="status" aria-live="polite" aria-label="Đang tải Phước Nguyễn Store" aria-busy="true">
+    <div class="zevx-loader-backdrop"></div>
+    <div class="zevx-loader-stage">
+      <div class="zevx-loader-glow"></div>
+      <img src="/assets/images/brand/phuoc-nguyen-store-loader.svg" alt="Đang tải Phước Nguyễn Store" class="zevx-loader-gif" width="300" height="200">
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar" aria-label="Điều hướng quản trị">
+      <div class="admin-brand">
+        <a href="/admin/index.html" class="admin-brand-link">
+          <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store">
+        </a>
+        <span class="admin-brand-badge">ADMIN</span>
+      </div>
+
+      <nav class="admin-nav" aria-label="Menu chức năng quản trị">
+        <div class="admin-nav-heading">Tổng quan</div>
+        <a href="/admin/index.html" class="admin-nav-item"><span>Bảng điều khiển</span></a>
+        <div class="admin-nav-heading">Quản lý Bán hàng</div>
+        <a href="/admin/products/index.html" class="admin-nav-item"><span>Sản phẩm &amp; Kho</span></a>
+        <a href="/admin/ff-blindbox/index.html" class="admin-nav-item"><span>Túi Mù Acc Free Fire</span></a>
+        <a href="/admin/categories/index.html" class="admin-nav-item"><span>Danh mục</span></a>
+        <a href="/admin/sellers/index.html" class="admin-nav-item"><span>Quản lý Seller (Sỉ)</span></a>
+        <a href="/admin/services/index.html" class="admin-nav-item active" aria-current="page"><span>Dịch vụ cày thuê</span></a>
+        <a href="/admin/service-orders/index.html" class="admin-nav-item"><span>Đơn cày thuê</span></a>
+        <a href="/admin/orders/index.html" class="admin-nav-item"><span>Đơn hàng</span></a>
+        <a href="/admin/payments/index.html" class="admin-nav-item"><span>Thanh toán &amp; Đối soát</span></a>
+        <a href="/admin/reviews/index.html" class="admin-nav-item"><span>Kiểm duyệt đánh giá</span></a>
+        <div class="admin-nav-heading">Nội dung &amp; Media</div>
+        <a href="/admin/banners/index.html" class="admin-nav-item"><span>Banner trang chủ</span></a>
+        <a href="/admin/announcements/index.html" class="admin-nav-item"><span>Quản lý thông báo</span></a>
+        <a href="/admin/media/index.html" class="admin-nav-item"><span>Thư viện ảnh tĩnh</span></a>
+        <div class="admin-nav-heading">Hệ thống &amp; Báo cáo</div>
+        <a href="/admin/users/index.html" class="admin-nav-item"><span>Người dùng &amp; Quyền</span></a>
+        <a href="/admin/reports/index.html" class="admin-nav-item"><span>Báo cáo &amp; Xuất CSV</span></a>
+        <a href="/admin/security/index.html" class="admin-nav-item"><span>Trung tâm An ninh</span></a>
+        <a href="/admin/activity/index.html" class="admin-nav-item"><span>Nhật ký kiểm toán</span></a>
+        <a href="/admin/settings/index.html" class="admin-nav-item"><span>Cấu hình cửa hàng</span></a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-info">
+          <div class="admin-user-avatar">
+            <img src="/assets/images/mascot/phuoc-nguyen-companion.svg" alt="Tài khoản quản trị">
+          </div>
+          <div class="admin-user-meta">
+            <span class="admin-user-name">Đang xác thực...</span>
+            <span class="admin-user-role">Quản trị viên</span>
+          </div>
+        </div>
+        <button type="button" class="admin-btn-logout" title="Đăng xuất phiên quản trị">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button type="button" class="admin-menu-toggle" aria-label="Mở menu quản trị" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <nav class="admin-breadcrumb" aria-label="Đường dẫn quản trị">
+            <span>Quản trị</span>
+            <span class="admin-breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="admin-breadcrumb-current" aria-current="page">Dịch vụ cày thuê</span>
+          </nav>
+        </div>
+        <div class="admin-header-right">
+          <span class="admin-env-pill">Service Center V2</span>
+          <a href="/services.html" target="_blank" rel="noopener" class="admin-btn-store">Xem Trang Dịch Vụ</a>
+        </div>
+      </header>
+
+      <main id="admin-main-content" class="admin-content">
+        <div class="admin-page-header">
+          <div>
+            <h1 class="admin-page-title">Quản Lý Dịch Vụ Cày Thuê</h1>
+            <p class="admin-page-desc">Thêm và cấu hình dịch vụ cày game, gói bảng giá, tùy chọn bổ sung và form điền thông tin tự động.</p>
+          </div>
+          <div class="admin-page-actions">
+            <button type="button" class="btn btn-secondary" id="btn-open-manage-groups">Quản lý nhóm game/nền tảng</button>
+            <button type="button" class="btn btn-primary" id="btn-open-create-service">+ Thêm dịch vụ mới</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-select">
+                <label class="sr-only" for="filter-group">Lọc theo nhóm game</label>
+                <select id="filter-group" class="form-select">
+                  <option value="">-- Tất cả nhóm game --</option>
+                </select>
+              </div>
+              <div class="admin-toolbar-select">
+                <label class="sr-only" for="filter-status">Trạng thái</label>
+                <select id="filter-status" class="form-select">
+                  <option value="">Tất cả trạng thái</option>
+                  <option value="active">Đang nhận đơn (active)</option>
+                  <option value="paused">Tạm dừng (paused)</option>
+                  <option value="draft">Bản nháp (draft)</option>
+                  <option value="hidden">Ẩn khỏi web (hidden)</option>
+                </select>
+              </div>
+              <div class="admin-toolbar-search">
+                <label class="sr-only" for="service-search-input">Tìm kiếm dịch vụ</label>
+                <input type="search" id="service-search-input" class="form-input" placeholder="Tên dịch vụ, slug...">
+              </div>
+            </div>
+            <div id="pagination-info" class="pagination-info">Đang tải...</div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Dịch vụ</th>
+                  <th>Nhóm Game</th>
+                  <th>Mô hình giá</th>
+                  <th>Suất nhận / Đang chờ</th>
+                  <th>Trạng thái</th>
+                  <th>Cấu hình chi tiết</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="services-tbody">
+                <tr><td colspan="7" class="table-empty-cell">Đang tải danh sách dịch vụ cày thuê...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="admin-pagination-bar" id="services-pagination">
+            <button type="button" id="btn-prev-services" class="btn btn-secondary btn-sm" disabled>&larr; Trang trước</button>
+            <span id="services-page-indicator" class="pagination-info">Trang 1 / 1</span>
+            <button type="button" id="btn-next-services" class="btn btn-secondary btn-sm" disabled>Trang tiếp &rarr;</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Tạo / Sửa Dịch Vụ -->
+  <div id="modal-service" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box modal-box-lg" role="dialog" aria-modal="true" aria-labelledby="modal-service-title">
+      <div class="modal-header">
+        <h3 id="modal-service-title" class="modal-title">Thêm dịch vụ cày thuê</h3>
+        <button type="button" class="modal-close" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="form-service">
+        <input type="hidden" id="service-id" name="id">
+        <div class="modal-body">
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="service-name">Tên dịch vụ <span class="required-mark">*</span></label>
+              <input type="text" id="service-name" name="name" class="form-input" required placeholder="Ví dụ: Cày cấp Level 1 - 100">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="service-slug">Đường dẫn Slug (tự động nếu để trống)</label>
+              <input type="text" id="service-slug" name="slug" class="form-input" placeholder="cay-cap-level-1-100">
+            </div>
+          </div>
+
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="service-group-select">Nhóm Game / Nền tảng <span class="required-mark">*</span></label>
+              <select id="service-group-select" name="groupId" class="form-select" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="service-pricing-model">Mô hình giá</label>
+              <select id="service-pricing-model" name="pricingModel" class="form-select">
+                <option value="package">Theo gói dịch vụ (Package-based)</option>
+                <option value="fixed">Giá cố định (Fixed price)</option>
+                <option value="range">Giá dao động (Range)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="service-base-price">Giá cơ sở (VND nguyên)</label>
+              <input type="number" id="service-base-price" name="basePrice" class="form-input" min="0" value="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="service-capacity">Giới hạn suất nhận đơn cùng lúc (0 = không giới hạn)</label>
+              <input type="number" id="service-capacity" name="capacityLimit" class="form-input" min="0" value="0">
+            </div>
+          </div>
+
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="service-delivery-time">Thời gian hoàn thành ước tính</label>
+              <input type="text" id="service-delivery-time" name="estimatedDeliveryTime" class="form-input" placeholder="Ví dụ: 2 - 4 giờ hoặc Trong ngày">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="service-status">Trạng thái nhận đơn</label>
+              <select id="service-status" name="status" class="form-select">
+                <option value="active">Đang nhận đơn (active)</option>
+                <option value="paused">Tạm dừng nhận đơn (paused)</option>
+                <option value="draft">Bản nháp nội bộ (draft)</option>
+                <option value="hidden">Ẩn khỏi danh mục (hidden)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="service-prerequisites">Yêu cầu / Điều kiện trước khi nhận làm (Prerequisites)</label>
+            <textarea id="service-prerequisites" name="prerequisites" class="form-textarea" placeholder="Ví dụ: Tài khoản cần mở khóa Sea 2, có tối thiểu 500k Beli..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="service-short-desc">Mô tả ngắn hiển thị ở card dịch vụ</label>
+            <input type="text" id="service-short-desc" name="shortDescription" class="form-input" placeholder="Tóm tắt công việc và cam kết bảo hành...">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="service-desc">Mô tả chi tiết và quy trình thực hiện</label>
+            <textarea id="service-desc" name="description" class="form-textarea" placeholder="Quy trình cày, cam kết bảo mật tài khoản, bằng chứng khi bàn giao..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-service">Lưu dịch vụ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Quản Lý Gói Dịch Vụ (Packages) -->
+  <div id="modal-packages" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box modal-box-lg" role="dialog" aria-modal="true" aria-labelledby="modal-packages-title">
+      <div class="modal-header">
+        <h3 id="modal-packages-title" class="modal-title">Quản lý Gói Bảng Giá</h3>
+        <button type="button" class="modal-close" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-note-box">
+          Cấu hình các mức gói cày thuê cho dịch vụ: <strong id="packages-service-name">...</strong>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Tên gói</th>
+                <th>Giá bán</th>
+                <th>Giá gốc</th>
+                <th>Thời gian</th>
+                <th>Mặc định</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="packages-tbody">
+              <tr><td colspan="7" class="table-empty-cell">Chưa có gói giá nào được cấu hình.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="admin-section-divider">
+
+        <h4>Thêm gói giá mới</h4>
+        <form id="form-add-package">
+          <input type="hidden" id="pkg-service-id">
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="pkg-name">Tên gói <span class="required-mark">*</span></label>
+              <input type="text" id="pkg-name" class="form-input" required placeholder="Gói Cơ Bản / Gói Nhanh">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pkg-price">Giá gói (VND) <span class="required-mark">*</span></label>
+              <input type="number" id="pkg-price" class="form-input" required min="0" placeholder="150000">
+            </div>
+          </div>
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="pkg-orig-price">Giá gốc (VND, tùy chọn gạch giá)</label>
+              <input type="number" id="pkg-orig-price" class="form-input" min="0" placeholder="200000">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pkg-delivery">Thời gian xử lý</label>
+              <input type="text" id="pkg-delivery" class="form-input" placeholder="2 - 3 giờ">
+            </div>
+          </div>
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="pkg-desc">Mô tả quyền lợi gói</label>
+              <input type="text" id="pkg-desc" class="form-input" placeholder="Bao gồm 100 level + tặng thêm 200k tiền game">
+            </div>
+            <div class="form-group admin-checkbox-group">
+              <label class="admin-checkbox-label" for="pkg-default">
+                <input type="checkbox" id="pkg-default"> Đặt làm gói mặc định
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary admin-btn-mt12">+ Thêm gói giá</button>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary modal-close">Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Quản Lý Tùy Chọn Bổ Sung (Add-ons) -->
+  <div id="modal-addons" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box modal-box-lg" role="dialog" aria-modal="true" aria-labelledby="modal-addons-title">
+      <div class="modal-header">
+        <h3 id="modal-addons-title" class="modal-title">Quản lý Tùy Chọn Bổ Sung (Add-ons)</h3>
+        <button type="button" class="modal-close" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-note-box">
+          Tùy chọn cộng thêm (vd: Cày siêu tốc, Live stream quá trình cày, Giữ nguyên đồ...) cho: <strong id="addons-service-name">...</strong>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Tùy chọn</th>
+                <th>Giá cộng thêm</th>
+                <th>Bắt buộc</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="addons-tbody">
+              <tr><td colspan="5" class="table-empty-cell">Chưa có tùy chọn cộng thêm nào.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="admin-section-divider">
+
+        <h4>Thêm tùy chọn mới</h4>
+        <form id="form-add-addon">
+          <input type="hidden" id="addon-service-id">
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="addon-name">Tên tùy chọn <span class="required-mark">*</span></label>
+              <input type="text" id="addon-name" class="form-input" required placeholder="Ưu tiên cày siêu tốc">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="addon-price">Phí cộng thêm (VND) <span class="required-mark">*</span></label>
+              <input type="number" id="addon-price" class="form-input" required min="0" placeholder="50000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="addon-desc">Mô tả tùy chọn</label>
+            <input type="text" id="addon-desc" class="form-input" placeholder="Xếp vào hàng chờ ưu tiên làm ngay trong 30 phút">
+          </div>
+          <button type="submit" class="btn btn-primary admin-btn-mt12">+ Thêm tùy chọn</button>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary modal-close">Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Dynamic Form Builder -->
+  <div id="modal-fields" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box modal-box-lg" role="dialog" aria-modal="true" aria-labelledby="modal-fields-title">
+      <div class="modal-header">
+        <h3 id="modal-fields-title" class="modal-title">Form Builder — Cấu hình thông tin khách điền</h3>
+        <button type="button" class="modal-close" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-note-box">
+          Thiết lập các câu hỏi/thông tin khách hàng cần cung cấp khi đặt dịch vụ: <strong id="fields-service-name">...</strong>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Tên trường (ID)</th>
+                <th>Nhãn câu hỏi</th>
+                <th>Kiểu nhập</th>
+                <th>Bắt buộc</th>
+                <th>Gợi ý / Helper</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="fields-tbody">
+              <tr><td colspan="6" class="table-empty-cell">Chưa cấu hình trường nhập liệu nào.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="admin-section-divider">
+
+        <h4>Thêm trường câu hỏi mới</h4>
+        <form id="form-add-field">
+          <input type="hidden" id="field-service-id">
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="field-name-input">Mã trường (viết liền không dấu) <span class="required-mark">*</span></label>
+              <input type="text" id="field-name-input" class="form-input" required placeholder="character_name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="field-label-input">Nhãn câu hỏi hiển thị <span class="required-mark">*</span></label>
+              <input type="text" id="field-label-input" class="form-input" required placeholder="Tên nhân vật / ID ingame">
+            </div>
+          </div>
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="field-type-select">Kiểu nhập liệu</label>
+              <select id="field-type-select" class="form-select">
+                <option value="text">Văn bản 1 dòng (text)</option>
+                <option value="textarea">Đoạn văn nhiều dòng (textarea)</option>
+                <option value="number">Số nguyên (number)</option>
+                <option value="select">Menu chọn 1 tùy chọn (select)</option>
+                <option value="radio">Nút chọn 1 (radio)</option>
+                <option value="checkbox">Hộp chọn nhiều (checkbox)</option>
+              </select>
+            </div>
+            <div class="form-group admin-checkbox-group">
+              <label class="admin-checkbox-label" for="field-required-checkbox">
+                <input type="checkbox" id="field-required-checkbox" checked> Bắt buộc khách phải nhập
+              </label>
+            </div>
+          </div>
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="field-placeholder">Văn bản gợi ý mờ (Placeholder)</label>
+              <input type="text" id="field-placeholder" class="form-input" placeholder="Ví dụ: ShadowNinja#1234">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="field-helper">Chú thích hướng dẫn (Helper text)</label>
+              <input type="text" id="field-helper" class="form-input" placeholder="Vui lòng kiểm tra kỹ ký tự hoa thường">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="field-options-json">Danh sách lựa chọn (JSON Array, dành cho kiểu select/radio/checkbox)</label>
+            <input type="text" id="field-options-json" class="form-input" placeholder='["Server Việt Nam", "Server Quốc Tế", "Server Private"]'>
+          </div>
+          <button type="submit" class="btn btn-primary admin-btn-mt12">+ Thêm trường câu hỏi</button>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary modal-close">Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Quản Lý Nhóm Game / Nền Tảng -->
+  <div id="modal-groups" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box modal-box-lg" role="dialog" aria-modal="true" aria-labelledby="modal-groups-title">
+      <div class="modal-header">
+        <h3 id="modal-groups-title" class="modal-title">Quản lý Nhóm Game / Nền Tảng</h3>
+        <button type="button" class="modal-close" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Tên nhóm</th>
+                <th>Slug</th>
+                <th>Mô tả</th>
+                <th>Thứ tự</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="groups-tbody">
+              <tr><td colspan="6" class="table-empty-cell">Chưa có nhóm dịch vụ nào.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="admin-section-divider">
+
+        <h4>Thêm nhóm game/nền tảng mới</h4>
+        <form id="form-add-group">
+          <div class="form-grid-2col">
+            <div class="form-group">
+              <label class="form-label" for="group-name">Tên nhóm <span class="required-mark">*</span></label>
+              <input type="text" id="group-name" class="form-input" required placeholder="Genshin Impact / Liên Quân...">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="group-slug">Slug (tự động nếu để trống)</label>
+              <input type="text" id="group-slug" class="form-input" placeholder="genshin-impact">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="group-desc">Mô tả nhóm</label>
+            <input type="text" id="group-desc" class="form-input" placeholder="Dịch vụ thám hiểm, cày nguyên thạch, quest...">
+          </div>
+          <button type="submit" class="btn btn-primary admin-btn-mt12">+ Tạo nhóm mới</button>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary modal-close">Đóng</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

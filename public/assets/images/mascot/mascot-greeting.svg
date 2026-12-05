@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" width="200" height="200">
+  <defs>
+    <linearGradient id="bodyGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2254" />
+      <stop offset="50%" stop-color="#181a33" />
+      <stop offset="100%" stop-color="#0e1124" />
+    </linearGradient>
+    <linearGradient id="neonCyan2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="neonPurple2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <filter id="glowEffect2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Tail -->
+  <path d="M52 145 C25 150 15 120 30 95 C40 80 55 90 48 115 C45 128 50 138 58 142" stroke="url(#neonPurple2)" stroke-width="8" stroke-linecap="round" fill="none" filter="url(#glowEffect2)" />
+  <circle cx="30" cy="95" r="4" fill="#38bdf8" filter="url(#glowEffect2)" />
+
+  <!-- Ears -->
+  <path d="M62 60 L40 20 L78 45 Z" fill="url(#bodyGrad2)" stroke="url(#neonPurple2)" stroke-width="2" />
+  <path d="M60 52 L48 28 L72 44 Z" fill="url(#neonCyan2)" opacity="0.85" filter="url(#glowEffect2)" />
+  <path d="M138 60 L160 20 L122 45 Z" fill="url(#bodyGrad2)" stroke="url(#neonPurple2)" stroke-width="2" />
+  <path d="M140 52 L152 28 L128 44 Z" fill="url(#neonCyan2)" opacity="0.85" filter="url(#glowEffect2)" />
+
+  <!-- Body -->
+  <path d="M68 130 C68 120 78 112 100 112 C122 112 132 120 132 130 L136 165 C136 172 130 178 122 178 H78 C70 178 64 172 64 165 Z" fill="url(#bodyGrad2)" stroke="#3b3765" stroke-width="2" />
+  <rect x="91" y="132" width="18" height="18" rx="5" fill="#13182e" stroke="url(#neonCyan2)" stroke-width="1.8" />
+  <path d="M96 137 L104 137 L96 145 L104 145" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowEffect2)" />
+
+  <!-- Head / Helmet -->
+  <ellipse cx="100" cy="85" rx="46" ry="40" fill="url(#bodyGrad2)" stroke="url(#neonPurple2)" stroke-width="2.5" />
+  <ellipse cx="100" cy="85" rx="44" ry="38" fill="#111528" />
+
+  <!-- Visor Screen -->
+  <rect x="65" y="66" width="70" height="36" rx="14" fill="#090b14" stroke="#252b48" stroke-width="1.5" />
+  <rect x="67" y="68" width="66" height="32" rx="12" fill="#0d1122" />
+
+  <!-- Holographic Visor Eyes (Greeting: Winking Happy (^ o ^)) -->
+  <g filter="url(#glowEffect2)">
+    <path d="M77 83 C77 77 85 77 87 83" stroke="url(#neonCyan2)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+    <circle cx="82" cy="80" r="1.5" fill="#ffffff" />
+    <path d="M111 83 C111 77 119 77 121 83" stroke="url(#neonCyan2)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+    <circle cx="116" cy="80" r="1.5" fill="#ffffff" />
+    <!-- Cheerful Open Mouth -->
+    <path d="M95 91 Q100 97 105 91 Z" fill="#38bdf8" />
+  </g>
+
+  <!-- Left Arm (Resting) -->
+  <ellipse cx="68" cy="148" rx="8" ry="10" fill="#201b45" stroke="url(#neonCyan2)" stroke-width="1.5" />
+
+  <!-- Right Arm (WAVING HIGH in Greeting!) -->
+  <path d="M130 135 Q145 110 152 85" stroke="url(#bodyGrad2)" stroke-width="14" stroke-linecap="round" />
+  <ellipse cx="154" cy="82" rx="10" ry="10" fill="#201b45" stroke="url(#neonCyan2)" stroke-width="2" />
+  <!-- Wave Motion Lines -->
+  <path d="M166 74 C172 78 172 86 166 90" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" fill="none" filter="url(#glowEffect2)" />
+  <path d="M172 70 C180 76 180 88 172 94" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.8" />
+  <!-- Greeting Sparkles -->
+  <polygon points="154,65 156,70 161,72 156,74 154,79 152,74 147,72 152,70" fill="#ffffff" filter="url(#glowEffect2)" />
+</svg>

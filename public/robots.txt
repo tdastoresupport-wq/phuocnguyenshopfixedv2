@@ -1,0 +1,59 @@
+# ==============================================================================
+# Phước Nguyễn Store — Technical SEO & Crawler Directives (robots.txt)
+# Website Production: https://phuoc-nguyen-store.pages.dev
+# ==============================================================================
+
+User-agent: *
+Allow: /
+Allow: /products.html
+Allow: /services.html
+Allow: /product-detail.html
+Allow: /service-detail.html
+Allow: /guide.html
+Allow: /terms.html
+Allow: /privacy.html
+Allow: /warranty.html
+Allow: /assets/
+
+# 1. Chặn toàn bộ khu vực quản trị Admin
+Disallow: /admin/
+Disallow: /admin/*
+
+# 2. Chặn toàn bộ API nội bộ và Webhook
+Disallow: /api/
+Disallow: /api/*
+
+# 3. Chặn các trang tài khoản cá nhân, xác thực và ví
+Disallow: /login
+Disallow: /login.html
+Disallow: /register
+Disallow: /register.html
+Disallow: /profile
+Disallow: /profile.html
+Disallow: /settings
+Disallow: /settings.html
+Disallow: /wallet
+Disallow: /wallet.html
+
+# 4. Chặn các luồng giỏ hàng, đặt hàng và tra cứu nhạy cảm
+Disallow: /cart
+Disallow: /cart.html
+Disallow: /checkout
+Disallow: /checkout.html
+Disallow: /orders
+Disallow: /orders.html
+Disallow: /order-detail
+Disallow: /order-detail.html
+Disallow: /order-lookup
+Disallow: /order-lookup.html
+Disallow: /order-success
+Disallow: /order-success.html
+
+# 5. Chặn trang thiết kế nội bộ và 404
+Disallow: /design-preview
+Disallow: /design-preview.html
+Disallow: /404
+Disallow: /404.html
+
+# Khai báo XML Sitemap chính thức
+Sitemap: https://phuoc-nguyen-store.pages.dev/sitemap.xml

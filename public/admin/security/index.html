@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Trung Tâm An Ninh — Phước Nguyễn Store Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-loader.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-logo.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+  <link rel="stylesheet" href="/admin/assets/css/security-center.css">
+  <script type="module" src="/assets/js/components/global-loader.js"></script>
+  <script type="module" src="/admin/assets/js/security-center.js"></script>
+</head>
+<body>
+  <a href="#admin-main-content" class="skip-link">Bỏ qua điều hướng</a>
+  <div id="zevx-global-loader" class="zevx-global-loader is-initial is-active" role="status" aria-live="polite" aria-label="Đang tải Phước Nguyễn Store" aria-busy="true">
+    <div class="zevx-loader-backdrop"></div>
+    <div class="zevx-loader-stage">
+      <div class="zevx-loader-glow"></div>
+      <img src="/assets/images/brand/phuoc-nguyen-store-loader.svg" alt="Đang tải Phước Nguyễn Store" class="zevx-loader-gif" width="300" height="200">
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar" aria-label="Điều hướng quản trị">
+      <div class="admin-brand">
+        <a href="/admin/index.html" class="admin-brand-link">
+          <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store">
+        </a>
+        <span class="admin-brand-badge">ADMIN</span>
+      </div>
+      <nav class="admin-nav" aria-label="Menu chức năng quản trị">
+        <div class="admin-nav-heading">Tổng quan</div>
+        <a href="/admin/index.html" class="admin-nav-item"><span>Bảng điều khiển</span></a>
+        <div class="admin-nav-heading">Quản lý Bán hàng</div>
+        <a href="/admin/products/index.html" class="admin-nav-item"><span>Sản phẩm &amp; Kho</span></a>
+        <a href="/admin/ff-blindbox/index.html" class="admin-nav-item"><span>Túi Mù Acc Free Fire</span></a>
+        <a href="/admin/categories/index.html" class="admin-nav-item"><span>Danh mục</span></a>
+        <a href="/admin/sellers/index.html" class="admin-nav-item"><span>Quản lý Seller (Sỉ)</span></a>
+        <a href="/admin/services/index.html" class="admin-nav-item"><span>Dịch vụ cày thuê</span></a>
+        <a href="/admin/service-orders/index.html" class="admin-nav-item"><span>Đơn cày thuê</span></a>
+        <a href="/admin/orders/index.html" class="admin-nav-item"><span>Đơn hàng</span></a>
+        <a href="/admin/payments/index.html" class="admin-nav-item"><span>Thanh toán &amp; Đối soát</span></a>
+        <a href="/admin/reviews/index.html" class="admin-nav-item"><span>Kiểm duyệt đánh giá</span></a>
+        <div class="admin-nav-heading">Nội dung &amp; Media</div>
+        <a href="/admin/banners/index.html" class="admin-nav-item"><span>Banner trang chủ</span></a>
+        <a href="/admin/announcements/index.html" class="admin-nav-item"><span>Quản lý thông báo</span></a>
+        <a href="/admin/media/index.html" class="admin-nav-item"><span>Thư viện ảnh tĩnh</span></a>
+        <div class="admin-nav-heading">Hệ thống &amp; Báo cáo</div>
+        <a href="/admin/users/index.html" class="admin-nav-item"><span>Người dùng &amp; Quyền</span></a>
+        <a href="/admin/reports/index.html" class="admin-nav-item"><span>Báo cáo &amp; Xuất CSV</span></a>
+        <a href="/admin/security/index.html" class="admin-nav-item active" aria-current="page"><span>Trung tâm An ninh</span></a>
+        <a href="/admin/activity/index.html" class="admin-nav-item"><span>Nhật ký kiểm toán</span></a>
+        <a href="/admin/settings/index.html" class="admin-nav-item"><span>Cấu hình cửa hàng</span></a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-info">
+          <div class="admin-user-avatar">
+            <img src="/assets/images/mascot/phuoc-nguyen-companion.svg" alt="Tài khoản quản trị">
+          </div>
+          <div class="admin-user-meta">
+            <span class="admin-user-name">Đang xác thực...</span>
+            <span class="admin-user-role">Super Admin</span>
+          </div>
+        </div>
+        <button type="button" class="admin-btn-logout" title="Đăng xuất phiên quản trị">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button type="button" class="admin-menu-toggle" aria-label="Mở menu quản trị" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <nav class="admin-breadcrumb" aria-label="Đường dẫn quản trị">
+            <span>Quản trị</span>
+            <span class="admin-breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="admin-breadcrumb-current" aria-current="page">Trung tâm An ninh</span>
+          </nav>
+        </div>
+        <div class="admin-header-right">
+          <span class="admin-env-pill">Security Operations</span>
+          <a href="/" target="_blank" rel="noopener" class="admin-btn-store">Xem Storefront</a>
+        </div>
+      </header>
+
+      <main id="admin-main-content" class="admin-content">
+        <div class="admin-page-header sec-page-header">
+          <div>
+            <h1 class="admin-page-title">Trung tâm An ninh — Giám Sát &amp; Phòng Thủ Chủ Động</h1>
+            <p class="admin-page-desc">
+              Phân tích hành vi đa tín hiệu, rà soát cảnh báo, điều tra hồ sơ IP và đồng bộ danh sách chặn Cloudflare WAF (chỉ dành cho Super Admin).
+            </p>
+          </div>
+          <div class="sec-header-actions" id="sec-header-actions">
+            <button type="button" class="btn btn-secondary" id="sec-btn-waf-verify">
+              Xác minh WAF Rule
+            </button>
+            <button type="button" class="btn btn-secondary" id="sec-btn-waf-sync">
+              Đối soát WAF ngay
+            </button>
+            <button type="button" class="btn btn-primary" id="sec-btn-open-block">
+              + Chặn IP / CIDR thủ công
+            </button>
+          </div>
+        </div>
+
+        <!-- Access Denied View cho Admin không phải Super Admin -->
+        <section id="sec-forbidden-state" class="sec-gate-card hidden" data-testid="security-super-admin-required" role="alert">
+          <img src="/assets/images/mascot/phuoc-nguyen-companion.svg" alt="Phước Nguyễn Security Guard" class="sec-gate-img" width="96" height="96">
+          <div class="sec-gate-body">
+            <h2>Quyền truy cập bị giới hạn — Yêu cầu Super Admin</h2>
+            <p>
+              Trung tâm An ninh chứa nhật ký IP phòng thủ, ngưỡng chấm điểm rủi ro và công cụ chặn truy cập toàn hệ thống.
+              Tài khoản quản trị thông thường không có quyền đọc hoặc thay đổi cấu hình an ninh này.
+            </p>
+            <div class="sec-gate-actions">
+              <a href="/admin/index.html" class="btn btn-primary">Quay lại Bảng điều khiển</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Schema Migration Warning Banner -->
+        <section id="sec-schema-warning" class="sec-banner-alert sec-banner-warning hidden" role="status">
+          <div class="sec-banner-content">
+            <strong>Cơ sở dữ liệu Security Center chưa hoàn tất migration 0023/0024.</strong>
+            <p id="sec-schema-missing-text">Vui lòng chạy migration D1 trước khi thực hiện tạo lệnh chặn hoặc lưu chính sách.</p>
+          </div>
+        </section>
+
+        <!-- Main Operational Workspace -->
+        <div id="sec-workspace" class="sec-workspace hidden">
+          <!-- Status & WAF Strip -->
+          <section class="sec-status-strip" aria-label="Trạng thái kết nối bảo vệ">
+            <div class="sec-status-chip">
+              <span class="sec-status-label">Cloudflare WAF IP List:</span>
+              <span id="sec-waf-mode-badge" class="sec-badge sec-badge-neutral">Đang kiểm tra...</span>
+            </div>
+            <div class="sec-status-chip">
+              <span class="sec-status-label">Challenge Engine:</span>
+              <span id="sec-challenge-mode-badge" class="sec-badge sec-badge-neutral">Đang kiểm tra...</span>
+            </div>
+            <div class="sec-status-chip">
+              <span class="sec-status-label">IP hiện tại của bạn:</span>
+              <code id="sec-caller-ip-badge" class="sec-mono-pill">Không xác định (Local)</code>
+            </div>
+            <div class="sec-status-chip">
+              <span class="sec-status-label">Bảo vệ probe đơn lẻ:</span>
+              <span id="sec-single-probe-badge" class="sec-badge sec-badge-safe">Observe only</span>
+            </div>
+          </section>
+
+          <!-- KPI Cards -->
+          <section class="sec-kpi-grid" aria-label="Chỉ số an ninh 24 giờ">
+            <article class="sec-kpi-card">
+              <div class="sec-kpi-title">Sự kiện (24h)</div>
+              <div class="sec-kpi-value" id="kpi-total-events">0</div>
+              <div class="sec-kpi-sub" id="kpi-sev-breakdown">0 Critical · 0 High</div>
+            </article>
+            <article class="sec-kpi-card sec-kpi-alert">
+              <div class="sec-kpi-title">Cảnh báo cao chưa rà soát</div>
+              <div class="sec-kpi-value" id="kpi-unreviewed-high">0</div>
+              <div class="sec-kpi-sub">High &amp; Critical cần xử lý</div>
+            </article>
+            <article class="sec-kpi-card sec-kpi-shield">
+              <div class="sec-kpi-title">IP / CIDR đang bị chặn</div>
+              <div class="sec-kpi-value" id="kpi-active-blocks">0</div>
+              <div class="sec-kpi-sub">Bao gồm chặn thủ công &amp; tự động</div>
+            </article>
+            <article class="sec-kpi-card">
+              <div class="sec-kpi-title">Cảnh báo đồng bộ WAF</div>
+              <div class="sec-kpi-value" id="kpi-waf-issues">0</div>
+              <div class="sec-kpi-sub" id="kpi-waf-sub">Chưa phát hiện lỗi đồng bộ</div>
+            </article>
+            <article class="sec-kpi-card">
+              <div class="sec-kpi-title">Ngưỡng Temp Block</div>
+              <div class="sec-kpi-value" id="kpi-temp-threshold">75</div>
+              <div class="sec-kpi-sub" id="kpi-autoblock-status">Auto-block: Đang bật</div>
+            </article>
+          </section>
+
+          <!-- Navigation Tabs -->
+          <div class="sec-tabs-bar" role="tablist" aria-label="Phân hệ Trung tâm An ninh">
+            <button type="button" class="sec-tab-btn is-active" role="tab" aria-selected="true" data-sec-tab="events" id="tab-btn-events">
+              Sự kiện &amp; Triage
+            </button>
+            <button type="button" class="sec-tab-btn" role="tab" aria-selected="false" data-sec-tab="blocks" id="tab-btn-blocks">
+              IP Blocklist &amp; WAF
+            </button>
+            <button type="button" class="sec-tab-btn" role="tab" aria-selected="false" data-sec-tab="policies" id="tab-btn-policies">
+              Chính sách &amp; Allowlist
+            </button>
+            <button type="button" class="sec-tab-btn" role="tab" aria-selected="false" data-sec-tab="logs" id="tab-btn-logs">
+              Nhật ký WAF &amp; Kiểm toán
+            </button>
+          </div>
+
+          <!-- TAB 1: Security Events & Triage -->
+          <section class="sec-tab-panel is-active" id="panel-events" role="tabpanel" aria-labelledby="tab-btn-events">
+            <div class="sec-toolbar">
+              <div class="sec-toolbar-filters">
+                <input type="search" id="evt-search" class="sec-input" placeholder="Tìm theo IP, đường dẫn, mã sự kiện, CF-Ray..." aria-label="Tìm kiếm sự kiện an ninh">
+                <select id="evt-severity" class="sec-select" aria-label="Lọc mức độ nghiêm trọng">
+                  <option value="all">Mọi mức độ</option>
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+                <select id="evt-review-status" class="sec-select" aria-label="Lọc trạng thái xử lý">
+                  <option value="all">Mọi trạng thái xử lý</option>
+                  <option value="new">Mới (Chưa rà soát)</option>
+                  <option value="investigating">Đang điều tra</option>
+                  <option value="confirmed_malicious">Xác nhận độc hại</option>
+                  <option value="false_positive">Cảnh báo nhầm (False Positive)</option>
+                  <option value="resolved">Đã đóng</option>
+                </select>
+                <select id="evt-sort" class="sec-select" aria-label="Sắp xếp">
+                  <option value="occurred_at_desc">Mới nhất trước</option>
+                  <option value="severity_desc">Nghiêm trọng nhất trước</option>
+                  <option value="occurred_at_asc">Cũ nhất trước</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-secondary" id="evt-refresh-btn">Làm mới</button>
+            </div>
+
+            <div class="sec-table-wrap">
+              <table class="sec-table">
+                <thead>
+                  <tr>
+                    <th>Thời gian</th>
+                    <th>Loại sự kiện</th>
+                    <th>Mức độ</th>
+                    <th>IP nguồn</th>
+                    <th>Đường dẫn (Đã khử query)</th>
+                    <th>Rà soát</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="evt-table-body">
+                  <tr><td colspan="7" class="sec-empty-cell">Đang tải danh sách sự kiện an ninh...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="sec-pagination">
+              <span id="evt-page-info" class="sec-page-info">Trang 1 / 1</span>
+              <div class="sec-page-btns">
+                <button type="button" class="btn btn-secondary btn-sm" id="evt-prev-btn">Trước</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="evt-next-btn">Sau</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: IP Blocklist & Suspect Ranking -->
+          <section class="sec-tab-panel" id="panel-blocks" role="tabpanel" aria-labelledby="tab-btn-blocks">
+            <div class="sec-subcard">
+              <div class="sec-subcard-head">
+                <div>
+                  <h2>IP Rủi Ro Nổi Bật (24h qua)</h2>
+                  <p>Điểm rủi ro được tính theo trọng số suy giảm thời gian &amp; độ đa dạng tín hiệu.</p>
+                </div>
+              </div>
+              <div id="sec-top-ips-grid" class="sec-top-ips-grid">
+                <p class="sec-muted">Đang tổng hợp dữ liệu IP...</p>
+              </div>
+            </div>
+
+            <div class="sec-toolbar sec-mt-md">
+              <div class="sec-toolbar-filters">
+                <input type="search" id="blk-search" class="sec-input" placeholder="Tìm theo IP, CIDR, lý do hoặc mã lệnh..." aria-label="Tìm lệnh chặn">
+                <select id="blk-status-filter" class="sec-select" aria-label="Lọc trạng thái lệnh chặn">
+                  <option value="all">Mọi trạng thái</option>
+                  <option value="active">Đang hiệu lực (Active)</option>
+                  <option value="expired">Đã hết hạn</option>
+                  <option value="revoked">Đã gỡ thủ công</option>
+                </select>
+                <select id="blk-waf-filter" class="sec-select" aria-label="Lọc trạng thái đồng bộ WAF">
+                  <option value="all">Mọi trạng thái WAF</option>
+                  <option value="synced">Đã đồng bộ WAF</option>
+                  <option value="failed">Lỗi đồng bộ WAF</option>
+                  <option value="not_configured">Chưa cấu hình WAF</option>
+                  <option value="pending">Đang chờ đồng bộ</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-secondary" id="blk-refresh-btn">Làm mới</button>
+            </div>
+
+            <div class="sec-table-wrap">
+              <table class="sec-table">
+                <thead>
+                  <tr>
+                    <th>IP / Dải CIDR</th>
+                    <th>Nguồn &amp; Cơ chế</th>
+                    <th>Trạng thái</th>
+                    <th>Cloudflare WAF</th>
+                    <th>Hiệu lực đến</th>
+                    <th>Lý do thực thi</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="blk-table-body">
+                  <tr><td colspan="7" class="sec-empty-cell">Đang tải danh sách lệnh chặn...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="sec-pagination">
+              <span id="blk-page-info" class="sec-page-info">Trang 1 / 1</span>
+              <div class="sec-page-btns">
+                <button type="button" class="btn btn-secondary btn-sm" id="blk-prev-btn">Trước</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="blk-next-btn">Sau</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: Policy & Allowlist -->
+          <section class="sec-tab-panel" id="panel-policies" role="tabpanel" aria-labelledby="tab-btn-policies">
+            <form id="sec-policy-form" class="sec-policy-grid" novalidate>
+              <div class="sec-subcard">
+                <h2>Ngưỡng Chấm Điểm &amp; Chống Khóa Nhầm</h2>
+                <div class="sec-toggle-row">
+                  <label class="sec-checkbox-label" for="pol-auto-block">
+                    <input type="checkbox" id="pol-auto-block">
+                    <span>Cho phép tự động Temp Block 15 phút khi đa tín hiệu vượt ngưỡng nguy hiểm</span>
+                  </label>
+                </div>
+                <div class="sec-toggle-row">
+                  <label class="sec-checkbox-label" for="pol-single-probe-safe">
+                    <input type="checkbox" id="pol-single-probe-safe">
+                    <span>Bảo vệ probe đơn lẻ: chỉ một request dò <code>/.env</code> hoặc file tĩnh sẽ chỉ Observe, không bao giờ tự chặn</span>
+                  </label>
+                </div>
+
+                <div class="sec-form-grid">
+                  <div class="sec-field">
+                    <label for="pol-rate-threshold">Ngưỡng Rate Limit (10-300)</label>
+                    <input type="number" id="pol-rate-threshold" class="sec-input" min="10" max="300" required>
+                  </div>
+                  <div class="sec-field">
+                    <label for="pol-challenge-threshold">Ngưỡng Challenge (&gt;= Rate Limit)</label>
+                    <input type="number" id="pol-challenge-threshold" class="sec-input" min="10" max="300" required>
+                  </div>
+                  <div class="sec-field">
+                    <label for="pol-block-threshold">Ngưỡng Temp Block (&gt; Challenge)</label>
+                    <input type="number" id="pol-block-threshold" class="sec-input" min="20" max="300" required>
+                  </div>
+                  <div class="sec-field">
+                    <label for="pol-temp-duration">Thời hạn Temp Block mặc định (phút)</label>
+                    <input type="number" id="pol-temp-duration" class="sec-input" min="5" max="1440" required>
+                  </div>
+                  <div class="sec-field">
+                    <label for="pol-max-duration">Trần thời hạn tự động chặn (phút)</label>
+                    <input type="number" id="pol-max-duration" class="sec-input" min="5" max="1440" required>
+                  </div>
+                  <div class="sec-field">
+                    <label for="pol-retention-days">Thời gian lưu giữ sự kiện (1-90 ngày)</label>
+                    <input type="number" id="pol-retention-days" class="sec-input" min="1" max="90" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sec-subcard">
+                <h2>Danh Sách Tin Cậy (Allowlist IP / CIDR)</h2>
+                <p class="sec-muted">Mỗi dòng một IP hoặc dải CIDR (ví dụ: <code>203.0.113.10</code> hoặc <code>203.0.113.0/24</code>). IP trong Allowlist không bao giờ bị chặn tự động.</p>
+                <div class="sec-field">
+                  <label for="pol-allowlist-text">Allowlist CIDRs / IPs</label>
+                  <textarea id="pol-allowlist-text" class="sec-textarea" rows="7" placeholder="203.0.113.10&#10;198.51.100.0/24"></textarea>
+                </div>
+                <div class="sec-policy-actions">
+                  <button type="button" class="btn btn-secondary" id="pol-add-self-ip-btn">
+                    + Thêm IP hiện tại của tôi
+                  </button>
+                  <button type="submit" class="btn btn-primary" id="pol-save-btn">
+                    Lưu chính sách an ninh
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- TAB 4: WAF Sync & Security Audit Logs -->
+          <section class="sec-tab-panel" id="panel-logs" role="tabpanel" aria-labelledby="tab-btn-logs">
+            <div class="sec-logs-grid">
+              <div class="sec-subcard">
+                <div class="sec-subcard-head">
+                  <div>
+                    <h2>Lịch sử Đồng bộ Cloudflare WAF</h2>
+                    <p>Ghi nhận trạng thái gọi Cloudflare IP List API và lý do lỗi (nếu có).</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="logs-refresh-btn">Tải lại</button>
+                </div>
+                <div class="sec-table-wrap">
+                  <table class="sec-table">
+                    <thead>
+                      <tr>
+                        <th>Thời gian</th>
+                        <th>Mục tiêu</th>
+                        <th>Thao tác</th>
+                        <th>Trạng thái</th>
+                        <th>Thông điệp</th>
+                      </tr>
+                    </thead>
+                    <tbody id="waf-logs-body">
+                      <tr><td colspan="5" class="sec-empty-cell">Chưa có log đồng bộ WAF.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="sec-subcard">
+                <div class="sec-subcard-head">
+                  <div>
+                    <h2>Nhật Ký Kiểm Toán Thao Tác An Ninh</h2>
+                    <p>Mọi thao tác chặn IP, mở chặn, rà soát và đổi policy của Super Admin.</p>
+                  </div>
+                </div>
+                <div class="sec-table-wrap">
+                  <table class="sec-table">
+                    <thead>
+                      <tr>
+                        <th>Thời gian</th>
+                        <th>Super Admin</th>
+                        <th>Hành động</th>
+                        <th>Đối tượng</th>
+                        <th>Chi tiết</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sec-audit-body">
+                      <tr><td colspan="5" class="sec-empty-cell">Chưa có bản ghi kiểm toán an ninh.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Tạo Chặn IP / CIDR Thủ Công -->
+  <div id="sec-block-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="sec-block-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="sec-block-modal-title">Chặn IP hoặc Dải CIDR Thủ Công</h2>
+        <button type="button" class="modal-close" data-close-modal="sec-block-modal" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <form id="sec-create-block-form" novalidate>
+        <div class="modal-body">
+          <div class="sec-field">
+            <label for="blk-target-input">Địa chỉ IP (IPv4/IPv6) hoặc Dải CIDR</label>
+            <input type="text" id="blk-target-input" class="sec-input" placeholder="Ví dụ: 198.51.100.42 hoặc 198.51.100.0/24" required>
+            <small class="sec-help-text">Chỉ hỗ trợ prefix an toàn: IPv4 /16-/32 hoặc IPv6 /48-/128. Tự động ngăn chặn khóa IP quản trị hiện tại.</small>
+          </div>
+          <div class="sec-form-row-2">
+            <div class="sec-field">
+              <label for="blk-action-mode">Cơ chế thực thi</label>
+              <select id="blk-action-mode" class="sec-select">
+                <option value="block">Block hoàn toàn (HTTP 403 + WAF IP List)</option>
+                <option value="challenge">Yêu cầu vượt Challenge Turnstile (HTTP 403 Challenge / 503 nếu chưa cấu hình)</option>
+                <option value="rate_limit">Giới hạn tốc độ theo cửa sổ D1 (HTTP 429 + Retry-After)</option>
+              </select>
+            </div>
+            <div class="sec-field">
+              <label for="blk-duration-select">Thời hạn hiệu lực</label>
+              <select id="blk-duration-select" class="sec-select">
+                <option value="15">15 phút (Khuyến nghị tạm thời)</option>
+                <option value="60">60 phút (1 giờ)</option>
+                <option value="360">6 giờ</option>
+                <option value="1440">24 giờ (1 ngày)</option>
+                <option value="10080">7 ngày</option>
+                <option value="permanent">Vĩnh viễn (Cảnh báo rủi ro cao)</option>
+              </select>
+            </div>
+          </div>
+          <div class="sec-field">
+            <label for="blk-reason-input">Lý do chặn (Bắt buộc tối thiểu 8 ký tự)</label>
+            <textarea id="blk-reason-input" class="sec-textarea" rows="3" minlength="8" required placeholder="Ghi rõ bằng chứng điều tra hoặc ID sự cố..."></textarea>
+          </div>
+
+          <div id="blk-cidr-confirm-box" class="sec-danger-confirm hidden">
+            <label class="sec-checkbox-label" for="blk-confirm-cidr">
+              <input type="checkbox" id="blk-confirm-cidr">
+              <span><strong>Xác nhận CIDR:</strong> Tôi hiểu thao tác này ảnh hưởng toàn bộ dải IP trong prefix và có thể chạm khách hàng dùng chung CGNAT/ISP.</span>
+            </label>
+          </div>
+          <div id="blk-perm-confirm-box" class="sec-danger-confirm hidden">
+            <label class="sec-checkbox-label" for="blk-confirm-permanent">
+              <input type="checkbox" id="blk-confirm-permanent">
+              <span><strong>Xác nhận Chặn vĩnh viễn:</strong> Lệnh chặn này sẽ không tự hết hạn cho đến khi Super Admin mở khóa thủ công.</span>
+            </label>
+          </div>
+          <p id="blk-form-error" class="sec-form-error hidden" role="alert"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="sec-block-modal">Hủy</button>
+          <button type="submit" class="btn btn-danger" id="blk-submit-btn">Xác nhận thực thi chặn</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Mở Chặn / Thu Hồi Lệnh Chặn -->
+  <div id="sec-revoke-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="sec-revoke-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="sec-revoke-modal-title">Mở Chặn / Thu Hồi Lệnh Bảo Vệ</h2>
+        <button type="button" class="modal-close" data-close-modal="sec-revoke-modal" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <form id="sec-revoke-form" novalidate>
+        <input type="hidden" id="rev-block-id">
+        <div class="modal-body">
+          <p>Bạn đang thu hồi lệnh chặn cho mục tiêu: <strong id="rev-block-target" class="sec-mono-pill">-</strong></p>
+          <div class="sec-field">
+            <label for="rev-reason-input">Lý do mở chặn (Tối thiểu 5 ký tự)</label>
+            <textarea id="rev-reason-input" class="sec-textarea" rows="3" minlength="5" required placeholder="Ví dụ: False positive - IP văn phòng đối tác đã xác minh..."></textarea>
+          </div>
+          <p id="rev-form-error" class="sec-form-error hidden" role="alert"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="sec-revoke-modal">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="rev-submit-btn">Xác nhận gỡ chặn &amp; Sync WAF</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Chi tiết Sự kiện & Triage -->
+  <div id="sec-event-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box sec-modal-wide" role="dialog" aria-modal="true" aria-labelledby="sec-event-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="sec-event-modal-title">Chi Tiết Sự Kiện An Ninh</h2>
+        <button type="button" class="modal-close" data-close-modal="sec-event-modal" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <div class="modal-body">
+        <dl id="evt-detail-meta" class="sec-kv-grid"></dl>
+        <h3>Dữ liệu chi tiết (Đã khử thông tin nhạy cảm)</h3>
+        <pre id="evt-detail-json" class="sec-code-block">{}</pre>
+        <form id="sec-event-review-form" class="sec-review-box" novalidate>
+          <input type="hidden" id="rev-evt-id">
+          <h3>Đánh giá &amp; Phân loại (Triage)</h3>
+          <div class="sec-form-row-2">
+            <div class="sec-field">
+              <label for="rev-evt-status">Trạng thái xử lý</label>
+              <select id="rev-evt-status" class="sec-select">
+                <option value="new">Mới</option>
+                <option value="investigating">Đang điều tra</option>
+                <option value="confirmed_malicious">Xác nhận tấn công</option>
+                <option value="false_positive">Cảnh báo nhầm (False Positive)</option>
+                <option value="resolved">Đã xử lý xong</option>
+              </select>
+            </div>
+            <div class="sec-field">
+              <label for="rev-evt-disposition">Phân loại nhanh</label>
+              <input type="text" id="rev-evt-disposition" class="sec-input" placeholder="Ví dụ: scanner_bot / admin_mistype">
+            </div>
+          </div>
+          <div class="sec-field">
+            <label for="rev-evt-notes">Ghi chú phân tích</label>
+            <textarea id="rev-evt-notes" class="sec-textarea" rows="2" placeholder="Ghi chú nội bộ của Super Admin..."></textarea>
+          </div>
+          <div class="sec-review-actions">
+            <button type="button" class="btn btn-secondary" id="evt-open-ip-btn">Xem Hồ Sơ IP</button>
+            <button type="submit" class="btn btn-primary">Lưu rà soát</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Hồ Sơ Rủi Ro IP (Explainable Scoring Breakdown) -->
+  <div id="sec-ip-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box sec-modal-wide" role="dialog" aria-modal="true" aria-labelledby="sec-ip-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="sec-ip-modal-title">Hồ Sơ Phân Tích Rủi Ro IP</h2>
+        <button type="button" class="modal-close" data-close-modal="sec-ip-modal" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <div class="modal-body" id="sec-ip-profile-body">
+        <p class="sec-muted">Đang tải hồ sơ phân tích...</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="sec-ip-modal">Đóng</button>
+        <button type="button" class="btn btn-danger hidden" id="ip-modal-quick-block-btn">Chặn IP này</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

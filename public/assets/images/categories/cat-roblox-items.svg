@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" width="120" height="120">
+  <defs>
+    <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+    <linearGradient id="catBg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#0b0e24" />
+    </linearGradient>
+    <filter id="catGlow1" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Category Container Shape -->
+  <rect x="6" y="6" width="108" height="108" rx="24" fill="url(#catBg1)" stroke="#312e81" stroke-width="2" />
+  
+  <!-- Subtle Hex Grid in BG -->
+  <path d="M24 20 L36 14 L48 20 L48 32 L36 38 L24 32 Z" stroke="#3730a3" stroke-width="1" opacity="0.4" fill="none" />
+  <path d="M72 88 L84 82 L96 88 L96 100 L84 106 L72 100 Z" stroke="#3730a3" stroke-width="1" opacity="0.4" fill="none" />
+
+  <!-- Cyber Energy Sword (Roblox Items / Gear) -->
+  <g filter="url(#catGlow1)">
+    <!-- Crosshilt -->
+    <rect x="42" y="76" width="36" height="6" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" transform="rotate(-45 60 79)" />
+    <!-- Handle -->
+    <rect x="57" y="80" width="6" height="22" rx="2" fill="#0f172a" stroke="#818cf8" stroke-width="1.5" transform="rotate(-45 60 91)" />
+    <!-- Pommel Gem -->
+    <circle cx="43" cy="101" r="5" fill="#c084fc" />
+    <!-- Laser Blade -->
+    <path d="M48 64 L78 34 L88 20 L80 30 L54 68 Z" fill="url(#bladeGrad)" stroke="#ffffff" stroke-width="1" />
+    <line x1="56" y1="62" x2="80" y2="30" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- Floating Cyber Gem / Robux Blox Item -->
+  <g transform="translate(68, 48)" filter="url(#catGlow1)">
+    <polygon points="18,4 32,16 18,32 4,16" fill="#38bdf8" opacity="0.9" stroke="#ffffff" stroke-width="1" />
+    <polygon points="18,8 27,16 18,27 9,16" fill="#a5f3fc" />
+  </g>
+</svg>

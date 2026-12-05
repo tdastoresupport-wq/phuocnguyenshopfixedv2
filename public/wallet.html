@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="vi" data-ds="phuoc" data-store-brand="phuoc-nguyen">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0d14">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Quản lý số dư ví tại Phước Nguyễn Store, nạp tiền qua VietQR và theo dõi lịch sử biến động số dư.">
+  <title>Ví &amp; Nạp Tiền — Phước Nguyễn Store</title>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-loader.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-logo.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/design-system.css">
+  <link rel="stylesheet" href="/assets/css/storefront.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/css/phuoc-system.css">
+
+  <script src="/assets/js/components/global-loader.js" defer></script>
+  <script src="/assets/js/components/devtools-deterrence.js" defer></script>
+  <script src="/assets/js/api.js" defer></script>
+  <script src="/assets/js/auth.js" defer></script>
+  <script src="/assets/js/account.js" defer></script>
+  <script src="/assets/js/components/notification.js" defer></script>
+  <script src="/assets/js/components/header.js" defer></script>
+  <script src="/assets/js/components/footer.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/wallet.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua điều hướng</a>
+
+  <!-- Centralized Branded Global Loading System -->
+  <div id="zevx-global-loader" class="zevx-global-loader is-initial is-active" role="status" aria-live="polite" aria-label="Đang tải Phước Nguyễn Store" aria-busy="true">
+    <div class="zevx-loader-backdrop"></div>
+    <div class="zevx-loader-stage">
+      <div class="zevx-loader-glow"></div>
+      <img src="/assets/images/brand/phuoc-nguyen-store-loader.svg" alt="Đang tải Phước Nguyễn Store" class="zevx-loader-gif" width="300" height="200">
+    </div>
+  </div>
+
+  <!-- Top Announcement Bar -->
+  <aside class="announcement-bar" role="complementary" aria-label="Thông báo cửa hàng">
+    <span class="highlight">Phước Nguyễn Store</span> — Nạp tiền và quản lý số dư ví minh bạch, đối soát tự động theo sổ cái tài chính D1.
+    <a href="/guide.html">Xem hướng dẫn</a>
+  </aside>
+
+  <!-- Unified Site Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a class="header-brand" href="/" aria-label="Phước Nguyễn Store — Trang chủ">
+        <img class="brand-logo-img" src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store — Trang chủ">
+      </a>
+
+      <nav class="header-nav" aria-label="Điều hướng chính">
+        <a class="site-nav-link" href="/">Trang chủ</a>
+        <a class="site-nav-link" href="/products.html">Sản phẩm</a>
+        <a class="site-nav-link" href="/order-lookup.html">Tra cứu đơn</a>
+        <a class="site-nav-link" href="/guide.html">Hướng dẫn</a>
+      </nav>
+
+      <div class="header-search-wrap">
+        <form class="search-form" id="global-search-form" role="search">
+          <label for="global-search-input" class="sr-only">Tìm kiếm sản phẩm</label>
+          <input
+            type="search"
+            class="search-input"
+            id="global-search-input"
+            placeholder="Tìm sản phẩm..."
+            autocomplete="off"
+          >
+          <button type="submit" class="search-submit-btn">Tìm</button>
+        </form>
+      </div>
+
+      <div class="header-actions-wrap">
+        <a href="/login.html" class="btn btn-sm btn-outline" id="header-login-link">Đăng nhập</a>
+        <a href="/cart.html" class="header-cart-btn" aria-label="Giỏ hàng Phước Nguyễn Store">
+          <svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge is-empty" id="header-cart-count">0</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-toggle-btn"
+          id="mobile-menu-toggle"
+          aria-label="Mở danh mục điều hướng"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu điều hướng di động">
+      <div class="drawer-header">
+        <a href="/" class="header-brand">
+          <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store" class="brand-logo-img">
+        </a>
+        <button type="button" class="drawer-close-btn" id="mobile-nav-close" aria-label="Đóng menu">&times;</button>
+      </div>
+      <div class="drawer-search-box">
+        <form class="search-form" id="mobile-search-form" role="search">
+          <label for="mobile-search-input" class="sr-only">Tìm kiếm sản phẩm</label>
+          <input
+            type="search"
+            class="search-input"
+            id="mobile-search-input"
+            placeholder="Tìm sản phẩm..."
+            autocomplete="off"
+          >
+          <button type="submit" class="search-submit-btn">Tìm</button>
+        </form>
+      </div>
+      <nav class="drawer-nav" aria-label="Liên kết di động">
+        <a class="drawer-link" href="/">Trang chủ</a>
+        <a class="drawer-link" href="/products.html">Sản phẩm</a>
+        <a class="drawer-link" href="/order-lookup.html">Tra cứu đơn</a>
+        <a class="drawer-link" href="/guide.html">Hướng dẫn</a>
+        <a class="drawer-link" href="/cart.html">Giỏ hàng</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content Wrap -->
+  <main id="main-content" class="account-page-main">
+    <div class="container">
+      <div class="account-layout-grid">
+
+        <!-- Sidebar Container -->
+        <div id="account-sidebar-container" class="account-sidebar-slot"></div>
+
+        <!-- Main Account Content -->
+        <div class="account-content-slot">
+
+          <!-- Wallet Balance Card -->
+          <div class="account-welcome-card">
+            <div class="welcome-card-text">
+              <span class="welcome-badge">Ví Khách Hàng</span>
+              <h1 class="welcome-title" id="wallet-balance-display">-- VND</h1>
+              <p class="welcome-desc">Số dư khả dụng dùng để thanh toán các đơn hàng tại Phước Nguyễn Store.</p>
+            </div>
+            <div class="welcome-mascot-wrap">
+              <img src="/assets/images/mascot/phuoc-nguyen-companion.svg" alt="Linh vật Phước Nguyễn Store" class="welcome-mascot-img">
+            </div>
+          </div>
+
+          <!-- Top-up Section Card -->
+          <div class="account-card">
+            <div class="account-card-header">
+              <h2 class="account-card-title">Nạp Tiền Vào Ví</h2>
+              <p class="account-card-subtitle">Chuyển khoản VietQR tự động Napas 247. Số dư được cộng vào ví ngay khi ngân hàng khớp lệnh.</p>
+            </div>
+
+            <div id="topup-alert-container"></div>
+
+            <!-- Topup QR & Pending Display Box (Hidden by default using hidden attribute) -->
+            <div id="topup-qr-box" class="wallet-qr-box wallet-pending-banner" hidden>
+              <div class="wallet-pending-header">
+                <div class="wallet-pending-title-group">
+                  <span class="wallet-pending-badge" id="topup-qr-status-badge">
+                    <span class="status-pulse-dot" aria-hidden="true"></span>
+                    Đang Chờ Thanh Toán
+                  </span>
+                  <span class="wallet-pending-timer" id="pending-countdown-display">Còn lại: --:--</span>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-cancel-pending-topup" title="Hủy phiên giao dịch này để chọn số tiền nạp khác">
+                  Hủy Phiên Nạp Này
+                </button>
+              </div>
+
+              <h3 class="account-card-title wallet-qr-heading">Thông Tin Chuyển Khoản Nạp Tiền</h3>
+
+              <div class="wallet-qr-layout">
+                <div class="wallet-qr-code-col">
+                  <img id="topup-qr-img" class="wallet-qr-img" src="/assets/images/payments/phuoc-nguyen-qr-placeholder.svg" alt="Mã QR sẽ xuất hiện sau khi tạo phiên nạp">
+                  <p class="ledger-time-cell">Mở App ngân hàng quét mã VietQR để thanh toán</p>
+                </div>
+                <div class="wallet-details-col">
+                  <p class="wallet-details-row"><strong>Mã giao dịch:</strong> <code id="topup-code-display" class="ledger-ref-code">--</code></p>
+                  <p class="wallet-details-row"><strong>Ngân hàng thụ hưởng:</strong> <span id="topup-bank-name">--</span></p>
+                  <p class="wallet-details-row">
+                    <strong>Số tài khoản:</strong>
+                    <code id="topup-bank-account" class="wallet-amount-val">--</code>
+                    <button type="button" class="wallet-copy-btn" id="btn-copy-account" data-copy-target="topup-bank-account" aria-label="Sao chép số tài khoản">Sao chép</button>
+                  </p>
+                  <p class="wallet-details-row"><strong>Chủ tài khoản:</strong> <span id="topup-account-name">--</span></p>
+                  <p class="wallet-details-row"><strong>Số tiền cần chuyển:</strong> <strong id="topup-amount-val" class="wallet-amount-val">--</strong></p>
+                  <p class="wallet-details-row">
+                    <strong>Nội dung chuyển khoản (bắt buộc):</strong>
+                    <code id="topup-memo" class="wallet-memo-code">--</code>
+                    <button type="button" class="wallet-copy-btn" id="btn-copy-memo" data-copy-target="topup-memo" aria-label="Sao chép nội dung chuyển khoản">Sao chép</button>
+                  </p>
+                  <p class="form-hint" id="topup-instructions-text">--</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top-up Form -->
+            <form id="topup-form" class="account-form" noValidate autocomplete="off">
+              <div class="form-group">
+                <label class="form-label" id="label-preset-amount">Chọn số tiền muốn nạp</label>
+                <div class="wallet-preset-grid wallet-pills-row" role="group" aria-labelledby="label-preset-amount">
+                  <button type="button" class="amount-pill" data-amount="20000" aria-pressed="false">20.000đ</button>
+                  <button type="button" class="amount-pill" data-amount="50000" aria-pressed="false">50.000đ</button>
+                  <button type="button" class="amount-pill" data-amount="100000" aria-pressed="false">100.000đ</button>
+                  <button type="button" class="amount-pill" data-amount="200000" aria-pressed="false">200.000đ</button>
+                  <button type="button" class="amount-pill" data-amount="500000" aria-pressed="false">500.000đ</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="topup-amount-input">Hoặc nhập số tiền khác</label>
+                <div class="wallet-amount-input-wrap">
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="topup-amount-input"
+                    class="form-control wallet-amount-input"
+                    placeholder="Nhập số tiền muốn nạp"
+                    autocomplete="off"
+                    spellcheck="false"
+                    required
+                  >
+                  <span class="wallet-amount-unit-tag" aria-hidden="true">VND</span>
+                </div>
+                <span class="form-hint" id="topup-amount-hint">Tối thiểu 10.000đ · Tối đa 50.000.000đ</span>
+              </div>
+
+              <!-- Real-time Summary Card Before QR -->
+              <div class="wallet-summary-card" id="topup-summary-box">
+                <div class="wallet-summary-row">
+                  <span>Số tiền nạp:</span>
+                  <strong class="summary-highlight" id="summary-amount-display">-- VND</strong>
+                </div>
+                <div class="wallet-summary-row">
+                  <span>Phương thức:</span>
+                  <strong>Chuyển khoản VietQR tự động (Napas 247)</strong>
+                </div>
+                <div class="wallet-summary-row">
+                  <span>Phí giao dịch:</span>
+                  <strong>0 VND (Miễn phí)</strong>
+                </div>
+                <div class="wallet-summary-row">
+                  <span>Thực nhận vào ví:</span>
+                  <strong id="summary-credit-display">-- VND</strong>
+                </div>
+              </div>
+
+              <div class="form-actions-row">
+                <button type="submit" class="btn btn-primary" id="btn-create-topup" disabled>
+                  Tạo Mã QR Nạp Tiền
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Transaction Ledger Card -->
+          <div class="account-card">
+            <div class="account-card-header">
+              <h2 class="account-card-title">Lịch Sử Biến Động Số Dư</h2>
+              <p class="account-card-subtitle">Sổ cái tài chính ghi nhận bất biến mọi giao dịch nạp, thanh toán và hoàn tiền.</p>
+            </div>
+
+            <div id="wallet-ledger-container" aria-live="polite">
+              <div class="store-loading-box">
+                <div class="spinner"></div>
+                <p>Đang tải lịch sử giao dịch...</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Unified Footer -->
+  <footer class="site-footer" >
+    <div class="container">
+      <div class="footer-bottom-row">
+        <span>&copy; <span id="footer-year">2026</span> Phước Nguyễn Store. Bảo lưu mọi quyền.</span>
+        <span>Thanh toán chuyển khoản VietQR Napas 247 minh bạch &amp; đối soát theo mã đơn.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

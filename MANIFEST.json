@@ -1,0 +1,28 @@
+{
+  "name": "ZevX Store Skills Pack",
+  "version": "1.0.0",
+  "language": "vi",
+  "skill_count": 16,
+  "canonical_skill_directory": ".agents/skills/",
+  "claude_mirror_directory": ".claude/skills/",
+  "file_count": 47,
+  "skills": [
+    "zevx-admin",
+    "zevx-auth-rbac",
+    "zevx-d1-database",
+    "zevx-deployment",
+    "zevx-documentation",
+    "zevx-ecommerce",
+    "zevx-frontend",
+    "zevx-motion-assets",
+    "zevx-performance-seo",
+    "zevx-project-core",
+    "zevx-r2-media",
+    "zevx-responsive-a11y",
+    "zevx-security",
+    "zevx-testing",
+    "zevx-ui-ux-brand",
+    "zevx-workers-api"
+  ],
+  "note": "Agent guidance only; do not deploy .agents or .claude skill directories to production."
+}

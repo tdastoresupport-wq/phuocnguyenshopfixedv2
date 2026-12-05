@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quản Lý Người Dùng &amp; Quyền — Phước Nguyễn Store Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-loader.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="/assets/images/brand/phuoc-nguyen-store-logo.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/assets/css/admin.css">
+  <script type="module" src="/assets/js/components/global-loader.js"></script>
+  <script type="module" src="/assets/js/components/devtools-deterrence.js"></script>
+  <script type="module" src="/admin/assets/js/users.js"></script>
+</head>
+<body>
+  <a href="#admin-main-content" class="skip-link">Bỏ qua điều hướng</a>
+
+  <div id="zevx-global-loader" class="zevx-global-loader is-initial is-active" role="status" aria-live="polite" aria-label="Đang tải Phước Nguyễn Store" aria-busy="true">
+    <div class="zevx-loader-backdrop"></div>
+    <div class="zevx-loader-stage">
+      <div class="zevx-loader-glow"></div>
+      <img src="/assets/images/brand/phuoc-nguyen-store-loader.svg" alt="Đang tải Phước Nguyễn Store" class="zevx-loader-gif" width="300" height="200">
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar" aria-label="Điều hướng quản trị">
+      <div class="admin-brand">
+        <a href="/admin/index.html" class="admin-brand-link">
+          <img src="/assets/images/brand/phuoc-nguyen-store-logo.svg" alt="Phước Nguyễn Store">
+        </a>
+        <span class="admin-brand-badge">ADMIN</span>
+      </div>
+
+      <nav class="admin-nav" aria-label="Menu chức năng quản trị">
+        <div class="admin-nav-heading">Tổng quan</div>
+        <a href="/admin/index.html" class="admin-nav-item"><span>Bảng điều khiển</span></a>
+        <div class="admin-nav-heading">Quản lý Bán hàng</div>
+        <a href="/admin/products/index.html" class="admin-nav-item"><span>Sản phẩm &amp; Kho</span></a>
+        <a href="/admin/ff-blindbox/index.html" class="admin-nav-item"><span>Túi Mù Acc Free Fire</span></a>
+        <a href="/admin/categories/index.html" class="admin-nav-item"><span>Danh mục</span></a>
+        <a href="/admin/sellers/index.html" class="admin-nav-item"><span>Quản lý Seller (Sỉ)</span></a>
+        <a href="/admin/services/index.html" class="admin-nav-item"><span>Dịch vụ cày thuê</span></a>
+        <a href="/admin/service-orders/index.html" class="admin-nav-item"><span>Đơn cày thuê</span></a>
+        <a href="/admin/orders/index.html" class="admin-nav-item"><span>Đơn hàng</span></a>
+        <a href="/admin/payments/index.html" class="admin-nav-item"><span>Thanh toán &amp; Đối soát</span></a>
+        <a href="/admin/reviews/index.html" class="admin-nav-item"><span>Kiểm duyệt đánh giá</span></a>
+        <div class="admin-nav-heading">Nội dung &amp; Media</div>
+        <a href="/admin/banners/index.html" class="admin-nav-item"><span>Banner trang chủ</span></a>
+        <a href="/admin/announcements/index.html" class="admin-nav-item"><span>Quản lý thông báo</span></a>
+        <a href="/admin/media/index.html" class="admin-nav-item"><span>Thư viện ảnh tĩnh</span></a>
+        <div class="admin-nav-heading">Hệ thống &amp; Báo cáo</div>
+        <a href="/admin/users/index.html" class="admin-nav-item active" aria-current="page"><span>Người dùng &amp; Quyền</span></a>
+        <a href="/admin/reports/index.html" class="admin-nav-item"><span>Báo cáo &amp; Xuất CSV</span></a>
+        <a href="/admin/security/index.html" class="admin-nav-item"><span>Trung tâm An ninh</span></a>
+        <a href="/admin/activity/index.html" class="admin-nav-item"><span>Nhật ký kiểm toán</span></a>
+        <a href="/admin/settings/index.html" class="admin-nav-item"><span>Cấu hình cửa hàng</span></a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-info">
+          <div class="admin-user-avatar">
+            <img src="/assets/images/mascot/phuoc-nguyen-companion.svg" alt="Tài khoản quản trị">
+          </div>
+          <div class="admin-user-meta">
+            <span class="admin-user-name">Đang xác thực...</span>
+            <span class="admin-user-role">Quản trị viên</span>
+          </div>
+        </div>
+        <button type="button" class="admin-btn-logout" title="Đăng xuất phiên quản trị">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button type="button" class="admin-menu-toggle" aria-label="Mở menu quản trị" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <nav class="admin-breadcrumb" aria-label="Đường dẫn quản trị">
+            <span>Quản trị</span>
+            <span class="admin-breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="admin-breadcrumb-current" aria-current="page">Người dùng &amp; Quyền</span>
+          </nav>
+        </div>
+        <div class="admin-header-right">
+          <span class="admin-env-pill">RBAC Protection</span>
+          <a href="/" target="_blank" rel="noopener" class="admin-btn-store">Xem Storefront</a>
+        </div>
+      </header>
+
+      <main id="admin-main-content" class="admin-content">
+        <div class="admin-page-header">
+          <div>
+            <h1 class="admin-page-title">Quản Lý Thành Viên &amp; Phân Quyền</h1>
+            <p class="admin-page-desc">Kiểm soát trạng thái tài khoản khách hàng, tạm khóa vi phạm và cấp quyền nhân sự vận hành.</p>
+          </div>
+        </div>
+
+        <section class="admin-card" aria-label="Danh sách tài khoản">
+          <div class="admin-card-header">
+            <div class="admin-toolbar">
+              <div class="admin-toolbar-search">
+                <label for="user-search-input" class="sr-only">Tìm theo tên tài khoản, họ tên hoặc email</label>
+                <input type="search" id="user-search-input" class="form-input" placeholder="Tìm username, họ tên hoặc email...">
+              </div>
+              <div class="admin-toolbar-select">
+                <label for="user-filter-role" class="sr-only">Lọc theo vai trò</label>
+                <select id="user-filter-role" class="form-select">
+                  <option value="">Tất cả vai trò</option>
+                  <option value="customer">Khách hàng</option>
+                  <option value="admin">Quản trị viên (Admin)</option>
+                  <option value="super_admin">Super Admin</option>
+                </select>
+              </div>
+              <div class="admin-toolbar-select">
+                <label for="user-filter-status" class="sr-only">Lọc theo trạng thái tài khoản</label>
+                <select id="user-filter-status" class="form-select">
+                  <option value="">Tất cả trạng thái</option>
+                  <option value="active">Đang hoạt động</option>
+                  <option value="banned">Đang bị khóa</option>
+                  <option value="inactive">Chưa kích hoạt</option>
+                </select>
+              </div>
+            </div>
+            <div id="pagination-info" class="pagination-info">Đang tải...</div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Tài khoản &amp; Họ tên</th>
+                  <th>Email</th>
+                  <th>Số điện thoại</th>
+                  <th>Vai trò</th>
+                  <th>Trạng thái</th>
+                  <th>Đăng nhập gần nhất</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+                <tr><td colspan="7" class="table-empty-cell">Đang tải danh sách tài khoản...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="admin-pagination-bar" id="users-pagination">
+            <button type="button" id="btn-prev-users" class="btn btn-secondary btn-sm" disabled>&larr; Trang trước</button>
+            <span id="users-page-indicator" class="pagination-info">Trang 1 / 1</span>
+            <button type="button" id="btn-next-users" class="btn btn-secondary btn-sm" disabled>Trang tiếp &rarr;</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Thay Đổi Vai Trò -->
+  <div id="modal-change-role" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box modal-box-sm" role="dialog" aria-modal="true" aria-labelledby="change-role-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="change-role-title">Phân quyền: <span id="role-user-name" class="modal-title-highlight"></span></h3>
+        <button type="button" class="modal-close" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <form id="form-change-role">
+        <div class="modal-body">
+          <div class="modal-note-box">
+            Chỉ <strong>Super Admin</strong> mới được phép thay đổi vai trò. Hệ thống tự động ngăn chặn thao tác hạ quyền tài khoản Super Admin cuối cùng và thu hồi toàn bộ phiên cũ khi đổi quyền.
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="role-select">Chọn vai trò mới</label>
+            <select id="role-select" class="form-select">
+              <option value="customer">Khách hàng (customer)</option>
+              <option value="admin">Quản trị viên (admin)</option>
+              <option value="super_admin">Super Administrator (super_admin)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-role">Lưu phân quyền</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Quản Lý Ví & Cộng/Trừ Tiền -->
+  <div id="modal-user-wallet" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box modal-box-sm" role="dialog" aria-modal="true" aria-labelledby="wallet-modal-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="wallet-modal-title">Quản Lý Ví: <span id="wallet-user-name" class="modal-title-highlight"></span></h3>
+        <button type="button" class="modal-close" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <form id="form-user-wallet">
+        <div class="modal-body">
+          <div class="modal-note-box">
+            Trạng thái / Số dư hiện tại: <strong id="wallet-current-balance">Đang kiểm tra...</strong>
+          </div>
+          <div id="wallet-init-box" class="admin-warning-note is-hidden">
+            <div class="admin-inline-actions">
+              <span>Tài khoản này chưa khởi tạo ví cửa hàng. Cần khởi tạo ví trước khi điều chỉnh số dư.</span>
+              <button type="button" id="btn-create-user-wallet" class="btn btn-primary btn-sm">Khởi tạo ví ngay</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wallet-action-select">Thao tác số dư <span class="required-mark">*</span></label>
+            <select id="wallet-action-select" class="form-select" required>
+              <option value="credit">Cộng tiền vào ví (+)</option>
+              <option value="debit">Trừ tiền khỏi ví (-)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wallet-amount-input">Số tiền (VND nguyên) <span class="required-mark">*</span></label>
+            <input type="number" id="wallet-amount-input" class="form-input" required min="1" step="1" placeholder="Ví dụ: 50000">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wallet-reason-input">Lý do điều chỉnh <span class="required-mark">*</span></label>
+            <input type="text" id="wallet-reason-input" class="form-input" required minlength="5" placeholder="Ví dụ: Khách nạp tiền qua MB Bank / Hoàn tiền đơn hàng">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wallet-ref-input">Mã tham chiếu / Mã GD ngân hàng (tùy chọn)</label>
+            <input type="text" id="wallet-ref-input" class="form-input" placeholder="Ví dụ: FT261188992">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-wallet">Xác nhận điều chỉnh</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Chi Tiết Hồ Sơ Người Dùng -->
+  <div id="modal-user-detail" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box modal-box-lg" role="dialog" aria-modal="true" aria-labelledby="user-detail-modal-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="user-detail-modal-title">Hồ Sơ Thành Viên: <span id="detail-user-name" class="modal-title-highlight"></span></h3>
+        <button type="button" class="modal-close" aria-label="Đóng hộp thoại">&times;</button>
+      </div>
+      <div class="modal-body" id="user-detail-body">
+        <div class="table-empty-cell">Đang tải thông tin chi tiết...</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary modal-close">Đóng</button>
+        <button type="button" class="btn btn-primary" id="btn-detail-manage-wallet">Quản lý ví (+/-)</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

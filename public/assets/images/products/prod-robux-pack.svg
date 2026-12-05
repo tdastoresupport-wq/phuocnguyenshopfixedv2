@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <defs>
+    <linearGradient id="rbBg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171336"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#13332d"/>
+    </linearGradient>
+    <radialGradient id="rbAura" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#10b981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#171336" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rbHex" x1="130" y1="70" x2="270" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="rbInner" x1="150" y1="90" x2="250" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#rbBg)"/>
+  <circle cx="200" cy="148" r="132" fill="url(#rbAura)"/>
+  <g transform="translate(82, 148) rotate(-14)">
+    <polygon points="36,4 66,21 66,55 36,72 6,55 6,21" fill="#0f766e" stroke="#5eead4" stroke-width="2"/>
+    <rect x="25" y="27" width="22" height="22" rx="4" fill="#ccfbf1" opacity="0.85"/>
+  </g>
+  <g transform="translate(248, 144) rotate(15)">
+    <polygon points="36,4 66,21 66,55 36,72 6,55 6,21" fill="#4c1d95" stroke="#c4b5fd" stroke-width="2"/>
+    <rect x="25" y="27" width="22" height="22" rx="4" fill="#ede9fe" opacity="0.85"/>
+  </g>
+  <g>
+    <polygon points="200,56 274,99 274,185 200,228 126,185 126,99" fill="url(#rbHex)" stroke="#fef3c7" stroke-width="3"/>
+    <polygon points="200,74 258,108 258,176 200,210 142,176 142,108" fill="#78350f" fill-opacity="0.35" stroke="url(#rbInner)" stroke-width="2"/>
+    <rect x="172" y="114" width="56" height="56" rx="12" transform="rotate(45 200 142)" fill="url(#rbInner)"/>
+    <rect x="185" y="127" width="30" height="30" rx="6" transform="rotate(45 200 142)" fill="#92400e"/>
+  </g>
+  <g fill="#fef08a">
+    <path d="M114 78 L118 88 L128 92 L118 96 L114 106 L110 96 L100 92 L110 88 Z"/>
+    <path d="M294 74 L297 82 L305 85 L297 88 L294 96 L291 88 L283 85 L291 82 Z"/>
+    <circle cx="152" cy="54" r="3"/>
+    <circle cx="258" cy="240" r="3.5"/>
+  </g>
+</svg>

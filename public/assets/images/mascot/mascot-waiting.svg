@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" width="200" height="200">
+  <defs>
+    <linearGradient id="bgGrad5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2a2254" /><stop offset="100%" stop-color="#0e1124" /></linearGradient>
+    <linearGradient id="cyan5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8" /><stop offset="100%" stop-color="#06b6d4" /></linearGradient>
+    <linearGradient id="purple5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c084fc" /><stop offset="100%" stop-color="#7c3aed" /></linearGradient>
+    <filter id="glow5"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+  </defs>
+
+  <!-- Tail -->
+  <path d="M52 145 C25 150 15 120 30 95 C40 80 55 90 48 115 C45 128 50 138 58 142" stroke="url(#purple5)" stroke-width="8" stroke-linecap="round" fill="none" filter="url(#glow5)" />
+
+  <!-- Ears -->
+  <path d="M62 60 L40 20 L78 45 Z" fill="url(#bgGrad5)" stroke="url(#purple5)" stroke-width="2" />
+  <path d="M60 52 L48 28 L72 44 Z" fill="url(#cyan5)" opacity="0.85" filter="url(#glow5)" />
+  <path d="M138 60 L160 20 L122 45 Z" fill="url(#bgGrad5)" stroke="url(#purple5)" stroke-width="2" />
+  <path d="M140 52 L152 28 L128 44 Z" fill="url(#cyan5)" opacity="0.85" filter="url(#glow5)" />
+
+  <!-- Body -->
+  <path d="M68 130 C68 120 78 112 100 112 C122 112 132 120 132 130 L136 165 C136 172 130 178 122 178 H78 C70 178 64 172 64 165 Z" fill="url(#bgGrad5)" stroke="#3b3765" stroke-width="2" />
+  <rect x="91" y="132" width="18" height="18" rx="5" fill="#13182e" stroke="url(#cyan5)" stroke-width="1.8" />
+  <path d="M96 137 L104 137 L96 145 L104 145" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" />
+
+  <!-- Head -->
+  <ellipse cx="100" cy="85" rx="46" ry="40" fill="url(#bgGrad5)" stroke="url(#purple5)" stroke-width="2.5" />
+  <ellipse cx="100" cy="85" rx="44" ry="38" fill="#111528" />
+
+  <!-- Visor Screen -->
+  <rect x="65" y="66" width="70" height="36" rx="14" fill="#090b14" stroke="#252b48" stroke-width="1.5" />
+  <rect x="67" y="68" width="66" height="32" rx="12" fill="#0d1122" />
+
+  <!-- Holographic Visor Eyes (Waiting: Patient eye dashes (- _ -) with zzz or calm smile) -->
+  <g filter="url(#glow5)">
+    <line x1="78" y1="83" x2="88" y2="83" stroke="url(#cyan5)" stroke-width="3" stroke-linecap="round" />
+    <line x1="112" y1="83" x2="122" y2="83" stroke="url(#cyan5)" stroke-width="3" stroke-linecap="round" />
+    <path d="M97 90 Q100 92 103 90" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" fill="none" />
+  </g>
+
+  <!-- Paws resting in lap -->
+  <ellipse cx="85" cy="148" rx="8" ry="7" fill="#201b45" stroke="url(#cyan5)" stroke-width="1.5" />
+  <ellipse cx="115" cy="148" rx="8" ry="7" fill="#201b45" stroke="url(#cyan5)" stroke-width="1.5" />
+
+  <!-- Floating Holographic Digital Timer Ring -->
+  <g transform="translate(142, 38)" filter="url(#glow5)">
+    <circle cx="16" cy="16" r="14" stroke="#38bdf8" stroke-width="2" stroke-dasharray="60 20" fill="#111628" fill-opacity="0.8" />
+    <line x1="16" y1="16" x2="16" y2="8" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="16" y1="16" x2="22" y2="16" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round" />
+    <circle cx="16" cy="16" r="2" fill="#38bdf8" />
+  </g>
+</svg>

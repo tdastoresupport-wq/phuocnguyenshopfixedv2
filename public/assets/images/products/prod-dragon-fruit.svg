@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <defs>
+    <linearGradient id="dgBg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22101c"/>
+      <stop offset="55%" stop-color="#311322"/>
+      <stop offset="100%" stop-color="#1e1533"/>
+    </linearGradient>
+    <radialGradient id="dgAura" cx="50%" cy="52%" r="50%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.44"/>
+      <stop offset="58%" stop-color="#ef4444" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#22101c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dgCore" x1="145" y1="88" x2="255" y2="225" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="45%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#dgBg)"/>
+  <circle cx="200" cy="155" r="132" fill="url(#dgAura)"/>
+  <path d="M118 190 C94 146, 122 86, 172 78 C144 102, 134 146, 152 184 Z" fill="#fb923c" opacity="0.65"/>
+  <path d="M282 190 C306 146, 278 86, 228 78 C256 102, 266 146, 248 184 Z" fill="#fb923c" opacity="0.65"/>
+  <rect x="142" y="96" width="116" height="116" rx="34" fill="url(#dgCore)" stroke="#fef08a" stroke-width="3"/>
+  <path d="M162 134 C178 118, 222 118, 238 134" stroke="#7c2d12" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M158 162 C178 146, 222 146, 242 162" stroke="#7c2d12" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M168 188 C184 176, 216 176, 232 188" stroke="#7c2d12" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M188 94 C188 68, 216 62, 226 48 C228 68, 212 82, 206 94 Z" fill="#fef08a"/>
+  <path d="M164 98 L148 70 L178 84 Z" fill="#fca5a5"/>
+  <path d="M236 98 L252 70 L222 84 Z" fill="#fca5a5"/>
+  <g fill="#fde68a">
+    <path d="M114 96 L118 106 L128 110 L118 114 L114 124 L110 114 L100 110 L110 106 Z"/>
+    <circle cx="290" cy="108" r="4"/>
+    <circle cx="144" cy="236" r="3"/>
+    <circle cx="264" cy="232" r="3.5"/>
+  </g>
+</svg>

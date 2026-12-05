@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none">
+  <defs>
+    <linearGradient id="vsBg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10192d"/>
+      <stop offset="55%" stop-color="#162a45"/>
+      <stop offset="100%" stop-color="#1c193b"/>
+    </linearGradient>
+    <radialGradient id="vsGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#8b5cf6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10192d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vsCube" x1="140" y1="80" x2="260" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#vsBg)"/>
+  <circle cx="200" cy="150" r="130" fill="url(#vsGlow)"/>
+  <ellipse cx="200" cy="166" rx="112" ry="42" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+  <g>
+    <polygon points="200,72 268,110 200,148 132,110" fill="#7dd3fc"/>
+    <polygon points="132,110 200,148 200,224 132,186" fill="#0284c7"/>
+    <polygon points="268,110 200,148 200,224 268,186" fill="#1d4ed8"/>
+    <polygon points="200,88 244,112 200,136 156,112" fill="#e0f2fe"/>
+  </g>
+  <circle cx="200" cy="112" r="12" fill="#6d28d9"/>
+  <g fill="#fde047" stroke="#1e293b" stroke-width="1.5">
+    <circle cx="96" cy="156" r="8"/>
+    <circle cx="304" cy="156" r="8"/>
+    <circle cx="200" cy="248" r="8"/>
+  </g>
+</svg>

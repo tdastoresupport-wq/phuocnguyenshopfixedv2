@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" width="128" height="128">
+  <defs>
+    <radialGradient id="avBg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#090b12" />
+    </radialGradient>
+    <linearGradient id="avBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="50%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+  <!-- Circular Social Avatar -->
+  <circle cx="64" cy="64" r="62" fill="url(#avBg)" stroke="url(#avBorder)" stroke-width="4" />
+  <g transform="translate(24, 24) scale(0.8)">
+    <path d="M26 28 H74 L60 44 H34 L26 28Z" fill="url(#avBorder)" />
+    <path d="M58 38 L30 72 H46 L72 38 H58Z" fill="#38bdf8" />
+    <path d="M26 72 H42 L52 58 H74 L66 72 H26Z" fill="url(#avBorder)" />
+    <path d="M64 48 L76 60 L70 66 L58 54 L64 48Z" fill="#38bdf8" />
+    <circle cx="50" cy="50" r="4" fill="#ffffff" />
+  </g>
+</svg>

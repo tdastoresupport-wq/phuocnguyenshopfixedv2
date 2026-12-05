@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">Phước Nguyễn Store — Aqua Companion</title>
+  <desc id="desc">Linh vật công nghệ xanh biển với biểu tượng PN, thiết kế riêng cho Phước Nguyễn Store</desc>
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6bdcff"/>
+      <stop offset=".42" stop-color="#1679c8"/>
+      <stop offset="1" stop-color="#073c79"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123e68"/>
+      <stop offset="1" stop-color="#071a31"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#65dcff"/>
+      <stop offset="1" stop-color="#0c66b5"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#48c7ff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#48c7ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="160" cy="276" rx="101" ry="19" fill="url(#halo)"/>
+  <g opacity=".72" fill="none" stroke="#55c9ff">
+    <ellipse cx="160" cy="151" rx="132" ry="48" stroke-width="2" stroke-opacity=".28" transform="rotate(-18 160 151)">
+      <animateTransform attributeName="transform" type="rotate" from="-18 160 151" to="342 160 151" dur="28s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="160" cy="151" rx="116" ry="66" stroke-width="1.5" stroke-opacity=".2" transform="rotate(28 160 151)"/>
+  </g>
+  <g>
+    <path d="M83 153C43 111 38 82 54 67c27 2 52 24 68 61" fill="url(#fin)" stroke="#80e5ff" stroke-opacity=".6" stroke-width="3"/>
+    <path d="M237 153c40-42 45-71 29-86-27 2-52 24-68 61" fill="url(#fin)" stroke="#80e5ff" stroke-opacity=".6" stroke-width="3"/>
+  </g>
+  <g>
+    <path d="M160 35c-65 0-109 45-109 111 0 66 45 112 109 112s109-46 109-112C269 80 225 35 160 35Z" fill="url(#shell)" stroke="#91e8ff" stroke-width="4"/>
+    <path d="M160 53c-54 0-90 37-90 91 0 55 37 94 90 94s90-39 90-94c0-54-36-91-90-91Z" fill="url(#face)" stroke="#3ea9e7" stroke-opacity=".8" stroke-width="2"/>
+    <path d="M92 95c26-28 72-42 111-27 18 7 32 20 42 37-30-9-50-4-69 7-27 15-52 17-84-1Z" fill="#79dcff" opacity=".16"/>
+    <path d="M92 111c21-33 52-51 90-49 23 1 43 10 59 27" fill="none" stroke="#b2f2ff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#glow)">
+    <path d="M104 144c13-15 35-15 48 0-13 15-35 15-48 0Z" fill="#8eeaff"/>
+    <path d="M168 144c13-15 35-15 48 0-13 15-35 15-48 0Z" fill="#8eeaff"/>
+    <circle cx="128" cy="144" r="5" fill="#083c72"/>
+    <circle cx="192" cy="144" r="5" fill="#083c72"/>
+  </g>
+  <path d="M135 174c9 9 41 9 50 0" fill="none" stroke="#b4f1ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M160 189c-19 0-33 8-40 20 13 15 27 22 40 22s27-7 40-22c-7-12-21-20-40-20Z" fill="#0b2b4c" stroke="#56cfff" stroke-opacity=".8" stroke-width="2"/>
+  <text x="160" y="219" text-anchor="middle" fill="#e8faff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="900" letter-spacing="-1">PN</text>
+  <g fill="#8de7ff" opacity=".8">
+    <circle cx="61" cy="217" r="4"><animate attributeName="opacity" values=".25;1;.25" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="258" cy="209" r="3"><animate attributeName="opacity" values="1;.25;1" dur="2.1s" repeatCount="indefinite"/></circle>
+    <circle cx="230" cy="58" r="3"/>
+    <circle cx="82" cy="58" r="2"/>
+  </g>
+</svg>

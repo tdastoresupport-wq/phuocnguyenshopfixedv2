@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" width="200" height="200">
+  <defs>
+    <linearGradient id="bgGrad7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2a2254" /><stop offset="100%" stop-color="#0e1124" /></linearGradient>
+    <linearGradient id="cyan7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8" /><stop offset="100%" stop-color="#06b6d4" /></linearGradient>
+    <linearGradient id="purple7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c084fc" /><stop offset="100%" stop-color="#7c3aed" /></linearGradient>
+    <linearGradient id="gold7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde047" /><stop offset="100%" stop-color="#f59e0b" /></linearGradient>
+    <filter id="glow7"><feGaussianBlur stdDeviation="3.5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+  </defs>
+
+  <!-- Tail -->
+  <path d="M52 145 C25 150 15 120 30 95 C40 80 55 90 48 115 C45 128 50 138 58 142" stroke="url(#purple7)" stroke-width="8" stroke-linecap="round" fill="none" filter="url(#glow7)" />
+
+  <!-- Ears -->
+  <path d="M62 60 L40 20 L78 45 Z" fill="url(#bgGrad7)" stroke="url(#purple7)" stroke-width="2" />
+  <path d="M60 52 L48 28 L72 44 Z" fill="url(#cyan7)" opacity="0.85" filter="url(#glow7)" />
+  <path d="M138 60 L160 20 L122 45 Z" fill="url(#bgGrad7)" stroke="url(#purple7)" stroke-width="2" />
+  <path d="M140 52 L152 28 L128 44 Z" fill="url(#cyan7)" opacity="0.85" filter="url(#glow7)" />
+
+  <!-- Body -->
+  <path d="M68 130 C68 120 78 112 100 112 C122 112 132 120 132 130 L136 165 C136 172 130 178 122 178 H78 C70 178 64 172 64 165 Z" fill="url(#bgGrad7)" stroke="#3b3765" stroke-width="2" />
+
+  <!-- Head -->
+  <ellipse cx="100" cy="85" rx="46" ry="40" fill="url(#bgGrad7)" stroke="url(#purple7)" stroke-width="2.5" />
+  <ellipse cx="100" cy="85" rx="44" ry="38" fill="#111528" />
+
+  <!-- Visor Screen -->
+  <rect x="65" y="66" width="70" height="36" rx="14" fill="#090b14" stroke="#252b48" stroke-width="1.5" />
+  <rect x="67" y="68" width="66" height="32" rx="12" fill="#0d1122" />
+
+  <!-- Holographic Visor Eyes (Gift: Joyful ^_^ with sparkles) -->
+  <g filter="url(#glow7)">
+    <path d="M78 83 C78 77 86 77 88 83" stroke="url(#cyan7)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+    <path d="M112 83 C112 77 120 77 122 83" stroke="url(#cyan7)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+    <path d="M96 90 Q100 95 104 90" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" fill="none" />
+  </g>
+
+  <!-- Arms holding the gift out front -->
+  <path d="M68 135 Q78 148 85 152" stroke="url(#bgGrad7)" stroke-width="10" stroke-linecap="round" />
+  <path d="M132 135 Q122 148 115 152" stroke="url(#bgGrad7)" stroke-width="10" stroke-linecap="round" />
+
+  <!-- Glowing Cyber Gift Box -->
+  <g transform="translate(82, 136)" filter="url(#glow7)">
+    <!-- Box Body -->
+    <rect x="0" y="8" width="36" height="28" rx="6" fill="#1c163a" stroke="url(#gold7)" stroke-width="2" />
+    <rect x="15" y="8" width="6" height="28" fill="url(#gold7)" />
+    <!-- Box Lid -->
+    <rect x="-3" y="4" width="42" height="7" rx="3" fill="#2d225a" stroke="url(#gold7)" stroke-width="1.5" />
+    <!-- Glowing Ribbon Bow -->
+    <path d="M13 4 Q18 -3 18 4 Q18 -3 23 4" stroke="#fde047" stroke-width="2.5" fill="none" />
+    <!-- Floating Crystal / Loot Star above box -->
+    <polygon points="18,-10 22,-3 18,4 14,-3" fill="#38bdf8" />
+  </g>
+</svg>
