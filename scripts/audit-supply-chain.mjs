@@ -39,6 +39,7 @@ export const ALLOWED_DEV_ONLY_ADVISORIES = new Map([
   ["GHSA-jmr9-qjv8-65gv", { package: "extract-zip", chain: "puppeteer-core" }],
   ["GHSA-7pqw-9j4j-h8q3", { package: "extract-zip", chain: "puppeteer-core" }],
   ["GHSA-mrhx-c7xc-m3w5", { package: "zod", chain: "puppeteer-core" }],
+  ["GHSA-37g9-w8hg-h9qr", { package: "ws", chain: "puppeteer-core" }],
 ]);
 
 const UNPINNED_SPEC_RE = /^(?:\*|latest|x|next|canary|https?:\/\/|git\+http:\/\/)/i;

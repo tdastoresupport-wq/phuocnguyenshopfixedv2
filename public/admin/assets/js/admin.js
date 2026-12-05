@@ -48,11 +48,20 @@ export function showToast(message, type = "info", duration = 3500) {
   }, duration);
 }
 
+function syncBodyModalLock() {
+  if (typeof document === "undefined" || !document.body) return;
+  const hasActiveModal = Boolean(document.querySelector(".modal-backdrop.active"));
+  document.body.classList.toggle("admin-modal-open", hasActiveModal);
+}
+
 export function openModal(modalIdOrEl) {
   const el = typeof modalIdOrEl === "string" ? document.getElementById(modalIdOrEl) : modalIdOrEl;
   if (el) {
     el.classList.add("active");
     el.setAttribute("aria-hidden", "false");
+    const bodyEl = el.querySelector(".modal-body");
+    if (bodyEl) bodyEl.scrollTop = 0;
+    syncBodyModalLock();
   }
 }
 
@@ -61,6 +70,7 @@ export function closeModal(modalIdOrEl) {
   if (el) {
     el.classList.remove("active");
     el.setAttribute("aria-hidden", "true");
+    syncBodyModalLock();
   }
 }
 
@@ -347,30 +357,21 @@ export async function initAdminApp() {
 
   document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
     backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) {
-        backdrop.classList.remove("active");
-        backdrop.setAttribute("aria-hidden", "true");
-      }
+      if (e.target === backdrop) closeModal(backdrop);
     });
   });
 
   document.querySelectorAll(".modal-close").forEach((btn) => {
     btn.addEventListener("click", () => {
       const modal = btn.closest(".modal-backdrop");
-      if (modal) {
-        modal.classList.remove("active");
-        modal.setAttribute("aria-hidden", "true");
-      }
+      if (modal) closeModal(modal);
     });
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeSidebarDrawer();
-      document.querySelectorAll(".modal-backdrop.active").forEach((modal) => {
-        modal.classList.remove("active");
-        modal.setAttribute("aria-hidden", "true");
-      });
+      document.querySelectorAll(".modal-backdrop.active").forEach((modal) => closeModal(modal));
     }
   });
 

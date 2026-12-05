@@ -3459,3 +3459,46 @@ pre {
   }
 }
 /* === UIUX-ADMIN-POLISH:END === */
+
+/* === ADMIN-MODAL-IOS-OVERHAUL:START === */
+body.admin-modal-open { overflow: hidden; overscroll-behavior: none; }
+.modal-backdrop {
+  height: 100dvh; max-height: 100dvh;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overscroll-behavior: contain;
+}
+.modal-box, .modal-box-sm, .modal-box-lg, .modal-box-xl {
+  display: flex; flex-direction: column;
+  max-height: min(90vh, calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  min-height: 0; overflow: hidden;
+}
+.modal-box > form, .modal-box-sm > form, .modal-box-lg > form, .modal-box-xl > form {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden; margin: 0;
+}
+.modal-header { flex: 0 0 auto; position: relative; z-index: 3; background: var(--admin-surface); }
+.modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.modal-footer { flex: 0 0 auto; position: relative; z-index: 3; background: var(--admin-surface-alt); box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.06); }
+#modal-create-product .modal-box { max-width: 760px; }
+html, body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+.admin-sidebar, .admin-main, .table-wrapper { -webkit-overflow-scrolling: touch; }
+@supports (-webkit-touch-callout: none) {
+  .admin-layout, .admin-shell { min-height: 100dvh; }
+  .admin-sidebar { height: 100dvh; padding-top: env(safe-area-inset-top); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .admin-topbar, .admin-header { padding-top: max(10px, env(safe-area-inset-top)); }
+}
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea, .form-input, .form-select, .form-textarea, .form-control { font-size: 16px !important; min-height: 44px; }
+  .btn, .modal-close, .sidebar-toggle, .admin-nav-link, .tab-btn { min-height: 44px; }
+  .modal-close { min-width: 44px; }
+  .modal-backdrop { padding: env(safe-area-inset-top) 0 0 0; align-items: flex-end; }
+  .modal-box, .modal-box-sm, .modal-box-lg, .modal-box-xl, #modal-create-product .modal-box {
+    width: 100%; max-width: 100%; height: auto; max-height: calc(100dvh - env(safe-area-inset-top) - 8px);
+    border-radius: 18px 18px 0 0; margin: 0;
+  }
+  .modal-header { padding: 14px 16px; }
+  .modal-body { padding: 16px; }
+  .modal-footer { padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); flex-direction: row; flex-wrap: nowrap; gap: 10px; }
+  .modal-footer .btn { flex: 1 1 0; justify-content: center; }
+  .form-grid-2, .form-row-2, .modal-form-grid { grid-template-columns: 1fr !important; }
+}
+/* === ADMIN-MODAL-IOS-OVERHAUL:END === */
