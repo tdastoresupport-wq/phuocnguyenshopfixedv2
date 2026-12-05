@@ -182,3 +182,99 @@
   });
 })();
 /* === UIUX-MAIN-ENHANCEMENTS:END === */
+
+/* === CYBER-PARTICLES-ENGINE:START === */
+(() => {
+  "use strict";
+  if (typeof document === "undefined" || typeof window === "undefined") return;
+  if (/^\/(?:admin|seller)(?:\/|$)/i.test(window.location.pathname || "")) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  if (document.querySelector(".pn-cyber-canvas")) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "pn-cyber-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  document.body.prepend(canvas);
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let rafId = 0;
+  let particles = [];
+
+  function initParticles() {
+    width = window.innerWidth || 1280;
+    height = window.innerHeight || 720;
+    canvas.width = width;
+    canvas.height = height;
+    const count = width < 768 ? 18 : 36;
+    particles = Array.from({ length: count }, (_, idx) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.38,
+      vy: (Math.random() - 0.5) * 0.38,
+      r: 1.2 + Math.random() * 1.8,
+      hue: idx % 3 === 0 ? "167, 139, 250" : "56, 189, 248",
+    }));
+  }
+
+  function drawFrame() {
+    if (document.hidden) {
+      rafId = 0;
+      return;
+    }
+    ctx.clearRect(0, 0, width, height);
+    const maxDist = width < 768 ? 110 : 145;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = width;
+      else if (p.x > width) p.x = 0;
+      if (p.y < 0) p.y = height;
+      else if (p.y > height) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.hue}, 0.65)`;
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const dx = p.x - q.x;
+        const dy = p.y - q.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < maxDist) {
+          const alpha = (1 - dist / maxDist) * 0.16;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+    }
+    rafId = window.requestAnimationFrame(drawFrame);
+  }
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(initParticles, 180);
+  }, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !rafId) {
+      rafId = window.requestAnimationFrame(drawFrame);
+    }
+  });
+
+  initParticles();
+  rafId = window.requestAnimationFrame(drawFrame);
+})();
+/* === CYBER-PARTICLES-ENGINE:END === */
