@@ -18,14 +18,14 @@ upload_source_maps = true
 [[d1_databases]]
 binding = "DB"
 database_name = "phuoc-nguyen-store-db"
-database_id = "00000000-0000-4000-8000-000000000101"
+database_id = "67dedc52-20ac-47e1-831e-43ef642df1ce"
 migrations_dir = "migrations"
 
 # Security log D1 binding (khuyến nghị tạo D1 riêng cho SECURITY_DB ở production tải cao để tránh tranh chấp ghi với bảng đơn hàng/ví; thay placeholder database_id trước khi deploy)
 [[d1_databases]]
 binding = "SECURITY_DB"
 database_name = "phuoc-nguyen-store-db"
-database_id = "00000000-0000-4000-8000-000000000101"
+database_id = "67dedc52-20ac-47e1-831e-43ef642df1ce"
 migrations_dir = "migrations"
 
 # ------------------------------------------------------------------------------
@@ -53,13 +53,13 @@ PAYMENT_PROVIDER = "sepay"
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "phuoc-nguyen-store-db"
-database_id = "00000000-0000-4000-8000-000000000101"
+database_id = "67dedc52-20ac-47e1-831e-43ef642df1ce"
 migrations_dir = "migrations"
 
 [[env.production.d1_databases]]
 binding = "SECURITY_DB"
 database_name = "phuoc-nguyen-store-db"
-database_id = "00000000-0000-4000-8000-000000000101"
+database_id = "67dedc52-20ac-47e1-831e-43ef642df1ce"
 migrations_dir = "migrations"
 
 # ------------------------------------------------------------------------------
@@ -78,11 +78,11 @@ PAYMENT_PROVIDER = "sepay"
 [[env.preview.d1_databases]]
 binding = "DB"
 database_name = "phuoc-nguyen-store-preview-db"
-database_id = "00000000-0000-4000-8000-000000000102"
+database_id = "58b84126-f5b0-438f-8641-cb02d50bbdfa"
 migrations_dir = "migrations"
 
 [[env.preview.d1_databases]]
 binding = "SECURITY_DB"
 database_name = "phuoc-nguyen-store-preview-db"
-database_id = "00000000-0000-4000-8000-000000000102"
+database_id = "58b84126-f5b0-438f-8641-cb02d50bbdfa"
 migrations_dir = "migrations"
